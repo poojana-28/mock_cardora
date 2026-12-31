@@ -68,6 +68,16 @@
                     android:text="@string/filter_all" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_saved"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_saved"
+                    app:chipIcon="@drawable/ic_bookmark_filled"
+                    app:chipIconSize="16dp"
+                    app:chipIconTint="?attr/colorPrimary" />
+
+                <com.google.android.material.chip.Chip
                     android:id="@+id/filter_indian"
                     style="@style/Widget.Cardora.Chip"
                     android:layout_width="wrap_content"

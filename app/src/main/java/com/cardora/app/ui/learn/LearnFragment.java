@@ -31,6 +31,7 @@ public class LearnFragment extends BaseFragment {
     private List<CardItem> currentCards = Collections.emptyList();
     private int currentIndex = 0;
     private boolean showingAnswer = false;
+    private boolean isFlipping = false;
 
     @Nullable
     @Override
@@ -74,9 +75,28 @@ public class LearnFragment extends BaseFragment {
     }
 
     private void toggleFlip() {
-        if (currentCards.isEmpty()) return;
-        showingAnswer = !showingAnswer;
-        renderCard();
+        if (currentCards.isEmpty() || isFlipping || binding == null) return;
+        isFlipping = true;
+        float scale = getResources().getDisplayMetrics().density;
+        binding.learnStudyCard.setCameraDistance(8000f * scale);
+        binding.learnStudyCard.animate()
+                .rotationY(90f)
+                .setDuration(150L)
+                .withEndAction(() -> {
+                    if (binding == null) {
+                        isFlipping = false;
+                        return;
+                    }
+                    showingAnswer = !showingAnswer;
+                    renderCard();
+                    binding.learnStudyCard.setRotationY(-90f);
+                    binding.learnStudyCard.animate()
+                            .rotationY(0f)
+                            .setDuration(150L)
+                            .withEndAction(() -> isFlipping = false)
+                            .start();
+                })
+                .start();
     }
 
     private void advanceCard() {

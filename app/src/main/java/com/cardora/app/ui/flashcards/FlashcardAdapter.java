@@ -6,17 +6,23 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.cardora.app.R;
 import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.CardItem;
 import com.cardora.app.databinding.ItemFlashcardBinding;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Reusable ListAdapter rendering cultural flashcards with regional artwork,
- * category pill, question, answer, and explanation.
+ * category pill, question, answer, explanation, and live bookmark toggle.
  */
 public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.CardViewHolder> {
 
@@ -24,11 +30,31 @@ public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.Car
         void onCardClick(@NonNull CardItem card);
     }
 
+    public interface OnBookmarkToggleListener {
+        void onBookmarkToggle(@NonNull CardItem card);
+    }
+
     private final OnCardClickListener clickListener;
+    @Nullable
+    private final OnBookmarkToggleListener bookmarkListener;
+    private Set<String> bookmarkedIds = Collections.emptySet();
 
     public FlashcardAdapter(@NonNull OnCardClickListener clickListener) {
+        this(clickListener, null);
+    }
+
+    public FlashcardAdapter(
+            @NonNull OnCardClickListener clickListener,
+            @Nullable OnBookmarkToggleListener bookmarkListener
+    ) {
         super(DIFF_CALLBACK);
         this.clickListener = clickListener;
+        this.bookmarkListener = bookmarkListener;
+    }
+
+    public void setBookmarkedIds(@NonNull Set<String> ids) {
+        this.bookmarkedIds = new HashSet<>(ids);
+        notifyDataSetChanged();
     }
 
     private static final DiffUtil.ItemCallback<CardItem> DIFF_CALLBACK =
@@ -57,7 +83,9 @@ public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.Car
 
     @Override
     public void onBindViewHolder(@NonNull CardViewHolder holder, int position) {
-        holder.bind(getItem(position), clickListener);
+        CardItem item = getItem(position);
+        boolean isBookmarked = bookmarkedIds.contains(item.getId());
+        holder.bind(item, isBookmarked, clickListener, bookmarkListener);
     }
 
     static class CardViewHolder extends RecyclerView.ViewHolder {
@@ -69,7 +97,12 @@ public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.Car
             this.binding = binding;
         }
 
-        void bind(@NonNull CardItem item, @NonNull OnCardClickListener listener) {
+        void bind(
+                @NonNull CardItem item,
+                boolean isBookmarked,
+                @NonNull OnCardClickListener listener,
+                @Nullable OnBookmarkToggleListener bookmarkListener
+        ) {
             binding.itemCategory.setText(item.getCategory());
             binding.itemTitle.setText(item.getTitle());
             binding.itemSubtitle.setText(item.getSubtitle());
@@ -88,6 +121,16 @@ public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.Car
                     CultureImageMapper.getTopicIconRes(item.getImageResName())
             );
             binding.itemImageIcon.setContentDescription(item.getCategory());
+
+            binding.btnItemBookmark.setImageResource(
+                    isBookmarked ? R.drawable.ic_bookmark_filled : R.drawable.ic_bookmark_outline
+            );
+            if (bookmarkListener != null) {
+                binding.btnItemBookmark.setVisibility(View.VISIBLE);
+                binding.btnItemBookmark.setOnClickListener(v -> bookmarkListener.onBookmarkToggle(item));
+            } else {
+                binding.btnItemBookmark.setVisibility(View.GONE);
+            }
 
             binding.getRoot().setOnClickListener(v -> listener.onCardClick(item));
         }

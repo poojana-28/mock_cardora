@@ -73,6 +73,7 @@
     <!-- Flashcards Tab -->
     <string name="flashcards_heading">World Cultures</string>
     <string name="filter_all">All</string>
+    <string name="filter_saved">Saved</string>
     <string name="filter_indian">Indian</string>
     <string name="filter_japanese">Japanese</string>
     <string name="filter_chinese">Chinese</string>
@@ -83,6 +84,7 @@
     <string name="filter_design">Japanese</string>
     <string name="filter_getting_started">Chinese</string>
     <string name="flashcards_empty">No cards in this culture yet.</string>
+    <string name="flashcards_saved_empty">No saved cards yet. Tap the bookmark icon on any card to save it offline.</string>
     <string name="flashcards_card_tapped">Showing: %1$s</string>
     <string name="flashcards_tap_hint">Tap card to reveal answer</string>
     <string name="flashcards_tap_hide_hint">Tap card to return to question</string>

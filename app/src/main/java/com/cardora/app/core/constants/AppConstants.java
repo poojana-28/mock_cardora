@@ -16,6 +16,7 @@ public final class AppConstants {
 
     // Deck / Category constants
     public static final String CATEGORY_ALL = "All";
+    public static final String CATEGORY_SAVED = "Saved";
 
     private AppConstants() {
         // Prevent instantiation

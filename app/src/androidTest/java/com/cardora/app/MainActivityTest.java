@@ -118,6 +118,10 @@ public class MainActivityTest {
         onView(withId(R.id.flashcards_position_text)).check(matches(withText("2 of 8")));
         onView(withId(R.id.btn_flashcard_prev)).perform(scrollTo(), click());
         onView(withId(R.id.flashcards_position_text)).check(matches(withText("1 of 8")));
+
+        // Verify Saved filter displays the bookmarked card
+        onView(withId(R.id.filter_saved)).perform(click()).check(matches(isChecked()));
+        onView(withId(R.id.flashcard_viewer_card)).check(matches(isDisplayed()));
     }
 
     @Test

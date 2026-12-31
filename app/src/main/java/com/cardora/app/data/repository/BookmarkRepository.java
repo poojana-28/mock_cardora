@@ -11,8 +11,10 @@ import com.cardora.app.data.local.CardoraDbHelper;
 import com.cardora.app.data.model.Bookmark;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * SQLite repository providing CRUD and toggle operations for flashcard bookmarks.
@@ -88,6 +90,15 @@ public class BookmarkRepository {
             addBookmark(cardId);
             return true;
         }
+    }
+
+    @NonNull
+    public Set<String> getBookmarkedCardIds() {
+        Set<String> ids = new HashSet<>();
+        for (Bookmark bookmark : getAllBookmarks()) {
+            ids.add(bookmark.getCardId());
+        }
+        return ids;
     }
 
     public int getBookmarkCount() {

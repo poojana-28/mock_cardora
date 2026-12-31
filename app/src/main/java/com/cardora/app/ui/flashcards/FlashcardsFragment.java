@@ -24,13 +24,16 @@ import com.cardora.app.data.repository.BookmarkRepository;
 import com.cardora.app.databinding.FragmentFlashcardsBinding;
 import com.cardora.app.ui.main.MainViewModel;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Flashcards screen powered by SQLite with regional category selection,
- * smooth 3D card flip animation, Previous/Next navigation, live bookmark toggle,
- * deck progress indicator, and jump-to-card list.
+ * dedicated Saved/Bookmarked filter, smooth 3D card flip animation,
+ * Previous/Next navigation, live bookmark toggle on card & list items,
+ * and full state preservation.
  */
 public class FlashcardsFragment extends BaseFragment {
 
@@ -70,21 +73,23 @@ public class FlashcardsFragment extends BaseFragment {
         achievementRepository = app.getAchievementRepository();
 
         viewModel = getMainViewModel();
-        adapter = new FlashcardAdapter(card -> {
-            int idx = filteredCards.indexOf(card);
-            if (idx >= 0) {
-                currentIndex = idx;
-                showingAnswer = false;
-                animateCardSlide(1f);
-                binding.flashcardsScrollView.smoothScrollTo(0, 0);
-                showMessage(view, getString(R.string.flashcards_card_tapped, card.getCategory()));
-            }
-        });
+        adapter = new FlashcardAdapter(
+                card -> {
+                    int idx = filteredCards.indexOf(card);
+                    if (idx >= 0) {
+                        currentIndex = idx;
+                        showingAnswer = false;
+                        animateCardSlide(1f);
+                        binding.flashcardsScrollView.smoothScrollTo(0, 0);
+                        showMessage(view, getString(R.string.flashcards_card_tapped, card.getCategory()));
+                    }
+                },
+                card -> toggleBookmarkForCard(card, view)
+        );
 
         binding.flashcardsRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.flashcardsRecycler.setAdapter(adapter);
 
-        // Enhance 3D flip perspective
         float scale = getResources().getDisplayMetrics().density;
         binding.flashcardViewerCard.setCameraDistance(8000f * scale);
 
@@ -114,7 +119,9 @@ public class FlashcardsFragment extends BaseFragment {
     private void setupListeners() {
         binding.filterChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
             String category = AppConstants.CATEGORY_ALL;
-            if (checkedIds.contains(R.id.filter_indian)) {
+            if (checkedIds.contains(R.id.filter_saved)) {
+                category = AppConstants.CATEGORY_SAVED;
+            } else if (checkedIds.contains(R.id.filter_indian)) {
                 category = getString(R.string.filter_indian);
             } else if (checkedIds.contains(R.id.filter_japanese)) {
                 category = getString(R.string.filter_japanese);
@@ -155,14 +162,26 @@ public class FlashcardsFragment extends BaseFragment {
 
         binding.btnBookmarkCard.setOnClickListener(v -> {
             if (filteredCards.isEmpty()) return;
-            CardItem current = filteredCards.get(currentIndex);
-            boolean bookmarked = bookmarkRepository.toggleBookmark(current.getId());
-            if (bookmarked && bookmarkRepository.getBookmarkCount() >= 2) {
-                achievementRepository.unlockAchievement("ach-bookmarker");
-            }
-            updateBookmarkIcon(bookmarked);
-            showMessage(v, bookmarked ? R.string.bookmark_added : R.string.bookmark_removed);
+            toggleBookmarkForCard(filteredCards.get(currentIndex), v);
         });
+    }
+
+    private void toggleBookmarkForCard(@NonNull CardItem card, @NonNull View anchor) {
+        boolean bookmarked = bookmarkRepository.toggleBookmark(card.getId());
+        if (bookmarked && bookmarkRepository.getBookmarkCount() >= 2) {
+            achievementRepository.unlockAchievement("ach-bookmarker");
+        }
+        showMessage(anchor, bookmarked ? R.string.bookmark_added : R.string.bookmark_removed);
+
+        String activeCategory = viewModel.getSelectedCategory().getValue();
+        if (AppConstants.CATEGORY_SAVED.equalsIgnoreCase(activeCategory)) {
+            loadCategoryCards(AppConstants.CATEGORY_SAVED, true);
+        } else {
+            adapter.setBookmarkedIds(bookmarkRepository.getBookmarkedCardIds());
+            if (!filteredCards.isEmpty() && filteredCards.get(currentIndex).getId().equals(card.getId())) {
+                updateBookmarkIcon(bookmarked);
+            }
+        }
     }
 
     private void flipCardAnimated() {
@@ -176,6 +195,10 @@ public class FlashcardsFragment extends BaseFragment {
                 .setListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
+                        if (binding == null) {
+                            isAnimating = false;
+                            return;
+                        }
                         showingAnswer = !showingAnswer;
                         renderActiveCard();
                         binding.flashcardViewerCard.setRotationY(-90f);
@@ -207,6 +230,10 @@ public class FlashcardsFragment extends BaseFragment {
                 .setListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
+                        if (binding == null) {
+                            isAnimating = false;
+                            return;
+                        }
                         renderActiveCard();
                         binding.flashcardViewerCard.setTranslationX(offset);
                         binding.flashcardViewerCard.animate()
@@ -226,7 +253,21 @@ public class FlashcardsFragment extends BaseFragment {
     }
 
     private void loadCategoryCards(@NonNull String category, boolean preserveIndex) {
-        filteredCards = viewModel.filterCards(category);
+        Set<String> bookmarkedIds = bookmarkRepository.getBookmarkedCardIds();
+
+        if (AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category)) {
+            List<CardItem> saved = new ArrayList<>();
+            for (CardItem item : viewModel.filterCards(AppConstants.CATEGORY_ALL)) {
+                if (bookmarkedIds.contains(item.getId())) {
+                    saved.add(item);
+                }
+            }
+            filteredCards = saved;
+        } else {
+            filteredCards = viewModel.filterCards(category);
+        }
+
+        adapter.setBookmarkedIds(bookmarkedIds);
         adapter.submitList(filteredCards);
 
         int count = filteredCards.size();
@@ -235,6 +276,11 @@ public class FlashcardsFragment extends BaseFragment {
         );
 
         boolean isEmpty = filteredCards.isEmpty();
+        binding.flashcardsEmpty.setText(
+                AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category)
+                        ? R.string.flashcards_saved_empty
+                        : R.string.flashcards_empty
+        );
         binding.flashcardsEmpty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
         binding.flashcardViewerCard.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         binding.flashcardsProgressContainer.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
@@ -291,7 +337,9 @@ public class FlashcardsFragment extends BaseFragment {
     }
 
     private void syncFilterChip(@NonNull String category) {
-        if (getString(R.string.filter_indian).equalsIgnoreCase(category)) {
+        if (AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category)) {
+            if (!binding.filterSaved.isChecked()) binding.filterSaved.setChecked(true);
+        } else if (getString(R.string.filter_indian).equalsIgnoreCase(category)) {
             if (!binding.filterIndian.isChecked()) binding.filterIndian.setChecked(true);
         } else if (getString(R.string.filter_japanese).equalsIgnoreCase(category)) {
             if (!binding.filterJapanese.isChecked()) binding.filterJapanese.setChecked(true);

@@ -89,6 +89,40 @@ public class CardoraDatabaseTest {
     }
 
     @Test
+    public void bookmarks_surviveDatabaseCloseAndReopen() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String dbName = "cardora_restart_test.db";
+        context.deleteDatabase(dbName);
+
+        CardoraDbHelper firstSession = new CardoraDbHelper(context, dbName, 2);
+        BookmarkRepository firstBookmarks = new BookmarkRepository(firstSession);
+        assertTrue(firstBookmarks.toggleBookmark("cul-in-01"));
+        assertTrue(firstBookmarks.toggleBookmark("cul-jp-01"));
+        assertEquals(2, firstBookmarks.getBookmarkCount());
+        firstSession.close();
+
+        // Simulate app restart with a brand-new SQLiteOpenHelper instance
+        CardoraDbHelper secondSession = new CardoraDbHelper(context, dbName, 2);
+        BookmarkRepository secondBookmarks = new BookmarkRepository(secondSession);
+        assertTrue(secondBookmarks.isBookmarked("cul-in-01"));
+        assertTrue(secondBookmarks.isBookmarked("cul-jp-01"));
+        assertEquals(2, secondBookmarks.getBookmarkCount());
+
+        // Remove bookmark, restart again, verify removal persisted
+        assertTrue(secondBookmarks.removeBookmark("cul-in-01"));
+        secondSession.close();
+
+        CardoraDbHelper thirdSession = new CardoraDbHelper(context, dbName, 2);
+        BookmarkRepository thirdBookmarks = new BookmarkRepository(thirdSession);
+        assertFalse(thirdBookmarks.isBookmarked("cul-in-01"));
+        assertTrue(thirdBookmarks.isBookmarked("cul-jp-01"));
+        assertEquals(1, thirdBookmarks.getBookmarkCount());
+        thirdSession.close();
+
+        context.deleteDatabase(dbName);
+    }
+
+    @Test
     public void categoriesQuizScoresProgressAndAchievements_persistReliably() {
         // Categories CRUD
         Category custom = new Category("cat-custom", "Testing", "QA & verification", "#7C3AED");
