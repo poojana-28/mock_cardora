@@ -8,6 +8,7 @@ import androidx.annotation.NonNull;
 
 import com.cardora.app.data.local.CardoraDbContract.BookmarksTable;
 import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.local.SafeDbExecutor;
 import com.cardora.app.data.model.Bookmark;
 
 import java.util.ArrayList;
@@ -102,12 +103,14 @@ public class BookmarkRepository {
     }
 
     public int getBookmarkCount() {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + BookmarksTable.TABLE_NAME, null)) {
-            if (cursor.moveToFirst()) {
-                return cursor.getInt(0);
+        return SafeDbExecutor.queryOrDefault("getBookmarkCount", () -> {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + BookmarksTable.TABLE_NAME, null)) {
+                if (cursor.moveToFirst()) {
+                    return cursor.getInt(0);
+                }
             }
-        }
-        return 0;
+            return 0;
+        }, 0);
     }
 }

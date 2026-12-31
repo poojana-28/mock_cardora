@@ -1,6 +1,8 @@
 package com.cardora.app;
 
 import android.app.Application;
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 
@@ -36,8 +38,12 @@ public class CardoraApp extends Application {
     public void onCreate() {
         super.onCreate();
         dbHelper = new CardoraDbHelper(this);
-        // Eagerly trigger schema creation & idempotent seeding on first launch
-        dbHelper.getWritableDatabase();
+        // Eagerly trigger schema creation & idempotent seeding on first launch safely
+        try {
+            dbHelper.getWritableDatabase();
+        } catch (SQLiteException e) {
+            Log.e("CardoraApp", "Failed to initialize SQLite database on startup", e);
+        }
 
         cardRepository = new SqliteCardRepository(dbHelper);
         categoryRepository = new CategoryRepository(dbHelper);

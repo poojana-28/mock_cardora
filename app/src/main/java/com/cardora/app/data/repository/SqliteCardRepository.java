@@ -10,14 +10,16 @@ import androidx.annotation.Nullable;
 import com.cardora.app.core.constants.AppConstants;
 import com.cardora.app.data.local.CardoraDbContract.FlashcardsTable;
 import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.local.SafeDbExecutor;
 import com.cardora.app.data.model.CardItem;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 /**
- * Offline-first SQLite implementation of {@link CardRepository}.
+ * Offline-first SQLite implementation of {@link CardRepository} with safe error handling.
  */
 public class SqliteCardRepository implements CardRepository {
 
@@ -30,22 +32,24 @@ public class SqliteCardRepository implements CardRepository {
     @NonNull
     @Override
     public List<CardItem> getAllCards() {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        List<CardItem> result = new ArrayList<>();
-        try (Cursor cursor = db.query(
-                FlashcardsTable.TABLE_NAME,
-                null,
-                null,
-                null,
-                null,
-                null,
-                FlashcardsTable.COL_CREATED_AT + " DESC"
-        )) {
-            while (cursor.moveToNext()) {
-                result.add(fromCursor(cursor));
+        return SafeDbExecutor.queryOrDefault("getAllCards", () -> {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            List<CardItem> result = new ArrayList<>();
+            try (Cursor cursor = db.query(
+                    FlashcardsTable.TABLE_NAME,
+                    null,
+                    null,
+                    null,
+                    null,
+                    null,
+                    FlashcardsTable.COL_CREATED_AT + " DESC"
+            )) {
+                while (cursor.moveToNext()) {
+                    result.add(fromCursor(cursor));
+                }
             }
-        }
-        return result;
+            return result;
+        }, Collections.emptyList());
     }
 
     @NonNull
@@ -176,13 +180,15 @@ public class SqliteCardRepository implements CardRepository {
 
     @Override
     public int getCardCount() {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + FlashcardsTable.TABLE_NAME, null)) {
-            if (cursor.moveToFirst()) {
-                return cursor.getInt(0);
+        return SafeDbExecutor.queryOrDefault("getCardCount", () -> {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + FlashcardsTable.TABLE_NAME, null)) {
+                if (cursor.moveToFirst()) {
+                    return cursor.getInt(0);
+                }
             }
-        }
-        return 0;
+            return 0;
+        }, 0);
     }
 
     @NonNull

@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 
 import com.cardora.app.data.local.CardoraDbContract.ProgressTable;
 import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.local.SafeDbExecutor;
 import com.cardora.app.data.model.StudyProgress;
 
 import java.util.ArrayList;
@@ -76,16 +77,18 @@ public class ProgressRepository {
     }
 
     public int getTotalReviewedCount() {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        try (Cursor cursor = db.rawQuery(
-                "SELECT COALESCE(SUM(" + ProgressTable.COL_REVIEWED_COUNT + "), 0) FROM " + ProgressTable.TABLE_NAME,
-                null
-        )) {
-            if (cursor.moveToFirst()) {
-                return cursor.getInt(0);
+        return SafeDbExecutor.queryOrDefault("getTotalReviewedCount", () -> {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            try (Cursor cursor = db.rawQuery(
+                    "SELECT COALESCE(SUM(" + ProgressTable.COL_REVIEWED_COUNT + "), 0) FROM " + ProgressTable.TABLE_NAME,
+                    null
+            )) {
+                if (cursor.moveToFirst()) {
+                    return cursor.getInt(0);
+                }
             }
-        }
-        return 0;
+            return 0;
+        }, 0);
     }
 
     @NonNull

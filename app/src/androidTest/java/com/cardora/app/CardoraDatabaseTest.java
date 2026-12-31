@@ -132,6 +132,32 @@ public class CardoraDatabaseTest {
     }
 
     @Test
+    public void allOfflineData_survivesFullDatabaseRestart() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        String dbName = "cardora_full_restart_test.db";
+        context.deleteDatabase(dbName);
+
+        CardoraDbHelper s1 = new CardoraDbHelper(context, dbName, 4);
+        new SqliteCardRepository(s1).addCard(new CardItem("off-1", "Offline Q", "Offline A", "Indian", "Stored locally", "ic_culture_food"));
+        new BookmarkRepository(s1).toggleBookmark("off-1");
+        new QuizRepository(s1).recordScore("Easy", 3, 3);
+        new ProgressRepository(s1).incrementReviewed("Indian");
+        new AchievementRepository(s1).evaluateAndUnlockAll(1, 43, 1, 1, 0);
+        s1.close();
+
+        // Reopen brand-new DB helper to simulate cold app restart with no network
+        CardoraDbHelper s2 = new CardoraDbHelper(context, dbName, 4);
+        assertNotNull(new SqliteCardRepository(s2).getCardById("off-1"));
+        assertTrue(new BookmarkRepository(s2).isBookmarked("off-1"));
+        assertEquals(1, new QuizRepository(s2).getScoreCount());
+        assertEquals(1, new ProgressRepository(s2).getTotalReviewedCount());
+        assertTrue(new AchievementRepository(s2).getUnlockedCount() >= 2);
+        s2.close();
+
+        context.deleteDatabase(dbName);
+    }
+
+    @Test
     public void categoriesQuizScoresProgressAndAchievements_persistReliably() {
         // Verify SQLite LIKE search across question, answer, category, and empty result
         assertEquals(1, cardRepo.searchCards("Festival of Lights", "All").size());
