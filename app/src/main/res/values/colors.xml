@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Palette -->
+    <color name="cardora_primary">#3F51B5</color>
+    <color name="cardora_on_primary">#FFFFFF</color>
+    <color name="cardora_primary_container">#DDE1FF</color>
+    <color name="cardora_on_primary_container">#001453</color>
+
+    <color name="cardora_secondary">#5A5D72</color>
+    <color name="cardora_on_secondary">#FFFFFF</color>
+    <color name="cardora_secondary_container">#DFE1F9</color>
+    <color name="cardora_on_secondary_container">#171B2C</color>
+
+    <color name="cardora_surface">#FAF8FF</color>
+    <color name="cardora_on_surface">#1A1B21</color>
+    <color name="cardora_on_surface_variant">#45464F</color>
+    <color name="cardora_outline_variant">#C6C5D0</color>
+
+    <!-- Dark Brand Palette -->
+    <color name="cardora_primary_dark">#B9C3FF</color>
+    <color name="cardora_on_primary_dark">#06227E</color>
+    <color name="cardora_primary_container_dark">#25379C</color>
+    <color name="cardora_on_primary_container_dark">#DDE1FF</color>
+
+    <color name="cardora_surface_dark">#121318</color>
+    <color name="cardora_on_surface_dark">#E3E1E9</color>
+    <color name="cardora_on_surface_variant_dark">#C6C5D0</color>
+    <color name="cardora_outline_variant_dark">#45464F</color>
+
+    <!-- Launcher Icon -->
+    <color name="ic_launcher_background">#3F51B5</color>
+</resources>

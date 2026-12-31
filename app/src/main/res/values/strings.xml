@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cardora</string>
+    <string name="home_heading">Your workspace</string>
+    <string name="home_architecture_note">Built with Java, XML layouts, ViewBinding, Material 3, and a layered ViewModel + Repository architecture.</string>
+
+    <plurals name="card_count_summary">
+        <item quantity="one">%d card ready</item>
+        <item quantity="other">%d cards ready</item>
+    </plurals>
+</resources>

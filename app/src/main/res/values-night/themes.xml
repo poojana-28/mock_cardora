@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Cardora" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cardora_primary_dark</item>
+        <item name="colorOnPrimary">@color/cardora_on_primary_dark</item>
+        <item name="colorPrimaryContainer">@color/cardora_primary_container_dark</item>
+        <item name="colorOnPrimaryContainer">@color/cardora_on_primary_container_dark</item>
+        <item name="colorSurface">@color/cardora_surface_dark</item>
+        <item name="colorOnSurface">@color/cardora_on_surface_dark</item>
+        <item name="colorOnSurfaceVariant">@color/cardora_on_surface_variant_dark</item>
+        <item name="colorOutlineVariant">@color/cardora_outline_variant_dark</item>
+    </style>
+</resources>
