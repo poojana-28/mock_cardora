@@ -77,6 +77,29 @@ Every card, quiz question, article, vector illustration, bookmark, score, achiev
 
 ## Tech Flow
 
+```text
+Launcher Icon (Adaptive + Monochrome)
+        │
+        ▼
+  SplashActivity  ──►  MainActivity (Toolbar + Logo + Global Search + Compact 58dp Nav)
+                              │
+       ┌──────────┬───────────┼───────────┬───────────┐
+       ▼          ▼           ▼           ▼           ▼
+     Home    Flashcards   Quick Quiz    Learn      Profile
+  (Dashboard) (42 Cards)  (42 Qs/Hist) (12 Articles) (Stats/8 Badges)
+       │          │           │           │           │
+       └──────────┴─────► MainViewModel ◄─┘           │
+                               │                      │
+                               ▼                      ▼
+                    SQLite Repositories  ◄──  GlobalSearchEngine
+                               │
+                               ▼
+                   SafeDbExecutor (Fault-Tolerant)
+                      │                    │
+                      ▼                    ▼
+              cardora.db (v4)      SharedPreferences
+```
+
 **SQLite Tables (`cardora.db` v4):** `categories`, `flashcards`, `bookmarks` (FK cascade delete), `quiz_questions`, `scores`, `progress`, `achievements`.
 
 ---
