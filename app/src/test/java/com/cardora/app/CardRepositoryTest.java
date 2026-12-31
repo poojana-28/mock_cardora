@@ -15,21 +15,22 @@ import org.junit.Test;
 public class CardRepositoryTest {
 
     @Test
-    public void initialRepository_containsSeededCards() {
+    public void initialRepository_containsSeededCulturalCards() {
         CardRepository repository = new InMemoryCardRepository();
         assertFalse(repository.getAllCards().isEmpty());
-        assertEquals(4, repository.getCardCount());
-        assertEquals("Welcome to Cardora", repository.getAllCards().get(0).getTitle());
+        assertEquals(42, repository.getCardCount());
+        assertEquals("Indian", repository.getAllCards().get(0).getCategory());
     }
 
     @Test
     public void addCard_incrementsCountAndPrependsItem() {
         CardRepository repository = new InMemoryCardRepository();
-        CardItem newCard = new CardItem("card-new", "Project Notes", "Draft architecture ideas", "Android");
+        CardItem newCard = new CardItem("card-new", "What is Chai?", "Spiced Indian tea", "Indian",
+                "Masala chai combines black tea with ginger, cardamom, and milk.", "ic_culture_food");
 
         repository.addCard(newCard);
 
-        assertEquals(5, repository.getCardCount());
+        assertEquals(43, repository.getCardCount());
         assertEquals(newCard, repository.getAllCards().get(0));
     }
 }

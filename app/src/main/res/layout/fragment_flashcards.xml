@@ -32,7 +32,7 @@
             android:paddingVertical="@dimen/spacing_xs"
             android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
             android:textColor="@color/cardora_on_secondary_container"
-            tools:text="4 cards ready" />
+            tools:text="42 cards ready" />
 
     </LinearLayout>
 
@@ -58,25 +58,46 @@
                 android:text="@string/filter_all" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/filter_android"
+                android:id="@+id/filter_indian"
                 style="@style/Widget.Cardora.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filter_android" />
+                android:text="@string/filter_indian" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/filter_design"
+                android:id="@+id/filter_japanese"
                 style="@style/Widget.Cardora.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filter_design" />
+                android:text="@string/filter_japanese" />
 
             <com.google.android.material.chip.Chip
-                android:id="@+id/filter_getting_started"
+                android:id="@+id/filter_chinese"
                 style="@style/Widget.Cardora.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/filter_getting_started" />
+                android:text="@string/filter_chinese" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/filter_african"
+                style="@style/Widget.Cardora.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_african" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/filter_european"
+                style="@style/Widget.Cardora.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_european" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/filter_american"
+                style="@style/Widget.Cardora.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_american" />
 
         </com.google.android.material.chip.ChipGroup>
 

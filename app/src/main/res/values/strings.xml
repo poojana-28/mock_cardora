@@ -53,12 +53,18 @@
     <string name="input_error_empty">Please enter a title to preview</string>
 
     <!-- Flashcards Tab -->
-    <string name="flashcards_heading">Your Deck</string>
+    <string name="flashcards_heading">World Cultures</string>
     <string name="filter_all">All</string>
-    <string name="filter_android">Android</string>
-    <string name="filter_design">Design</string>
-    <string name="filter_getting_started">Getting Started</string>
-    <string name="flashcards_empty">No cards in this category yet.</string>
+    <string name="filter_indian">Indian</string>
+    <string name="filter_japanese">Japanese</string>
+    <string name="filter_chinese">Chinese</string>
+    <string name="filter_african">African</string>
+    <string name="filter_european">European</string>
+    <string name="filter_american">American</string>
+    <string name="filter_android">Indian</string>
+    <string name="filter_design">Japanese</string>
+    <string name="filter_getting_started">Chinese</string>
+    <string name="flashcards_empty">No cards in this culture yet.</string>
     <string name="flashcards_card_tapped">Selected: %1$s</string>
 
     <!-- Quick Add Tab -->

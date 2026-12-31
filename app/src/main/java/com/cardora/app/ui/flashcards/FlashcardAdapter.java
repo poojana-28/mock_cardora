@@ -1,6 +1,8 @@
 package com.cardora.app.ui.flashcards;
 
+import android.text.TextUtils;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -8,11 +10,13 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.CardItem;
 import com.cardora.app.databinding.ItemFlashcardBinding;
 
 /**
- * Reusable ListAdapter rendering Cardora flashcards with DiffUtil updates.
+ * Reusable ListAdapter rendering cultural flashcards with regional artwork,
+ * category pill, question, answer, and explanation.
  */
 public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.CardViewHolder> {
 
@@ -69,6 +73,22 @@ public class FlashcardAdapter extends ListAdapter<CardItem, FlashcardAdapter.Car
             binding.itemCategory.setText(item.getCategory());
             binding.itemTitle.setText(item.getTitle());
             binding.itemSubtitle.setText(item.getSubtitle());
+
+            if (TextUtils.isEmpty(item.getExplanation())) {
+                binding.itemExplanation.setVisibility(View.GONE);
+            } else {
+                binding.itemExplanation.setVisibility(View.VISIBLE);
+                binding.itemExplanation.setText(item.getExplanation());
+            }
+
+            binding.itemImageContainer.setBackgroundResource(
+                    CultureImageMapper.getRegionBackgroundRes(item.getCategory())
+            );
+            binding.itemImageIcon.setImageResource(
+                    CultureImageMapper.getTopicIconRes(item.getImageResName())
+            );
+            binding.itemImageIcon.setContentDescription(item.getCategory());
+
             binding.getRoot().setOnClickListener(v -> listener.onCardClick(item));
         }
     }

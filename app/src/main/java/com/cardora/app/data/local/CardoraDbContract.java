@@ -7,7 +7,7 @@ package com.cardora.app.data.local;
 public final class CardoraDbContract {
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 1;
+    public static final int DATABASE_VERSION = 2;
 
     private CardoraDbContract() {
         // Prevent instantiation
@@ -35,6 +35,8 @@ public final class CardoraDbContract {
         public static final String COL_TITLE = "title";
         public static final String COL_SUBTITLE = "subtitle";
         public static final String COL_CATEGORY = "category";
+        public static final String COL_EXPLANATION = "explanation";
+        public static final String COL_IMAGE_RES = "image_res";
         public static final String COL_CREATED_AT = "created_at";
 
         public static final String SQL_CREATE =
@@ -43,6 +45,8 @@ public final class CardoraDbContract {
                         + COL_TITLE + " TEXT NOT NULL, "
                         + COL_SUBTITLE + " TEXT NOT NULL, "
                         + COL_CATEGORY + " TEXT NOT NULL, "
+                        + COL_EXPLANATION + " TEXT NOT NULL DEFAULT '', "
+                        + COL_IMAGE_RES + " TEXT NOT NULL DEFAULT 'ic_culture_heritage', "
                         + COL_CREATED_AT + " INTEGER NOT NULL DEFAULT 0"
                         + ");";
     }

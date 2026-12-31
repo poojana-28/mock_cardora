@@ -63,22 +63,22 @@ public class MainActivityTest {
 
     @Test
     public void tabSwitch_preservesFilterAndQuickCardCreation() {
-        // Select Android filter in Flashcards
+        // Select Indian filter in Flashcards
         onView(withId(R.id.nav_flashcards)).perform(click());
-        onView(withId(R.id.filter_android)).perform(click()).check(matches(isChecked()));
+        onView(withId(R.id.filter_indian)).perform(click()).check(matches(isChecked()));
 
         // Switch to Quick tab and add a card
         onView(withId(R.id.nav_quick)).perform(click());
         onView(withId(R.id.quick_title_input))
-                .perform(scrollTo(), replaceText("What is Hilt?"), closeSoftKeyboard());
+                .perform(scrollTo(), replaceText("What is Lassi?"), closeSoftKeyboard());
         onView(withId(R.id.quick_answer_input))
-                .perform(scrollTo(), replaceText("Dependency injection library for Android."), closeSoftKeyboard());
+                .perform(scrollTo(), replaceText("Traditional yogurt-based Indian drink."), closeSoftKeyboard());
         onView(withId(R.id.btn_quick_save)).perform(scrollTo(), click());
 
         // Return to Flashcards and verify filter remained selected
         onView(withId(R.id.nav_flashcards)).perform(click());
-        onView(withId(R.id.filter_android)).check(matches(isChecked()));
-        onView(withText("What is Hilt?")).check(matches(isDisplayed()));
+        onView(withId(R.id.filter_indian)).check(matches(isChecked()));
+        onView(withText("What is Lassi?")).check(matches(isDisplayed()));
     }
 
     @Test

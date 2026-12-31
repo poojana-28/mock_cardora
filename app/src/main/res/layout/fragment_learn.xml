@@ -36,7 +36,7 @@
                 android:paddingVertical="@dimen/spacing_xs"
                 android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
                 android:textColor="@color/cardora_on_secondary_container"
-                tools:text="1 of 4" />
+                tools:text="1 of 42" />
 
         </LinearLayout>
 
@@ -50,18 +50,27 @@
             android:focusable="true">
 
             <LinearLayout
+                android:id="@+id/learn_card_bg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_hero_gradient"
                 android:gravity="center"
-                android:minHeight="240dp"
+                android:minHeight="280dp"
                 android:orientation="vertical"
                 android:padding="@dimen/spacing_lg">
+
+                <ImageView
+                    android:id="@+id/learn_card_icon"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@string/learn_heading"
+                    android:src="@drawable/ic_culture_festival" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/learn_side_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
                     android:background="@drawable/bg_pill_translucent"
                     android:paddingHorizontal="@dimen/spacing_md_sm"
                     android:paddingVertical="@dimen/spacing_xs"
@@ -73,20 +82,32 @@
                     android:id="@+id/learn_card_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:gravity="center"
                     android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium"
                     android:textColor="@android:color/white"
-                    tools:text="What is Material 3?" />
+                    tools:text="Which Indian festival is known as the Festival of Lights?" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/learn_card_explanation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                    android:textColor="@color/cardora_white_90"
+                    android:visibility="gone"
+                    tools:text="Diwali symbolizes the victory of light over darkness through diyas and rangoli."
+                    tools:visibility="visible" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/learn_card_category"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:layout_marginTop="@dimen/spacing_md"
                     android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
                     android:textColor="@color/cardora_white_90"
-                    tools:text="Design" />
+                    tools:text="Indian" />
 
             </LinearLayout>
 

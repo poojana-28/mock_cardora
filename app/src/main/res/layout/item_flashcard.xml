@@ -11,35 +11,73 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/card_padding">
+        android:orientation="horizontal"
+        android:padding="@dimen/card_padding_compact">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/item_category"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_swatch_mist"
-            android:paddingHorizontal="@dimen/spacing_sm"
-            android:paddingVertical="@dimen/spacing_xxs"
-            android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
-            android:textColor="@color/cardora_on_secondary_container"
-            tools:text="Android" />
+        <!-- Regional gradient thumbnail with cultural vector artwork -->
+        <FrameLayout
+            android:id="@+id/item_image_container"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_gravity="top"
+            android:background="@drawable/bg_culture_indian">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/item_title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:textAppearance="@style/TextAppearance.Cardora.TitleMedium"
-            tools:text="Why use ViewModel?" />
+            <ImageView
+                android:id="@+id/item_image_icon"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_culture_festival" />
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/item_subtitle"
-            android:layout_width="match_parent"
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_xs"
-            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
-            tools:text="Holds UI state across configuration changes." />
+            android:layout_marginStart="@dimen/spacing_md_sm"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/item_category"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_swatch_mist"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="@dimen/spacing_xxs"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                android:textColor="@color/cardora_on_secondary_container"
+                tools:text="Indian" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/item_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.Cardora.TitleSmall"
+                tools:text="Which Indian festival is known as the Festival of Lights?" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/item_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xxs"
+                android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                android:textColor="?attr/colorPrimary"
+                tools:text="Diwali (Deepavali)" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/item_explanation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="@style/TextAppearance.Cardora.BodySmall"
+                tools:text="Celebrated with clay oil lamps, rangoli art, and sweets." />
+
+        </LinearLayout>
 
     </LinearLayout>
 

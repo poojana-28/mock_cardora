@@ -63,8 +63,8 @@ public class CardoraDatabaseTest {
 
     @Test
     public void initialSeed_populatesCoreTables() {
-        assertTrue(categoryRepo.getAllCategories().size() >= 3);
-        assertTrue(cardRepo.getCardCount() >= 4);
+        assertEquals(6, categoryRepo.getAllCategories().size());
+        assertEquals(42, cardRepo.getCardCount());
         assertTrue(quizRepo.getAllQuestions().size() >= 3);
         assertTrue(achievementRepo.getAllAchievements().size() >= 4);
     }

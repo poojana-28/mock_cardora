@@ -52,7 +52,13 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(@NonNull SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Non-destructive placeholder: ensure any new tables exist and preserve user data.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE " + FlashcardsTable.TABLE_NAME
+                    + " ADD COLUMN " + FlashcardsTable.COL_EXPLANATION + " TEXT NOT NULL DEFAULT ''");
+            db.execSQL("ALTER TABLE " + FlashcardsTable.TABLE_NAME
+                    + " ADD COLUMN " + FlashcardsTable.COL_IMAGE_RES + " TEXT NOT NULL DEFAULT 'ic_culture_heritage'");
+        }
+        // Ensure all tables exist and idempotently seed new cultural flashcards.
         db.execSQL(CategoriesTable.SQL_CREATE);
         db.execSQL(FlashcardsTable.SQL_CREATE);
         db.execSQL(BookmarksTable.SQL_CREATE);

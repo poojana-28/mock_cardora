@@ -100,6 +100,8 @@ public class SqliteCardRepository implements CardRepository {
         values.put(FlashcardsTable.COL_TITLE, card.getTitle());
         values.put(FlashcardsTable.COL_SUBTITLE, card.getSubtitle());
         values.put(FlashcardsTable.COL_CATEGORY, card.getCategory());
+        values.put(FlashcardsTable.COL_EXPLANATION, card.getExplanation());
+        values.put(FlashcardsTable.COL_IMAGE_RES, card.getImageResName());
         values.put(FlashcardsTable.COL_CREATED_AT, System.currentTimeMillis());
         db.insertWithOnConflict(FlashcardsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE);
     }
@@ -111,6 +113,8 @@ public class SqliteCardRepository implements CardRepository {
         values.put(FlashcardsTable.COL_TITLE, card.getTitle());
         values.put(FlashcardsTable.COL_SUBTITLE, card.getSubtitle());
         values.put(FlashcardsTable.COL_CATEGORY, card.getCategory());
+        values.put(FlashcardsTable.COL_EXPLANATION, card.getExplanation());
+        values.put(FlashcardsTable.COL_IMAGE_RES, card.getImageResName());
         int rows = db.update(
                 FlashcardsTable.TABLE_NAME,
                 values,
@@ -144,11 +148,17 @@ public class SqliteCardRepository implements CardRepository {
 
     @NonNull
     private CardItem fromCursor(@NonNull Cursor cursor) {
+        int expIdx = cursor.getColumnIndex(FlashcardsTable.COL_EXPLANATION);
+        int imgIdx = cursor.getColumnIndex(FlashcardsTable.COL_IMAGE_RES);
+        String explanation = expIdx >= 0 ? cursor.getString(expIdx) : "";
+        String imageRes = imgIdx >= 0 ? cursor.getString(imgIdx) : CardItem.DEFAULT_IMAGE_RES;
         return new CardItem(
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_ID)),
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_TITLE)),
                 cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_SUBTITLE)),
-                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_CATEGORY))
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_CATEGORY)),
+                explanation == null ? "" : explanation,
+                imageRes == null || imageRes.isEmpty() ? CardItem.DEFAULT_IMAGE_RES : imageRes
         );
     }
 }

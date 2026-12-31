@@ -19,8 +19,8 @@ import com.cardora.app.ui.main.MainViewModel;
 import java.util.List;
 
 /**
- * Flashcards tab displaying the filterable deck via RecyclerView + DiffUtil.
- * Selected filter state is preserved in {@link MainViewModel} and savedInstanceState.
+ * Flashcards tab displaying 42+ cultural flashcards filterable across
+ * Indian, Japanese, Chinese, African, European, and American cultures.
  */
 public class FlashcardsFragment extends BaseFragment {
 
@@ -45,7 +45,7 @@ public class FlashcardsFragment extends BaseFragment {
 
         viewModel = getMainViewModel();
         adapter = new FlashcardAdapter(card ->
-                showMessage(view, getString(R.string.flashcards_card_tapped, card.getTitle()))
+                showMessage(view, getString(R.string.flashcards_card_tapped, card.getSubtitle()))
         );
 
         binding.flashcardsRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
@@ -61,12 +61,18 @@ public class FlashcardsFragment extends BaseFragment {
 
         binding.filterChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
             String category = AppConstants.CATEGORY_ALL;
-            if (checkedIds.contains(R.id.filter_android)) {
-                category = getString(R.string.filter_android);
-            } else if (checkedIds.contains(R.id.filter_design)) {
-                category = getString(R.string.filter_design);
-            } else if (checkedIds.contains(R.id.filter_getting_started)) {
-                category = getString(R.string.filter_getting_started);
+            if (checkedIds.contains(R.id.filter_indian)) {
+                category = getString(R.string.filter_indian);
+            } else if (checkedIds.contains(R.id.filter_japanese)) {
+                category = getString(R.string.filter_japanese);
+            } else if (checkedIds.contains(R.id.filter_chinese)) {
+                category = getString(R.string.filter_chinese);
+            } else if (checkedIds.contains(R.id.filter_african)) {
+                category = getString(R.string.filter_african);
+            } else if (checkedIds.contains(R.id.filter_european)) {
+                category = getString(R.string.filter_european);
+            } else if (checkedIds.contains(R.id.filter_american)) {
+                category = getString(R.string.filter_american);
             }
             viewModel.setSelectedCategory(category);
         });
@@ -90,12 +96,18 @@ public class FlashcardsFragment extends BaseFragment {
     }
 
     private void syncFilterChip(@NonNull String category) {
-        if (getString(R.string.filter_android).equalsIgnoreCase(category)) {
-            if (!binding.filterAndroid.isChecked()) binding.filterAndroid.setChecked(true);
-        } else if (getString(R.string.filter_design).equalsIgnoreCase(category)) {
-            if (!binding.filterDesign.isChecked()) binding.filterDesign.setChecked(true);
-        } else if (getString(R.string.filter_getting_started).equalsIgnoreCase(category)) {
-            if (!binding.filterGettingStarted.isChecked()) binding.filterGettingStarted.setChecked(true);
+        if (getString(R.string.filter_indian).equalsIgnoreCase(category)) {
+            if (!binding.filterIndian.isChecked()) binding.filterIndian.setChecked(true);
+        } else if (getString(R.string.filter_japanese).equalsIgnoreCase(category)) {
+            if (!binding.filterJapanese.isChecked()) binding.filterJapanese.setChecked(true);
+        } else if (getString(R.string.filter_chinese).equalsIgnoreCase(category)) {
+            if (!binding.filterChinese.isChecked()) binding.filterChinese.setChecked(true);
+        } else if (getString(R.string.filter_african).equalsIgnoreCase(category)) {
+            if (!binding.filterAfrican.isChecked()) binding.filterAfrican.setChecked(true);
+        } else if (getString(R.string.filter_european).equalsIgnoreCase(category)) {
+            if (!binding.filterEuropean.isChecked()) binding.filterEuropean.setChecked(true);
+        } else if (getString(R.string.filter_american).equalsIgnoreCase(category)) {
+            if (!binding.filterAmerican.isChecked()) binding.filterAmerican.setChecked(true);
         } else {
             if (!binding.filterAll.isChecked()) binding.filterAll.setChecked(true);
         }

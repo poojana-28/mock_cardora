@@ -1,6 +1,7 @@
 package com.cardora.app.ui.learn;
 
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import androidx.annotation.Nullable;
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.constants.AppConstants;
+import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.CardItem;
 import com.cardora.app.databinding.FragmentLearnBinding;
 import com.cardora.app.ui.main.MainViewModel;
@@ -19,8 +21,8 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Learn tab offering an interactive question/answer flip study card.
- * Preserves current card index and revealed side across tab switches and rotations.
+ * Learn tab offering an interactive cultural flip card with regional artwork,
+ * question, answer, and detailed explanation.
  */
 public class LearnFragment extends BaseFragment {
 
@@ -92,6 +94,7 @@ public class LearnFragment extends BaseFragment {
             binding.learnCardText.setText(R.string.learn_empty);
             binding.learnSideLabel.setVisibility(View.INVISIBLE);
             binding.learnCardCategory.setVisibility(View.INVISIBLE);
+            binding.learnCardExplanation.setVisibility(View.GONE);
             binding.btnLearnFlip.setEnabled(false);
             binding.btnLearnNext.setEnabled(false);
             return;
@@ -103,11 +106,20 @@ public class LearnFragment extends BaseFragment {
         binding.btnLearnFlip.setEnabled(true);
         binding.btnLearnNext.setEnabled(true);
 
+        binding.learnCardBg.setBackgroundResource(CultureImageMapper.getRegionBackgroundRes(card.getCategory()));
+        binding.learnCardIcon.setImageResource(CultureImageMapper.getTopicIconRes(card.getImageResName()));
         binding.learnProgress.setText(getString(R.string.learn_progress, currentIndex + 1, currentCards.size()));
         binding.learnSideLabel.setText(showingAnswer ? R.string.learn_side_answer : R.string.learn_side_question);
         binding.learnCardText.setText(showingAnswer ? card.getSubtitle() : card.getTitle());
         binding.learnCardCategory.setText(card.getCategory());
         binding.btnLearnFlip.setText(showingAnswer ? R.string.learn_btn_hide : R.string.learn_btn_reveal);
+
+        if (showingAnswer && !TextUtils.isEmpty(card.getExplanation())) {
+            binding.learnCardExplanation.setVisibility(View.VISIBLE);
+            binding.learnCardExplanation.setText(card.getExplanation());
+        } else {
+            binding.learnCardExplanation.setVisibility(View.GONE);
+        }
     }
 
     @Override

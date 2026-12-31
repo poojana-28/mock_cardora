@@ -9,9 +9,14 @@ import com.cardora.app.data.local.CardoraDbContract.AchievementsTable;
 import com.cardora.app.data.local.CardoraDbContract.CategoriesTable;
 import com.cardora.app.data.local.CardoraDbContract.FlashcardsTable;
 import com.cardora.app.data.local.CardoraDbContract.QuizQuestionsTable;
+import com.cardora.app.data.model.CardItem;
+import com.cardora.app.data.model.Category;
+
+import java.util.List;
 
 /**
- * Provides idempotent initial seed data so Cardora works offline from first launch.
+ * Provides idempotent initial seed data so Cardora works offline from first launch
+ * with 42 curated cultural flashcards across 6 global regions.
  */
 public final class DatabaseSeeder {
 
@@ -34,71 +39,45 @@ public final class DatabaseSeeder {
     }
 
     private static void seedCategories(@NonNull SQLiteDatabase db) {
-        insertCategory(db, "cat-getting-started", "Getting Started", "Intro cards and workspace basics.", "#4338CA");
-        insertCategory(db, "cat-design", "Design", "Material Design 3 tokens, typography, and layout.", "#7C3AED");
-        insertCategory(db, "cat-android", "Android", "Core native Android architecture and APIs.", "#9333EA");
-    }
-
-    private static void insertCategory(
-            @NonNull SQLiteDatabase db,
-            @NonNull String id,
-            @NonNull String name,
-            @NonNull String description,
-            @NonNull String colorHex
-    ) {
-        ContentValues values = new ContentValues();
-        values.put(CategoriesTable.COL_ID, id);
-        values.put(CategoriesTable.COL_NAME, name);
-        values.put(CategoriesTable.COL_DESCRIPTION, description);
-        values.put(CategoriesTable.COL_COLOR_HEX, colorHex);
-        db.insertWithOnConflict(CategoriesTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        for (Category category : CulturalSeedData.getCategories()) {
+            ContentValues values = new ContentValues();
+            values.put(CategoriesTable.COL_ID, category.getId());
+            values.put(CategoriesTable.COL_NAME, category.getName());
+            values.put(CategoriesTable.COL_DESCRIPTION, category.getDescription());
+            values.put(CategoriesTable.COL_COLOR_HEX, category.getColorHex());
+            db.insertWithOnConflict(CategoriesTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        }
     }
 
     private static void seedFlashcards(@NonNull SQLiteDatabase db, long now) {
-        insertCard(db, "welcome-1", "Welcome to Cardora",
-                "Your clean native Android foundation with offline SQLite storage is ready.",
-                "Getting Started", now + 4);
-        insertCard(db, "card-2", "What is Material 3?",
-                "Google's adaptable design system built on color tokens, typography, and shapes.",
-                "Design", now + 3);
-        insertCard(db, "card-3", "Why use ViewModel?",
-                "Holds UI state across configuration changes like screen rotation.",
-                "Android", now + 2);
-        insertCard(db, "card-4", "What does Repository do?",
-                "Abstracts data sources so UI code stays decoupled from storage details.",
-                "Android", now + 1);
-    }
-
-    private static void insertCard(
-            @NonNull SQLiteDatabase db,
-            @NonNull String id,
-            @NonNull String title,
-            @NonNull String subtitle,
-            @NonNull String category,
-            long createdAt
-    ) {
-        ContentValues values = new ContentValues();
-        values.put(FlashcardsTable.COL_ID, id);
-        values.put(FlashcardsTable.COL_TITLE, title);
-        values.put(FlashcardsTable.COL_SUBTITLE, subtitle);
-        values.put(FlashcardsTable.COL_CATEGORY, category);
-        values.put(FlashcardsTable.COL_CREATED_AT, createdAt);
-        db.insertWithOnConflict(FlashcardsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        List<CardItem> cards = CulturalSeedData.getFlashcards();
+        for (int i = 0; i < cards.size(); i++) {
+            CardItem card = cards.get(i);
+            ContentValues values = new ContentValues();
+            values.put(FlashcardsTable.COL_ID, card.getId());
+            values.put(FlashcardsTable.COL_TITLE, card.getTitle());
+            values.put(FlashcardsTable.COL_SUBTITLE, card.getSubtitle());
+            values.put(FlashcardsTable.COL_CATEGORY, card.getCategory());
+            values.put(FlashcardsTable.COL_EXPLANATION, card.getExplanation());
+            values.put(FlashcardsTable.COL_IMAGE_RES, card.getImageResName());
+            values.put(FlashcardsTable.COL_CREATED_AT, now + (cards.size() - i));
+            db.insertWithOnConflict(FlashcardsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        }
     }
 
     private static void seedQuizQuestions(@NonNull SQLiteDatabase db) {
-        insertQuestion(db, "quiz-1", "Android",
-                "Which component survives configuration changes like screen rotation?",
-                "Activity", "ViewModel", "Intent", "BroadcastReceiver", 1,
-                "ViewModel retains UI-related data across Activity recreation.");
-        insertQuestion(db, "quiz-2", "Design",
-                "Which Material 3 token defines the soft lavender-tinted background for secondary buttons?",
-                "colorPrimary", "colorSecondaryContainer", "colorError", "colorOutline", 1,
-                "colorSecondaryContainer provides tonal surfaces for secondary actions and chips.");
-        insertQuestion(db, "quiz-3", "Android",
-                "Which class manages SQLite schema creation and version upgrades natively?",
-                "SQLiteOpenHelper", "SharedPreferences", "LayoutInflater", "RecyclerView", 0,
-                "SQLiteOpenHelper handles onCreate, onUpgrade, and connection lifecycle.");
+        insertQuestion(db, "quiz-1", "Indian",
+                "Which Indian festival is celebrated as the Festival of Lights?",
+                "Holi", "Diwali", "Onam", "Bihu", 1,
+                "Diwali celebrates the triumph of light over darkness with clay oil lamps and rangoli.");
+        insertQuestion(db, "quiz-2", "Japanese",
+                "Which Japanese art repairs broken pottery with gold-dusted lacquer?",
+                "Origami", "Ikebana", "Kintsugi", "Kabuki", 2,
+                "Kintsugi highlights repaired cracks with gold, celebrating history and wabi-sabi.");
+        insertQuestion(db, "quiz-3", "African",
+                "Which brightly woven strip-cloth from Ghana is associated with Akan royalty?",
+                "Kente", "Tartan", "Kimono", "Sari", 0,
+                "Kente cloth uses vibrant geometric weaves where each color carries symbolic meaning.");
     }
 
     private static void insertQuestion(
@@ -127,10 +106,10 @@ public final class DatabaseSeeder {
     }
 
     private static void seedAchievements(@NonNull SQLiteDatabase db) {
-        insertAchievement(db, "ach-first-review", "First Review", "Review your first flashcard in Learn.", 1);
-        insertAchievement(db, "ach-five-cards", "Deck Builder", "Create or collect 5 flashcards.", 5);
-        insertAchievement(db, "ach-quiz-master", "Quiz Starter", "Complete your first offline quiz.", 1);
-        insertAchievement(db, "ach-bookmarker", "Curator", "Bookmark 2 important flashcards.", 2);
+        insertAchievement(db, "ach-first-review", "First Review", "Review your first cultural flashcard in Learn.", 1);
+        insertAchievement(db, "ach-five-cards", "World Explorer", "Collect 43 or more flashcards in your deck.", 43);
+        insertAchievement(db, "ach-quiz-master", "Quiz Starter", "Complete your first offline cultural quiz.", 1);
+        insertAchievement(db, "ach-bookmarker", "Curator", "Bookmark 2 favorite cultural flashcards.", 2);
     }
 
     private static void insertAchievement(

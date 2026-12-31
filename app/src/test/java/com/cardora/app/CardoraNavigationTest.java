@@ -13,7 +13,7 @@ import org.junit.Test;
 import java.util.List;
 
 /**
- * Local unit tests verifying Cardora's 5-tab navigation mapping and deck filtering.
+ * Local unit tests verifying Cardora's 5-tab navigation mapping and regional deck filtering.
  */
 public class CardoraNavigationTest {
 
@@ -25,7 +25,6 @@ public class CardoraNavigationTest {
         assertEquals(AppTab.QUICK, AppTab.fromMenuItemId(R.id.nav_quick));
         assertEquals(AppTab.LEARN, AppTab.fromMenuItemId(R.id.nav_learn));
         assertEquals(AppTab.PROFILE, AppTab.fromMenuItemId(R.id.nav_profile));
-        // Unknown id safely falls back to Home
         assertEquals(AppTab.HOME, AppTab.fromMenuItemId(-1));
     }
 
@@ -33,12 +32,10 @@ public class CardoraNavigationTest {
     public void repository_supportsCategoryFilteringAndAllCategory() {
         InMemoryCardRepository repository = new InMemoryCardRepository();
         List<CardItem> all = repository.getAllCards();
-        assertEquals(4, all.size());
+        assertEquals(42, all.size());
         assertEquals("All", AppConstants.CATEGORY_ALL);
 
-        long androidCount = all.stream()
-                .filter(card -> "Android".equalsIgnoreCase(card.getCategory()))
-                .count();
-        assertTrue(androidCount >= 2);
+        long indianCount = repository.getCardsByCategory("Indian").size();
+        assertTrue(indianCount >= 8);
     }
 }

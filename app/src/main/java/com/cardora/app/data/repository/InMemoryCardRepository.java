@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.cardora.app.core.constants.AppConstants;
+import com.cardora.app.data.local.CulturalSeedData;
 import com.cardora.app.data.model.CardItem;
 
 import java.util.ArrayList;
@@ -19,30 +20,7 @@ public class InMemoryCardRepository implements CardRepository {
     private final List<CardItem> cards = new ArrayList<>();
 
     public InMemoryCardRepository() {
-        cards.add(new CardItem(
-                "welcome-1",
-                "Welcome to Cardora",
-                "Your clean native Android foundation with Material 3 is ready.",
-                "Getting Started"
-        ));
-        cards.add(new CardItem(
-                "card-2",
-                "What is Material 3?",
-                "Google's adaptable design system built on color tokens, typography, and shapes.",
-                "Design"
-        ));
-        cards.add(new CardItem(
-                "card-3",
-                "Why use ViewModel?",
-                "Holds UI state across configuration changes like screen rotation.",
-                "Android"
-        ));
-        cards.add(new CardItem(
-                "card-4",
-                "What does Repository do?",
-                "Abstracts data sources so UI code stays decoupled from storage details.",
-                "Android"
-        ));
+        cards.addAll(CulturalSeedData.getFlashcards());
     }
 
     @NonNull
