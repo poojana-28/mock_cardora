@@ -77,33 +77,6 @@ Every card, quiz question, article, vector illustration, bookmark, score, achiev
 
 ## Tech Flow
 
-```mermaid
-flowchart TD
-    Launch["Launcher Icon (Adaptive + Monochrome)"] --> Splash["SplashActivity (Branded Gradient)"]
-    Splash --> Main["MainActivity (Toolbar + Global Search + Bottom Nav)"]
-
-    Main --> Home["HomeFragment (Dashboard & Daily Challenges)"]
-    Main --> Flash["FlashcardsFragment (42 Cards, Search, 3D Flip, Saved)"]
-    Main --> Quiz["QuickFragment (42 Quiz Qs, Scoring, History)"]
-    Main --> Learn["LearnFragment (12 Offline Articles & Reader)"]
-    Main --> Profile["ProfileFragment (Stats, Progress, 8 Badges)"]
-
-    Home --> VM["MainViewModel (LiveData + State Preservation)"]
-    Flash --> VM
-    Quiz --> VM
-    Learn --> Articles["CulturalArticlesData (Offline Library)"]
-    Profile --> VM
-    Main --> GlobalSearch["GlobalSearchEngine (Unified Offline Search)"]
-
-    VM --> Repos["SQLite Repositories + DailyChallengeManager"]
-    GlobalSearch --> Repos
-    GlobalSearch --> Articles
-
-    Repos --> Safe["SafeDbExecutor (Graceful Error Handling)"]
-    Safe --> DB[("cardora.db (SQLite v4)")]
-    Repos --> Prefs[("SharedPreferences (Daily Points & Flags)")]
-```
-
 **SQLite Tables (`cardora.db` v4):** `categories`, `flashcards`, `bookmarks` (FK cascade delete), `quiz_questions`, `scores`, `progress`, `achievements`.
 
 ---
