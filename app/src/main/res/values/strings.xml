@@ -83,8 +83,11 @@
     <string name="filter_android">Indian</string>
     <string name="filter_design">Japanese</string>
     <string name="filter_getting_started">Chinese</string>
-    <string name="flashcards_empty">No cards in this culture yet.</string>
+    <string name="flashcards_empty">No matching flashcards found.</string>
     <string name="flashcards_saved_empty">No saved cards yet. Tap the bookmark icon on any card to save it offline.</string>
+    <string name="flashcards_search_hint">Search question, answer, or culture…</string>
+    <string name="flashcards_clear_filters">Clear Filters</string>
+    <string name="flashcards_filters_cleared">Search and filters cleared</string>
     <string name="flashcards_card_tapped">Showing: %1$s</string>
     <string name="flashcards_tap_hint">Tap card to reveal answer</string>
     <string name="flashcards_tap_hide_hint">Tap card to return to question</string>

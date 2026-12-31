@@ -72,6 +72,45 @@ public class SqliteCardRepository implements CardRepository {
         return result;
     }
 
+    @NonNull
+    @Override
+    public List<CardItem> searchCards(@NonNull String query, @NonNull String category) {
+        String trimmed = query.trim();
+        if (trimmed.isEmpty()) {
+            return getCardsByCategory(category);
+        }
+        String pattern = "%" + trimmed + "%";
+        boolean isAll = AppConstants.CATEGORY_ALL.equalsIgnoreCase(category);
+        String selection = "("
+                + FlashcardsTable.COL_TITLE + " LIKE ? COLLATE NOCASE OR "
+                + FlashcardsTable.COL_SUBTITLE + " LIKE ? COLLATE NOCASE OR "
+                + FlashcardsTable.COL_CATEGORY + " LIKE ? COLLATE NOCASE OR "
+                + FlashcardsTable.COL_EXPLANATION + " LIKE ? COLLATE NOCASE"
+                + ")"
+                + (isAll ? "" : " AND " + FlashcardsTable.COL_CATEGORY + " = ? COLLATE NOCASE");
+
+        String[] selectionArgs = isAll
+                ? new String[]{pattern, pattern, pattern, pattern}
+                : new String[]{pattern, pattern, pattern, pattern, category};
+
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        List<CardItem> result = new ArrayList<>();
+        try (Cursor cursor = db.query(
+                FlashcardsTable.TABLE_NAME,
+                null,
+                selection,
+                selectionArgs,
+                null,
+                null,
+                FlashcardsTable.COL_CREATED_AT + " DESC"
+        )) {
+            while (cursor.moveToNext()) {
+                result.add(fromCursor(cursor));
+            }
+        }
+        return result;
+    }
+
     @Nullable
     @Override
     public CardItem getCardById(@NonNull String id) {

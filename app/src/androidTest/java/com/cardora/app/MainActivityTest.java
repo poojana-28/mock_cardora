@@ -125,6 +125,18 @@ public class MainActivityTest {
     }
 
     @Test
+    public void flashcards_searchEmptyStateAndClearFilters() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.flashcards_search_input))
+                .perform(replaceText("xyznonexistent"), closeSoftKeyboard());
+        onView(withId(R.id.flashcards_empty_container)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.btn_clear_filters)).perform(click());
+        onView(withId(R.id.flashcard_viewer_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.filter_all)).check(matches(isChecked()));
+    }
+
+    @Test
     public void rotation_preservesActiveTab() {
         onView(withId(R.id.nav_learn)).perform(click());
         onView(withId(R.id.btn_learn_flip)).perform(scrollTo(), click());

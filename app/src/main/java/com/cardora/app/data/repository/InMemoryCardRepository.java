@@ -44,6 +44,26 @@ public class InMemoryCardRepository implements CardRepository {
         return Collections.unmodifiableList(filtered);
     }
 
+    @NonNull
+    @Override
+    public List<CardItem> searchCards(@NonNull String query, @NonNull String category) {
+        String normalized = query.trim().toLowerCase();
+        List<CardItem> base = getCardsByCategory(category);
+        if (normalized.isEmpty()) {
+            return base;
+        }
+        List<CardItem> matches = new ArrayList<>();
+        for (CardItem item : base) {
+            if (item.getTitle().toLowerCase().contains(normalized)
+                    || item.getSubtitle().toLowerCase().contains(normalized)
+                    || item.getCategory().toLowerCase().contains(normalized)
+                    || item.getExplanation().toLowerCase().contains(normalized)) {
+                matches.add(item);
+            }
+        }
+        return Collections.unmodifiableList(matches);
+    }
+
     @Nullable
     @Override
     public CardItem getCardById(@NonNull String id) {

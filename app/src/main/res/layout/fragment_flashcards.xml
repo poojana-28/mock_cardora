@@ -45,6 +45,33 @@
 
         </LinearLayout>
 
+        <!-- Search Bar -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/flashcards_search_layout"
+            style="@style/Widget.Cardora.TextInputLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:hint="@string/flashcards_search_hint"
+            app:boxCornerRadiusBottomEnd="@dimen/radius_xl"
+            app:boxCornerRadiusBottomStart="@dimen/radius_xl"
+            app:boxCornerRadiusTopEnd="@dimen/radius_xl"
+            app:boxCornerRadiusTopStart="@dimen/radius_xl"
+            app:endIconMode="clear_text"
+            app:startIconDrawable="@drawable/ic_search"
+            app:startIconTint="?attr/colorPrimary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/flashcards_search_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
         <!-- Category Selection Chips -->
         <HorizontalScrollView
             android:layout_width="match_parent"
@@ -306,16 +333,33 @@
 
         </LinearLayout>
 
-        <!-- Empty State -->
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/flashcards_empty"
+        <!-- Empty State with Clear Filters Action -->
+        <LinearLayout
+            android:id="@+id/flashcards_empty_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
+            android:orientation="vertical"
             android:padding="@dimen/spacing_xl"
-            android:text="@string/flashcards_empty"
-            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
-            android:visibility="gone" />
+            android:visibility="gone">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/flashcards_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="@string/flashcards_empty"
+                android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_clear_filters"
+                style="@style/Widget.Cardora.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md_sm"
+                android:text="@string/flashcards_clear_filters" />
+
+        </LinearLayout>
 
         <!-- Full Deck List (Jump directly to any card) -->
         <com.google.android.material.textview.MaterialTextView

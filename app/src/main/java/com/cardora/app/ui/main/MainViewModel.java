@@ -116,4 +116,9 @@ public class MainViewModel extends ViewModel {
     public List<CardItem> filterCards(@NonNull String category) {
         return repository.getCardsByCategory(category);
     }
+
+    @NonNull
+    public List<CardItem> searchCards(@NonNull String query, @NonNull String category) {
+        return repository.searchCards(query, category);
+    }
 }

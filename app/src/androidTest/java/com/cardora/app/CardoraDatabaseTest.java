@@ -124,6 +124,13 @@ public class CardoraDatabaseTest {
 
     @Test
     public void categoriesQuizScoresProgressAndAchievements_persistReliably() {
+        // Verify SQLite LIKE search across question, answer, category, and empty result
+        assertEquals(1, cardRepo.searchCards("Festival of Lights", "All").size());
+        assertEquals(1, cardRepo.searchCards("kintsugi", "Japanese").size());
+        assertEquals(0, cardRepo.searchCards("kintsugi", "African").size());
+        assertEquals(7, cardRepo.searchCards("african", "African").size());
+        assertEquals(8, cardRepo.searchCards("african", "All").size());
+
         // Categories CRUD
         Category custom = new Category("cat-custom", "Testing", "QA & verification", "#7C3AED");
         categoryRepo.addCategory(custom);

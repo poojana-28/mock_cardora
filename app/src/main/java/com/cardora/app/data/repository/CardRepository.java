@@ -18,6 +18,9 @@ public interface CardRepository {
     @NonNull
     List<CardItem> getCardsByCategory(@NonNull String category);
 
+    @NonNull
+    List<CardItem> searchCards(@NonNull String query, @NonNull String category);
+
     @Nullable
     CardItem getCardById(@NonNull String id);
 

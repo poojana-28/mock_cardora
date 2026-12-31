@@ -3,7 +3,9 @@ package com.cardora.app.ui.flashcards;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,6 +41,7 @@ public class FlashcardsFragment extends BaseFragment {
 
     private static final String KEY_VIEWER_INDEX = "state_flashcards_viewer_index";
     private static final String KEY_VIEWER_ANSWER = "state_flashcards_viewer_answer";
+    private static final String KEY_SEARCH_QUERY = "state_flashcards_search_query";
     private static final long FLIP_HALF_DURATION_MS = 150L;
     private static final long SLIDE_DURATION_MS = 180L;
 
@@ -52,6 +55,7 @@ public class FlashcardsFragment extends BaseFragment {
     private int currentIndex = 0;
     private boolean showingAnswer = false;
     private boolean isAnimating = false;
+    private String currentQuery = "";
 
     @Nullable
     @Override
@@ -96,6 +100,10 @@ public class FlashcardsFragment extends BaseFragment {
         if (savedInstanceState != null) {
             currentIndex = savedInstanceState.getInt(KEY_VIEWER_INDEX, 0);
             showingAnswer = savedInstanceState.getBoolean(KEY_VIEWER_ANSWER, false);
+            currentQuery = savedInstanceState.getString(KEY_SEARCH_QUERY, "");
+            if (!TextUtils.isEmpty(currentQuery)) {
+                binding.flashcardsSearchInput.setText(currentQuery);
+            }
             String restoredCategory = savedInstanceState.getString(
                     AppConstants.KEY_SELECTED_CATEGORY,
                     AppConstants.CATEGORY_ALL
@@ -163,6 +171,39 @@ public class FlashcardsFragment extends BaseFragment {
         binding.btnBookmarkCard.setOnClickListener(v -> {
             if (filteredCards.isEmpty()) return;
             toggleBookmarkForCard(filteredCards.get(currentIndex), v);
+        });
+
+        binding.flashcardsSearchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String updated = s == null ? "" : s.toString();
+                if (!updated.equals(currentQuery)) {
+                    currentQuery = updated;
+                    currentIndex = 0;
+                    showingAnswer = false;
+                    String activeCategory = viewModel.getSelectedCategory().getValue();
+                    loadCategoryCards(activeCategory == null ? AppConstants.CATEGORY_ALL : activeCategory, false);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        binding.btnClearFilters.setOnClickListener(v -> {
+            currentQuery = "";
+            currentIndex = 0;
+            showingAnswer = false;
+            binding.flashcardsSearchInput.setText("");
+            viewModel.setSelectedCategory(AppConstants.CATEGORY_ALL);
+            syncFilterChip(AppConstants.CATEGORY_ALL);
+            loadCategoryCards(AppConstants.CATEGORY_ALL, false);
+            showMessage(v, R.string.flashcards_filters_cleared);
         });
     }
 
@@ -257,14 +298,14 @@ public class FlashcardsFragment extends BaseFragment {
 
         if (AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category)) {
             List<CardItem> saved = new ArrayList<>();
-            for (CardItem item : viewModel.filterCards(AppConstants.CATEGORY_ALL)) {
+            for (CardItem item : viewModel.searchCards(currentQuery, AppConstants.CATEGORY_ALL)) {
                 if (bookmarkedIds.contains(item.getId())) {
                     saved.add(item);
                 }
             }
             filteredCards = saved;
         } else {
-            filteredCards = viewModel.filterCards(category);
+            filteredCards = viewModel.searchCards(currentQuery, category);
         }
 
         adapter.setBookmarkedIds(bookmarkedIds);
@@ -277,11 +318,11 @@ public class FlashcardsFragment extends BaseFragment {
 
         boolean isEmpty = filteredCards.isEmpty();
         binding.flashcardsEmpty.setText(
-                AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category)
+                AppConstants.CATEGORY_SAVED.equalsIgnoreCase(category) && TextUtils.isEmpty(currentQuery.trim())
                         ? R.string.flashcards_saved_empty
                         : R.string.flashcards_empty
         );
-        binding.flashcardsEmpty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        binding.flashcardsEmptyContainer.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
         binding.flashcardViewerCard.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         binding.flashcardsProgressContainer.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
         binding.btnFlashcardFlip.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
@@ -363,6 +404,7 @@ public class FlashcardsFragment extends BaseFragment {
         outState.putString(AppConstants.KEY_SELECTED_CATEGORY, current);
         outState.putInt(KEY_VIEWER_INDEX, currentIndex);
         outState.putBoolean(KEY_VIEWER_ANSWER, showingAnswer);
+        outState.putString(KEY_SEARCH_QUERY, currentQuery);
     }
 
     @Override
