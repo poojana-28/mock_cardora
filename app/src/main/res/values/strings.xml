@@ -150,9 +150,20 @@
 
     <!-- Profile Tab -->
     <string name="profile_name">Cardora Learner</string>
-    <string name="profile_subtitle">Offline-first study workspace</string>
-    <string name="profile_stat_cards">Total Cards</string>
+    <string name="profile_subtitle">Offline-first cultural study profile</string>
+    <string name="profile_overall_progress">Overall Learning Progress</string>
+    <string name="profile_progress_summary">%1$d of %2$d cards studied (%3$d%%)</string>
+    <string name="profile_stat_cards">Studied Cards</string>
+    <string name="profile_stat_quizzes">Quizzes Done</string>
+    <string name="profile_stat_correct">Correct</string>
+    <string name="profile_stat_incorrect">Incorrect</string>
+    <string name="profile_stat_accuracy">Accuracy</string>
+    <string name="profile_stat_bookmarks">Bookmarks</string>
     <string name="profile_stat_reviewed">Reviewed</string>
+    <string name="profile_section_stats">SQLite Learning Statistics</string>
+    <string name="profile_section_achievements">Achievements</string>
+    <string name="profile_achievement_unlocked">Unlocked ✓</string>
+    <string name="profile_achievement_locked">Locked</string>
     <string name="profile_section_preferences">Appearance &amp; Workspace</string>
     <string name="profile_theme_row">Theme: Material 3 Light (Indigo / Lavender)</string>
     <string name="profile_storage_row">Storage: Offline SQLite Database (cardora.db)</string>

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_scroll_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
+    android:clipToPadding="false"
     android:fillViewport="true"
+    android:paddingBottom="@dimen/spacing_xl"
     tools:context=".ui.profile.ProfileFragment">
 
     <LinearLayout
@@ -15,25 +19,26 @@
 
         <!-- Profile Header Card -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.Cardora.Card"
+            style="@style/Widget.Cardora.Card.Hero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_gradient"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/card_padding">
 
                 <ImageView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:background="@drawable/bg_icon_container"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_pill_translucent"
                     android:contentDescription="@string/profile_name"
                     android:padding="@dimen/spacing_md_sm"
                     android:src="@drawable/ic_nav_profile"
-                    android:tint="@color/cardora_primary" />
+                    android:tint="@android:color/white" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -47,30 +52,93 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/profile_name"
-                        android:textAppearance="@style/TextAppearance.Cardora.TitleLarge" />
+                        android:textAppearance="@style/TextAppearance.Cardora.TitleLarge"
+                        android:textColor="@android:color/white" />
 
                     <com.google.android.material.textview.MaterialTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xxs"
                         android:text="@string/profile_subtitle"
-                        android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
+                        android:textAppearance="@style/TextAppearance.Cardora.BodySmall"
+                        android:textColor="@color/cardora_white_90" />
 
                 </LinearLayout>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/profile_points_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_translucent"
+                    android:paddingHorizontal="@dimen/spacing_md_sm"
+                    android:paddingVertical="@dimen/spacing_xs"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                    android:textColor="@android:color/white"
+                    tools:text="50 pts" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Stats Row (Reusing view_stat_card) -->
-        <LinearLayout
+        <!-- Overall Learning Progress Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/profile_progress_card"
+            style="@style/Widget.Cardora.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginTop="@dimen/spacing_md">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <com.google.android.material.textview.MaterialTextView
+                    style="@style/Widget.Cardora.SectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/profile_overall_progress" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/profile_overall_progress_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    app:indicatorColor="?attr/colorPrimary"
+                    app:trackColor="@color/cardora_primary_container"
+                    app:trackCornerRadius="@dimen/radius_xs"
+                    app:trackThickness="8dp" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/profile_overall_progress_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                    tools:text="12 of 42 cards studied (29%)" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 2x3 SQLite Statistics Grid -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.Cardora.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/profile_section_stats" />
+
+        <LinearLayout
+            android:id="@+id/profile_stats_row_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
             android:orientation="horizontal">
 
             <include
-                android:id="@+id/stat_total_cards"
+                android:id="@+id/stat_studied_cards"
                 layout="@layout/view_stat_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -78,7 +146,7 @@
                 android:layout_weight="1" />
 
             <include
-                android:id="@+id/stat_reviewed"
+                android:id="@+id/stat_completed_quizzes"
                 layout="@layout/view_stat_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -86,6 +154,73 @@
                 android:layout_weight="1" />
 
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/profile_stats_row_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/stat_correct_answers"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/stat_incorrect_answers"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/profile_stats_row_3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/stat_accuracy"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/stat_bookmarks"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <!-- Achievements Section -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.Cardora.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/profile_section_achievements" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/profile_achievements_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="4"
+            tools:listitem="@layout/item_achievement" />
 
         <!-- Workspace Preferences Card -->
         <com.google.android.material.card.MaterialCardView

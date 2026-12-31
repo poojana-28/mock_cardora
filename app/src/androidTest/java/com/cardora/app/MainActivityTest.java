@@ -56,6 +56,11 @@ public class MainActivityTest {
 
         onView(withId(R.id.nav_profile)).perform(click());
         onView(withId(R.id.profile_name)).check(matches(isDisplayed()));
+        onView(withId(R.id.profile_progress_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.profile_stats_row_1)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.profile_stats_row_2)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.profile_stats_row_3)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.profile_achievements_recycler)).perform(scrollTo()).check(matches(isDisplayed()));
 
         onView(withId(R.id.nav_home)).perform(click());
         onView(withId(R.id.welcome_card)).check(matches(isDisplayed()));
