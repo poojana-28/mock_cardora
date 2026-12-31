@@ -84,10 +84,14 @@ public final class DatabaseSeeder {
     }
 
     private static void seedAchievements(@NonNull SQLiteDatabase db) {
-        insertAchievement(db, "ach-first-review", "First Review", "Review your first cultural flashcard in Learn.", 1);
+        insertAchievement(db, "ach-first-review", "First Review", "Review your first cultural flashcard.", 1);
+        insertAchievement(db, "ach-ten-reviews", "Dedicated Learner", "Review 10 cultural flashcards.", 10);
+        insertAchievement(db, "ach-twenty-five-reviews", "Culture Scholar", "Review 25 cultural flashcards.", 25);
         insertAchievement(db, "ach-five-cards", "World Explorer", "Collect 43 or more flashcards in your deck.", 43);
-        insertAchievement(db, "ach-quiz-master", "Quiz Starter", "Complete your first offline cultural quiz.", 1);
         insertAchievement(db, "ach-bookmarker", "Curator", "Bookmark 2 favorite cultural flashcards.", 2);
+        insertAchievement(db, "ach-five-bookmarks", "Master Collector", "Bookmark 5 favorite cultural flashcards.", 5);
+        insertAchievement(db, "ach-quiz-master", "Quiz Starter", "Complete your first offline cultural quiz.", 1);
+        insertAchievement(db, "ach-daily-challenge", "Challenge Champion", "Complete a Daily Cultural Challenge.", 1);
     }
 
     private static void insertAchievement(

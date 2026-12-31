@@ -287,7 +287,6 @@ public class QuickFragment extends BaseFragment {
         quizFinished = true;
         String label = isDailyChallengeMode ? "Challenge (" + selectedDifficulty + ")" : selectedDifficulty;
         quizRepository.recordScore(label, score, questions.size());
-        achievementRepository.unlockAchievement("ach-quiz-master");
 
         if (isDailyChallengeMode) {
             int earned = dailyChallengeManager.completeChallengeIfEligible(
@@ -298,6 +297,7 @@ public class QuickFragment extends BaseFragment {
             }
             isDailyChallengeMode = false;
         }
+        ((CardoraApp) requireActivity().getApplication()).syncAchievementsWithProgress();
 
         refreshHistory();
         showResultsView();

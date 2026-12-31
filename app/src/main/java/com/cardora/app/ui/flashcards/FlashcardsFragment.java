@@ -209,8 +209,8 @@ public class FlashcardsFragment extends BaseFragment {
 
     private void toggleBookmarkForCard(@NonNull CardItem card, @NonNull View anchor) {
         boolean bookmarked = bookmarkRepository.toggleBookmark(card.getId());
-        if (bookmarked && bookmarkRepository.getBookmarkCount() >= 2) {
-            achievementRepository.unlockAchievement("ach-bookmarker");
+        if (bookmarked) {
+            ((CardoraApp) requireActivity().getApplication()).syncAchievementsWithProgress();
         }
         showMessage(anchor, bookmarked ? R.string.bookmark_added : R.string.bookmark_removed);
 

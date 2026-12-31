@@ -70,7 +70,12 @@ public class CardoraDatabaseTest {
         assertTrue(quizRepo.getQuestionsByDifficulty("Medium").size() >= 6);
         assertTrue(quizRepo.getQuestionsByDifficulty("Hard").size() >= 6);
         assertTrue(quizRepo.getQuestionsByCategoryAndDifficulty("Indian", "Easy").size() >= 2);
-        assertTrue(achievementRepo.getAllAchievements().size() >= 4);
+        assertEquals(8, achievementRepo.getAllAchievements().size());
+        // Evaluate unlocks earned milestones automatically
+        assertEquals(2, achievementRepo.evaluateAndUnlockAll(1, 42, 0, 1, 0).size());
+        assertEquals(2, achievementRepo.getUnlockedCount());
+        // Repeating evaluation does not re-unlock already earned badges
+        assertEquals(0, achievementRepo.evaluateAndUnlockAll(1, 42, 0, 1, 0).size());
     }
 
     @Test

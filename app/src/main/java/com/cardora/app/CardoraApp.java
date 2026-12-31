@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.cardora.app.data.local.CardoraDbHelper;
 import com.cardora.app.data.local.DailyChallengeManager;
+import com.cardora.app.data.model.Achievement;
 import com.cardora.app.data.repository.AchievementRepository;
 import com.cardora.app.data.repository.BookmarkRepository;
 import com.cardora.app.data.repository.CardRepository;
@@ -13,6 +14,8 @@ import com.cardora.app.data.repository.CategoryRepository;
 import com.cardora.app.data.repository.ProgressRepository;
 import com.cardora.app.data.repository.QuizRepository;
 import com.cardora.app.data.repository.SqliteCardRepository;
+
+import java.util.List;
 
 /**
  * Custom Application entry point initializing Cardora's offline SQLite database
@@ -83,5 +86,20 @@ public class CardoraApp extends Application {
     @NonNull
     public DailyChallengeManager getDailyChallengeManager() {
         return dailyChallengeManager;
+    }
+
+    /**
+     * Evaluates all achievement rules against actual saved progress and unlocks
+     * any newly earned badges. Returns the newly unlocked badges.
+     */
+    @NonNull
+    public List<Achievement> syncAchievementsWithProgress() {
+        return achievementRepository.evaluateAndUnlockAll(
+                progressRepository.getTotalReviewedCount(),
+                cardRepository.getCardCount(),
+                bookmarkRepository.getBookmarkCount(),
+                quizRepository.getScoreCount(),
+                dailyChallengeManager.getCompletedTodayCount()
+        );
     }
 }

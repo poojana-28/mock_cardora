@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import com.cardora.app.data.local.CardoraDbContract.AchievementsTable;
 import com.cardora.app.data.local.CardoraDbHelper;
 import com.cardora.app.data.model.Achievement;
+import com.cardora.app.data.model.AchievementEvaluator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -90,6 +91,33 @@ public class AchievementRepository {
             }
         }
         return 0;
+    }
+
+    /**
+     * Evaluates all achievement milestones against real progress and unlocks any newly
+     * qualified badges. Returns the list of badges unlocked during this call.
+     */
+    @NonNull
+    public List<Achievement> evaluateAndUnlockAll(
+            int reviewedCards,
+            int totalCards,
+            int bookmarkCount,
+            int completedQuizzes,
+            int completedChallenges
+    ) {
+        List<String> qualifiedIds = AchievementEvaluator.getQualifiedAchievementIds(
+                reviewedCards, totalCards, bookmarkCount, completedQuizzes, completedChallenges
+        );
+        List<Achievement> newlyUnlocked = new ArrayList<>();
+        for (String id : qualifiedIds) {
+            if (unlockAchievement(id)) {
+                Achievement badge = getAchievementById(id);
+                if (badge != null) {
+                    newlyUnlocked.add(badge);
+                }
+            }
+        }
+        return newlyUnlocked;
     }
 
     @NonNull

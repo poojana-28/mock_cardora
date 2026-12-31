@@ -103,8 +103,8 @@ public class MainViewModel extends ViewModel {
             progressRepository.incrementReviewed(category);
             int total = progressRepository.getTotalReviewedCount();
             reviewedCountLiveData.setValue(total);
-            if (achievementRepository != null && total >= 1) {
-                achievementRepository.unlockAchievement("ach-first-review");
+            if (achievementRepository != null) {
+                achievementRepository.evaluateAndUnlockAll(total, repository.getCardCount(), 0, 0, 0);
             }
         } else {
             Integer current = reviewedCountLiveData.getValue();

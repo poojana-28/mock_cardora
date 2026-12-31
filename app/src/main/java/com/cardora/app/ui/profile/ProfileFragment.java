@@ -76,6 +76,7 @@ public class ProfileFragment extends BaseFragment {
 
     private void refreshStats() {
         CardoraApp app = (CardoraApp) requireActivity().getApplication();
+        app.syncAchievementsWithProgress();
 
         ProfileStats stats = new ProfileStats(
                 app.getProgressRepository().getTotalReviewedCount(),
