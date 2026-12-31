@@ -102,7 +102,7 @@
                     android:text="@string/filter_saved"
                     app:chipIcon="@drawable/ic_bookmark_filled"
                     app:chipIconSize="16dp"
-                    app:chipIconTint="?attr/colorPrimary" />
+                    app:chipIconTint="@color/chip_text_color" />
 
                 <com.google.android.material.chip.Chip
                     android:id="@+id/filter_indian"
