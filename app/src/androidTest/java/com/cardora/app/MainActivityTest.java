@@ -102,6 +102,13 @@ public class MainActivityTest {
     }
 
     @Test
+    public void dailyChallenge_launchesImmediatelyFromHome() {
+        onView(withId(R.id.btn_challenge_easy)).perform(scrollTo(), click());
+        onView(withId(R.id.quiz_question_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.quiz_question_number)).check(matches(withText("Question 1 of 3")));
+    }
+
+    @Test
     public void flashcards_supportsCategoryFlipPrevNextAndBookmark() {
         onView(withId(R.id.nav_flashcards)).perform(click());
         onView(withId(R.id.filter_indian)).perform(click()).check(matches(isChecked()));

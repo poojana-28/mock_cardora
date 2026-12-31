@@ -207,10 +207,13 @@ public class MainActivity extends BaseActivity {
 
     /**
      * Opens the Quick Quiz tab configured as today's randomized Daily Cultural Challenge.
+     * Commits pending fragment transactions so QuickFragment is always ready on first visit.
      */
     public void launchDailyChallenge(@NonNull String difficulty) {
         navigateToTab(AppTab.QUICK);
-        Fragment quickFragment = getSupportFragmentManager().findFragmentByTag(AppTab.QUICK.getTag());
+        FragmentManager fm = getSupportFragmentManager();
+        fm.executePendingTransactions();
+        Fragment quickFragment = fm.findFragmentByTag(AppTab.QUICK.getTag());
         if (quickFragment instanceof QuickFragment qf) {
             qf.startDailyChallenge(difficulty);
         }

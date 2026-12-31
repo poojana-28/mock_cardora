@@ -36,10 +36,12 @@ public class QuickFragment extends BaseFragment {
 
     private static final String KEY_QUIZ_INDEX = "state_quiz_index";
     private static final String KEY_QUIZ_SCORE = "state_quiz_score";
+    private static final String KEY_QUIZ_ANSWERED_COUNT = "state_quiz_answered_count";
     private static final String KEY_QUIZ_ANSWERED = "state_quiz_answered";
     private static final String KEY_QUIZ_SELECTED = "state_quiz_selected";
     private static final String KEY_QUIZ_FINISHED = "state_quiz_finished";
     private static final String KEY_QUIZ_DIFFICULTY = "state_quiz_difficulty";
+    private static final String KEY_QUIZ_IS_CHALLENGE = "state_quiz_is_challenge";
     private static final String DIFF_ALL = "All";
 
     private FragmentQuickBinding binding;
@@ -58,6 +60,8 @@ public class QuickFragment extends BaseFragment {
     private int selectedOptionIndex = -1;
     private boolean quizFinished = false;
     private boolean isDailyChallengeMode = false;
+    @Nullable
+    private String pendingChallengeDifficulty = null;
 
     @Nullable
     @Override
@@ -94,13 +98,29 @@ public class QuickFragment extends BaseFragment {
             selectedDifficulty = savedInstanceState.getString(KEY_QUIZ_DIFFICULTY, DIFF_ALL);
             currentIndex = savedInstanceState.getInt(KEY_QUIZ_INDEX, 0);
             score = savedInstanceState.getInt(KEY_QUIZ_SCORE, 0);
+            answeredCount = savedInstanceState.getInt(KEY_QUIZ_ANSWERED_COUNT, 0);
             answeredCurrent = savedInstanceState.getBoolean(KEY_QUIZ_ANSWERED, false);
             selectedOptionIndex = savedInstanceState.getInt(KEY_QUIZ_SELECTED, -1);
             quizFinished = savedInstanceState.getBoolean(KEY_QUIZ_FINISHED, false);
+            isDailyChallengeMode = savedInstanceState.getBoolean(KEY_QUIZ_IS_CHALLENGE, false);
         }
 
         setupListeners();
-        loadQuestions(selectedDifficulty, savedInstanceState != null);
+        if (pendingChallengeDifficulty != null) {
+            String diff = pendingChallengeDifficulty;
+            pendingChallengeDifficulty = null;
+            startDailyChallenge(diff);
+        } else if (isDailyChallengeMode) {
+            questions = dailyChallengeManager.getTodayQuestions(quizRepository, selectedDifficulty);
+            if (quizFinished) {
+                showResultsView();
+            } else if (!questions.isEmpty()) {
+                if (currentIndex >= questions.size()) currentIndex = 0;
+                renderQuestion();
+            }
+        } else {
+            loadQuestions(selectedDifficulty, savedInstanceState != null);
+        }
         refreshHistory();
     }
 
@@ -142,9 +162,13 @@ public class QuickFragment extends BaseFragment {
 
     /**
      * Launches today's randomized 3-question Daily Cultural Challenge for the given difficulty.
+     * Safe to call before onViewCreated completes (queues difficulty until view is ready).
      */
     public void startDailyChallenge(@NonNull String difficulty) {
-        if (binding == null) return;
+        if (binding == null) {
+            pendingChallengeDifficulty = difficulty;
+            return;
+        }
         isDailyChallengeMode = true;
         selectedDifficulty = difficulty;
         questions = dailyChallengeManager.getTodayQuestions(quizRepository, difficulty);
@@ -332,9 +356,11 @@ public class QuickFragment extends BaseFragment {
         outState.putString(KEY_QUIZ_DIFFICULTY, selectedDifficulty);
         outState.putInt(KEY_QUIZ_INDEX, currentIndex);
         outState.putInt(KEY_QUIZ_SCORE, score);
+        outState.putInt(KEY_QUIZ_ANSWERED_COUNT, answeredCount);
         outState.putBoolean(KEY_QUIZ_ANSWERED, answeredCurrent);
         outState.putInt(KEY_QUIZ_SELECTED, selectedOptionIndex);
         outState.putBoolean(KEY_QUIZ_FINISHED, quizFinished);
+        outState.putBoolean(KEY_QUIZ_IS_CHALLENGE, isDailyChallengeMode);
     }
 
     @Override
