@@ -169,6 +169,16 @@
     <string name="profile_storage_row">Storage: Offline SQLite Database (cardora.db)</string>
     <string name="profile_version_row">Version 1.0.0</string>
 
+    <!-- Global Search -->
+    <string name="global_search_title">Search Cardora</string>
+    <string name="global_search_hint">Search flashcards, categories, facts &amp; articles…</string>
+    <string name="global_search_prompt">Type to search across all cultural content offline.</string>
+    <string name="global_search_empty">No results found for \"%1$s\".</string>
+    <plurals name="global_search_count">
+        <item quantity="one">%d result found</item>
+        <item quantity="other">%d results found</item>
+    </plurals>
+
     <!-- Daily Cultural Challenges -->
     <string name="section_daily_challenges">Daily Challenges</string>
     <string name="challenge_points_badge">%1$d pts</string>

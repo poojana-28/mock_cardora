@@ -1,9 +1,14 @@
 package com.cardora.app.ui.main;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -12,14 +17,22 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.cardora.app.CardoraApp;
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseActivity;
 import com.cardora.app.core.constants.AppConstants;
 import com.cardora.app.core.navigation.AppTab;
+import com.cardora.app.data.local.CulturalArticlesData;
+import com.cardora.app.data.local.GlobalSearchEngine;
+import com.cardora.app.data.model.GlobalSearchResult;
 import com.cardora.app.data.repository.CardRepository;
 import com.cardora.app.databinding.ActivityMainBinding;
+import com.cardora.app.databinding.DialogGlobalSearchBinding;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+import java.util.List;
 import com.cardora.app.ui.flashcards.FlashcardsFragment;
 import com.cardora.app.ui.home.HomeFragment;
 import com.cardora.app.ui.learn.LearnFragment;
@@ -69,6 +82,88 @@ public class MainActivity extends BaseActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(AppConstants.KEY_ACTIVE_TAB_ID, currentTab.getMenuItemId());
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_global_search) {
+            showGlobalSearchDialog();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void showGlobalSearchDialog() {
+        CardoraApp app = (CardoraApp) getApplication();
+        DialogGlobalSearchBinding dialogBinding = DialogGlobalSearchBinding.inflate(getLayoutInflater());
+
+        final AlertDialog[] dialogHolder = new AlertDialog[1];
+        GlobalSearchAdapter adapter = new GlobalSearchAdapter(result -> {
+            if (dialogHolder[0] != null) {
+                dialogHolder[0].dismiss();
+            }
+            navigateFromSearchResult(result);
+        });
+
+        dialogBinding.globalSearchRecycler.setLayoutManager(new LinearLayoutManager(this));
+        dialogBinding.globalSearchRecycler.setAdapter(adapter);
+
+        dialogBinding.globalSearchInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                String raw = s == null ? "" : s.toString();
+                if (raw.trim().isEmpty()) {
+                    adapter.submitList(java.util.Collections.emptyList());
+                    dialogBinding.globalSearchStatus.setText(R.string.global_search_prompt);
+                    return;
+                }
+
+                List<GlobalSearchResult> results = GlobalSearchEngine.search(
+                        raw,
+                        app.getCategoryRepository().getAllCategories(),
+                        app.getCardRepository().getAllCards(),
+                        CulturalArticlesData.getArticles()
+                );
+                adapter.submitList(results);
+                if (results.isEmpty()) {
+                    dialogBinding.globalSearchStatus.setText(getString(R.string.global_search_empty, raw.trim()));
+                } else {
+                    dialogBinding.globalSearchStatus.setText(
+                            getResources().getQuantityString(R.plurals.global_search_count, results.size(), results.size())
+                    );
+                }
+            }
+        });
+
+        dialogHolder[0] = new MaterialAlertDialogBuilder(this)
+                .setView(dialogBinding.getRoot())
+                .setNegativeButton(R.string.learn_close, null)
+                .create();
+        dialogHolder[0].show();
+    }
+
+    private void navigateFromSearchResult(@NonNull GlobalSearchResult result) {
+        switch (result.getType()) {
+            case CATEGORY:
+            case FLASHCARD:
+                viewModel.setSelectedCategory(result.getCategory());
+                navigateToTab(AppTab.FLASHCARDS);
+                break;
+            case CULTURAL_FACT:
+            case ARTICLE:
+            default:
+                navigateToTab(AppTab.LEARN);
+                break;
+        }
     }
 
     private void initViewModel() {
