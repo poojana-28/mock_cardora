@@ -18,7 +18,6 @@ import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.local.DailyChallengeManager;
 import com.cardora.app.data.model.QuizQuestion;
 import com.cardora.app.data.model.QuizScore;
-import com.cardora.app.data.repository.AchievementRepository;
 import com.cardora.app.data.repository.QuizRepository;
 import com.cardora.app.databinding.FragmentQuickBinding;
 import com.google.android.material.button.MaterialButton;
@@ -46,7 +45,6 @@ public class QuickFragment extends BaseFragment {
 
     private FragmentQuickBinding binding;
     private QuizRepository quizRepository;
-    private AchievementRepository achievementRepository;
     private DailyChallengeManager dailyChallengeManager;
     private QuizScoreAdapter historyAdapter;
     private MaterialButton[] optionButtons;
@@ -80,7 +78,6 @@ public class QuickFragment extends BaseFragment {
 
         CardoraApp app = (CardoraApp) requireActivity().getApplication();
         quizRepository = app.getQuizRepository();
-        achievementRepository = app.getAchievementRepository();
         dailyChallengeManager = app.getDailyChallengeManager();
 
         optionButtons = new MaterialButton[]{
@@ -287,11 +284,16 @@ public class QuickFragment extends BaseFragment {
         }
 
         binding.quizFeedbackCard.setVisibility(View.VISIBLE);
+        binding.quizFeedbackCard.setAlpha(0f);
+        binding.quizFeedbackCard.setTranslationY(12f);
+        binding.quizFeedbackCard.animate().alpha(1f).translationY(0f).setDuration(180L).start();
         binding.quizFeedbackTitle.setText(isCorrect ? R.string.quiz_feedback_correct : R.string.quiz_feedback_wrong);
         binding.quizFeedbackTitle.setTextColor(isCorrect ? greenStroke : redStroke);
         binding.quizFeedbackExplanation.setText(q.getExplanation());
 
         binding.btnQuizNext.setVisibility(View.VISIBLE);
+        binding.btnQuizNext.setAlpha(0f);
+        binding.btnQuizNext.animate().alpha(1f).setDuration(180L).start();
         binding.btnQuizNext.setText(
                 currentIndex + 1 < questions.size() ? R.string.quiz_btn_next : R.string.quiz_btn_finish
         );

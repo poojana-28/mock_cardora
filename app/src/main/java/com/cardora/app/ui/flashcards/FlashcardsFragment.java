@@ -21,7 +21,6 @@ import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.constants.AppConstants;
 import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.CardItem;
-import com.cardora.app.data.repository.AchievementRepository;
 import com.cardora.app.data.repository.BookmarkRepository;
 import com.cardora.app.databinding.FragmentFlashcardsBinding;
 import com.cardora.app.ui.main.MainViewModel;
@@ -49,7 +48,6 @@ public class FlashcardsFragment extends BaseFragment {
     private MainViewModel viewModel;
     private FlashcardAdapter adapter;
     private BookmarkRepository bookmarkRepository;
-    private AchievementRepository achievementRepository;
 
     private List<CardItem> filteredCards = Collections.emptyList();
     private int currentIndex = 0;
@@ -74,7 +72,6 @@ public class FlashcardsFragment extends BaseFragment {
 
         CardoraApp app = (CardoraApp) requireActivity().getApplication();
         bookmarkRepository = app.getBookmarkRepository();
-        achievementRepository = app.getAchievementRepository();
 
         viewModel = getMainViewModel();
         adapter = new FlashcardAdapter(

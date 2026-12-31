@@ -226,6 +226,9 @@ public class MainActivity extends BaseActivity {
 
         FragmentManager fm = getSupportFragmentManager();
         FragmentTransaction transaction = fm.beginTransaction();
+        if (!forceUpdate) {
+            transaction.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out);
+        }
 
         for (AppTab tab : AppTab.values()) {
             Fragment existing = fm.findFragmentByTag(tab.getTag());
