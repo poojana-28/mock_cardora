@@ -38,6 +38,26 @@ public final class CultureImageMapper {
     }
 
     @DrawableRes
+    public static int getRegionIconRes(@NonNull String category) {
+        switch (category.toLowerCase()) {
+            case "indian":
+                return R.drawable.ic_region_indian;
+            case "japanese":
+                return R.drawable.ic_region_japanese;
+            case "chinese":
+                return R.drawable.ic_region_chinese;
+            case "african":
+                return R.drawable.ic_region_african;
+            case "european":
+                return R.drawable.ic_region_european;
+            case "american":
+                return R.drawable.ic_region_american;
+            default:
+                return R.drawable.ic_culture_heritage;
+        }
+    }
+
+    @DrawableRes
     public static int getRegionBackgroundRes(@NonNull String category) {
         switch (category.toLowerCase()) {
             case "indian":

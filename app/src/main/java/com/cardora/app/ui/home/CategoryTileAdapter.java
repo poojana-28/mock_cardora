@@ -80,6 +80,9 @@ public class CategoryTileAdapter extends RecyclerView.Adapter<CategoryTileAdapte
             binding.categoryTileBg.setBackgroundResource(
                     CultureImageMapper.getRegionBackgroundRes(category.getName())
             );
+            binding.categoryTileIcon.setImageResource(
+                    CultureImageMapper.getRegionIconRes(category.getName())
+            );
             binding.categoryTileIcon.setContentDescription(category.getName());
             binding.getRoot().setOnClickListener(v -> listener.onCategoryClick(category));
         }

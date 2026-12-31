@@ -298,7 +298,7 @@
                     android:background="@drawable/bg_icon_container"
                     android:contentDescription="@string/quiz_results_title"
                     android:padding="@dimen/spacing_sm"
-                    android:src="@drawable/ic_culture_festival"
+                    android:src="@drawable/ic_badge_trophy"
                     android:tint="@color/cardora_primary" />
 
                 <com.google.android.material.textview.MaterialTextView

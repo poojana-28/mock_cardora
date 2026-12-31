@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Stylized Terraced Peak / Machu Picchu motif representing American heritage -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,4l3,5h-6l3,-5z" />
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M7,10.5h10l2,3.5H5l2,-3.5z" />
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M3.5,15.5h17l1.5,3.5H2l1.5,-3.5z" />
+</vector>
