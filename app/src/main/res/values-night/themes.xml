@@ -56,4 +56,9 @@
         <item name="toolbarStyle">@style/Widget.Cardora.Toolbar</item>
         <item name="materialDividerStyle">@style/Widget.Cardora.Divider</item>
     </style>
+
+    <!-- Branded Splash Screen Theme -->
+    <style name="Theme.Cardora.Splash" parent="Theme.Cardora">
+        <item name="android:windowBackground">@drawable/bg_splash_gradient</item>
+    </style>
 </resources>

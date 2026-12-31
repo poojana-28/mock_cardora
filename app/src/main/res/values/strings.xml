@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Cardora</string>
-    <string name="app_tagline">Refined Material 3 light theme</string>
+    <string name="app_tagline">Explore World Cultures</string>
+    <string name="splash_tagline">Explore World Cultures Offline</string>
+    <string name="splash_version_label">Version 1.0.0</string>
 
     <!-- Bottom Navigation Labels -->
     <string name="nav_home">Home</string>
