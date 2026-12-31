@@ -2,10 +2,13 @@
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/quiz_scroll_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
+    android:clipToPadding="false"
     android:fillViewport="true"
+    android:paddingBottom="@dimen/spacing_xl"
     tools:context=".ui.quick.QuickFragment">
 
     <LinearLayout
@@ -14,126 +17,335 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/quick_heading"
+        <!-- Header & Live Score Badge -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/quick_heading"
-            android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-        <com.google.android.material.textview.MaterialTextView
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/quick_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/quiz_heading"
+                android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/quiz_score_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_swatch_mist"
+                android:paddingHorizontal="@dimen/spacing_md_sm"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                android:textColor="@color/cardora_on_secondary_container"
+                tools:text="Score: 3" />
+
+        </LinearLayout>
+
+        <!-- Difficulty Filter Chips -->
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_xs"
-            android:text="@string/quick_subtitle"
-            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:scrollbars="none">
 
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/quiz_difficulty_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/quiz_diff_all"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/quiz_difficulty_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/quiz_diff_easy"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_difficulty_easy" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/quiz_diff_medium"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_difficulty_medium" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/quiz_diff_hard"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_difficulty_hard" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <!-- Active Quiz Container -->
+        <LinearLayout
+            android:id="@+id/quiz_active_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:orientation="vertical">
+
+            <!-- Question Number & Progress Indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/quiz_question_number"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="Question 1 of 42" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/quiz_difficulty_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_swatch_mist"
+                    android:paddingHorizontal="@dimen/spacing_sm"
+                    android:paddingVertical="@dimen/spacing_xxs"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                    android:textColor="@color/cardora_primary"
+                    tools:text="Easy" />
+
+            </LinearLayout>
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/quiz_progress_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                app:indicatorColor="?attr/colorPrimary"
+                app:trackColor="@color/cardora_primary_container"
+                app:trackCornerRadius="@dimen/radius_xs"
+                app:trackThickness="6dp" />
+
+            <!-- Question Hero Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/quiz_question_card"
+                style="@style/Widget.Cardora.Card.Hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md">
+
+                <LinearLayout
+                    android:id="@+id/quiz_question_bg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_culture_indian"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/quiz_category_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_translucent"
+                        android:paddingHorizontal="@dimen/spacing_md_sm"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                        android:textColor="@android:color/white"
+                        tools:text="Indian" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/quiz_question_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_md_sm"
+                        android:textAppearance="@style/TextAppearance.Cardora.TitleLarge"
+                        android:textColor="@android:color/white"
+                        tools:text="Which Indian festival is widely celebrated as the Festival of Lights?" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Four Answer Options -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_option_a"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center_vertical|start"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_md_sm"
+                android:textAlignment="textStart"
+                tools:text="A. Holi" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_option_b"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center_vertical|start"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_md_sm"
+                android:textAlignment="textStart"
+                tools:text="B. Diwali" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_option_c"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center_vertical|start"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_md_sm"
+                android:textAlignment="textStart"
+                tools:text="C. Onam" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/quiz_option_d"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:gravity="center_vertical|start"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_md_sm"
+                android:textAlignment="textStart"
+                tools:text="D. Bihu" />
+
+            <!-- Instant Selection Feedback & Explanation Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/quiz_feedback_card"
+                style="@style/Widget.Cardora.Card.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding_compact">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/quiz_feedback_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.Cardora.TitleSmall"
+                        tools:text="Correct! Great job." />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/quiz_feedback_explanation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                        tools:text="Diwali celebrates the triumph of light over darkness." />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Next / Finish Quiz Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_quiz_next"
+                style="@style/Widget.Cardora.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="@string/quiz_btn_next"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+        </LinearLayout>
+
+        <!-- Results Summary Card -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/quiz_results_card"
             style="@style/Widget.Cardora.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md">
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:visibility="gone">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center"
                 android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:padding="@dimen/spacing_lg">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/quick_title_layout"
-                    style="@style/Widget.Cardora.TextInputLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/quick_title_hint">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/quick_title_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textCapSentences"
-                        android:maxLines="2"
-                        android:textAppearance="@style/TextAppearance.Cardora.BodyLarge" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/quick_answer_layout"
-                    style="@style/Widget.Cardora.TextInputLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:hint="@string/quick_answer_hint">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/quick_answer_input"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="top|start"
-                        android:inputType="textCapSentences|textMultiLine"
-                        android:minLines="3"
-                        android:textAppearance="@style/TextAppearance.Cardora.BodyLarge" />
-
-                </com.google.android.material.textfield.TextInputLayout>
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_icon_container"
+                    android:contentDescription="@string/quiz_results_title"
+                    android:padding="@dimen/spacing_sm"
+                    android:src="@drawable/ic_culture_festival"
+                    android:tint="@color/cardora_primary" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md"
-                    android:text="@string/quick_category_label"
-                    android:textAppearance="@style/TextAppearance.Cardora.LabelLarge"
-                    android:textColor="?attr/colorOnSurface" />
+                    android:text="@string/quiz_results_title"
+                    android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
 
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/quick_category_group"
-                    android:layout_width="match_parent"
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/quiz_results_score"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    app:singleSelection="true">
+                    android:textAppearance="@style/TextAppearance.Cardora.TitleLarge"
+                    android:textColor="?attr/colorPrimary"
+                    tools:text="8 / 10 correct (80%)" />
 
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/quick_chip_android"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/filter_android" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/quick_chip_design"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/filter_design" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/quick_chip_getting_started"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/filter_getting_started" />
-
-                </com.google.android.material.chip.ChipGroup>
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:text="@string/quiz_results_saved"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_quick_save"
+                    android:id="@+id/btn_quiz_retry"
                     style="@style/Widget.Cardora.Button"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:text="@string/quick_save_btn" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_quick_clear"
-                    style="@style/Widget.Cardora.Button.Outlined"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:text="@string/quick_clear_btn" />
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:text="@string/quiz_btn_retry" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Empty State -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/quiz_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="@dimen/spacing_xl"
+            android:text="@string/quiz_empty"
+            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+            android:visibility="gone" />
 
     </LinearLayout>
 

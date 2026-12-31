@@ -13,7 +13,7 @@
     <!-- Toolbar Titles -->
     <string name="title_home">Cardora</string>
     <string name="title_flashcards">Flashcards</string>
-    <string name="title_quick">Quick Add</string>
+    <string name="title_quick">Quick Quiz</string>
     <string name="title_learn">Learn</string>
     <string name="title_profile">Profile</string>
 
@@ -28,8 +28,8 @@
     <string name="stat_badges_label">Badges</string>
     <string name="section_shortcuts">Quick Shortcuts</string>
     <string name="shortcut_flashcards">Browse Deck</string>
-    <string name="shortcut_quick">Quick Add</string>
-    <string name="shortcut_learn">Start Quiz</string>
+    <string name="shortcut_quick">Quick Quiz</string>
+    <string name="shortcut_learn">Study Cards</string>
     <string name="shortcut_profile">Progress</string>
     <string name="section_categories">Explore Categories</string>
     <string name="section_featured">Featured Cards</string>
@@ -98,17 +98,23 @@
     <string name="bookmark_removed">Removed bookmark</string>
     <string name="bookmark_content_desc">Toggle bookmark</string>
 
-    <!-- Quick Add Tab -->
-    <string name="quick_heading">Create a Quick Card</string>
-    <string name="quick_subtitle">Add a card to your deck — it appears immediately in Flashcards and Learn.</string>
-    <string name="quick_title_hint">Front / Question</string>
-    <string name="quick_answer_hint">Back / Answer</string>
-    <string name="quick_category_label">Category</string>
-    <string name="quick_save_btn">Save Flashcard</string>
-    <string name="quick_clear_btn">Clear</string>
-    <string name="quick_error_title">Enter a card question or title</string>
-    <string name="quick_error_answer">Enter an answer or note</string>
-    <string name="quick_saved_msg">Saved \"%1$s\" to %2$s</string>
+    <!-- Interactive Quiz Tab (Quick) -->
+    <string name="quiz_heading">Cultural Quiz</string>
+    <string name="quiz_score_badge">Score: %1$d</string>
+    <string name="quiz_question_number">Question %1$d of %2$d</string>
+    <string name="quiz_difficulty_all">All</string>
+    <string name="quiz_difficulty_easy">Easy</string>
+    <string name="quiz_difficulty_medium">Medium</string>
+    <string name="quiz_difficulty_hard">Hard</string>
+    <string name="quiz_feedback_correct">Correct! Great job.</string>
+    <string name="quiz_feedback_wrong">Not quite right — see the explanation below.</string>
+    <string name="quiz_btn_next">Next Question</string>
+    <string name="quiz_btn_finish">Finish Quiz</string>
+    <string name="quiz_results_title">Quiz Complete!</string>
+    <string name="quiz_results_score">%1$d / %2$d correct (%3$d%%)</string>
+    <string name="quiz_results_saved">Score saved to your offline profile.</string>
+    <string name="quiz_btn_retry">Play Again</string>
+    <string name="quiz_empty">No quiz questions available for this difficulty.</string>
 
     <!-- Learn Tab -->
     <string name="learn_heading">Study Session</string>

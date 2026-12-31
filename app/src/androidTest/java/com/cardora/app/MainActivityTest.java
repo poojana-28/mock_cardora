@@ -62,23 +62,19 @@ public class MainActivityTest {
     }
 
     @Test
-    public void tabSwitch_preservesFilterAndQuickCardCreation() {
-        // Select Indian filter in Flashcards
-        onView(withId(R.id.nav_flashcards)).perform(click());
-        onView(withId(R.id.filter_indian)).perform(click()).check(matches(isChecked()));
-
-        // Switch to Quick tab and add a card
+    public void quizTab_displaysFourOptionsFeedbackAndAdvances() {
         onView(withId(R.id.nav_quick)).perform(click());
-        onView(withId(R.id.quick_title_input))
-                .perform(scrollTo(), replaceText("What is Lassi?"), closeSoftKeyboard());
-        onView(withId(R.id.quick_answer_input))
-                .perform(scrollTo(), replaceText("Traditional yogurt-based Indian drink."), closeSoftKeyboard());
-        onView(withId(R.id.btn_quick_save)).perform(scrollTo(), click());
+        onView(withId(R.id.quiz_question_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.quiz_option_a)).check(matches(isDisplayed()));
+        onView(withId(R.id.quiz_option_b)).check(matches(isDisplayed()));
+        onView(withId(R.id.quiz_option_c)).check(matches(isDisplayed()));
+        onView(withId(R.id.quiz_option_d)).check(matches(isDisplayed()));
 
-        // Return to Flashcards and verify filter remained selected
-        onView(withId(R.id.nav_flashcards)).perform(click());
-        onView(withId(R.id.filter_indian)).check(matches(isChecked()));
-        onView(withText("What is Lassi?")).check(matches(isDisplayed()));
+        // Select an answer and verify instant feedback + explanation appear
+        onView(withId(R.id.quiz_option_b)).perform(scrollTo(), click());
+        onView(withId(R.id.quiz_feedback_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.btn_quiz_next)).perform(scrollTo(), click());
+        onView(withId(R.id.quiz_question_number)).check(matches(withText("Question 2 of 42")));
     }
 
     @Test
