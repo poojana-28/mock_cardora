@@ -21,7 +21,7 @@
             android:id="@+id/category_tile_icon"
             android:layout_width="28dp"
             android:layout_height="28dp"
-            android:contentDescription="@string/section_categories"
+            android:importantForAccessibility="no"
             android:src="@drawable/ic_culture_heritage" />
 
         <LinearLayout

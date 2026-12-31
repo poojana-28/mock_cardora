@@ -18,7 +18,7 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="@drawable/bg_icon_container"
-            android:contentDescription="@string/profile_section_achievements"
+            android:importantForAccessibility="no"
             android:padding="@dimen/spacing_sm"
             android:src="@drawable/ic_badge_trophy"
             android:tint="@color/cardora_primary" />
