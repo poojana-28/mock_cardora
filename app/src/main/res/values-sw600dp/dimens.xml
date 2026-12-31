@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablet / Large Screen (sw600dp) Responsive Spacing -->
+    <dimen name="screen_padding">28dp</dimen>
+    <dimen name="card_padding">24dp</dimen>
+    <dimen name="card_padding_compact">18dp</dimen>
+    <dimen name="section_gap">24dp</dimen>
+    <dimen name="button_min_height">52dp</dimen>
+</resources>

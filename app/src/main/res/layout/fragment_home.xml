@@ -127,7 +127,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:minHeight="40dp"
+                    android:minHeight="48dp"
                     android:text="@string/home_daily_cta"
                     android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
                     android:textColor="@color/cardora_on_primary_container"
@@ -342,7 +342,7 @@
                 style="@style/Widget.Cardora.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="36dp"
+                android:minHeight="48dp"
                 android:text="@string/action_see_all" />
 
         </LinearLayout>
@@ -376,7 +376,7 @@
                 style="@style/Widget.Cardora.Button.Text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:minHeight="36dp"
+                android:minHeight="48dp"
                 android:text="@string/action_see_all" />
 
         </LinearLayout>

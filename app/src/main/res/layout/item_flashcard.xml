@@ -63,11 +63,11 @@
 
                 <ImageButton
                     android:id="@+id/btn_item_bookmark"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/bookmark_content_desc"
-                    android:padding="@dimen/spacing_xs"
+                    android:padding="12dp"
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_bookmark_outline"
                     android:tint="?attr/colorPrimary" />

@@ -233,11 +233,11 @@
 
                     <ImageButton
                         android:id="@+id/btn_bookmark_card"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:background="@drawable/bg_pill_translucent"
                         android:contentDescription="@string/bookmark_content_desc"
-                        android:padding="@dimen/spacing_sm"
+                        android:padding="12dp"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_bookmark_outline" />
 
