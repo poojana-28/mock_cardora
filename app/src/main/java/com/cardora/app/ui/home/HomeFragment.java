@@ -16,8 +16,10 @@ import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.constants.AppConstants;
 import com.cardora.app.core.navigation.AppTab;
 import com.cardora.app.core.utils.CultureImageMapper;
+import com.cardora.app.data.local.DailyChallengeManager;
 import com.cardora.app.data.model.CardItem;
 import com.cardora.app.data.model.Category;
+import com.cardora.app.data.model.QuizQuestion;
 import com.cardora.app.databinding.FragmentHomeBinding;
 import com.cardora.app.ui.flashcards.FlashcardAdapter;
 import com.cardora.app.ui.main.MainActivity;
@@ -118,6 +120,21 @@ public class HomeFragment extends BaseFragment {
             viewModel.setSelectedCategory(AppConstants.CATEGORY_ALL);
             navigateTo(AppTab.FLASHCARDS);
         });
+
+        binding.btnChallengeEasy.setOnClickListener(v -> launchChallenge(QuizQuestion.DIFFICULTY_EASY, v));
+        binding.btnChallengeMedium.setOnClickListener(v -> launchChallenge(QuizQuestion.DIFFICULTY_MEDIUM, v));
+        binding.btnChallengeHard.setOnClickListener(v -> launchChallenge(QuizQuestion.DIFFICULTY_HARD, v));
+    }
+
+    private void launchChallenge(@NonNull String difficulty, @NonNull View anchor) {
+        DailyChallengeManager manager = ((CardoraApp) requireActivity().getApplication()).getDailyChallengeManager();
+        if (manager.isCompletedToday(difficulty)) {
+            showMessage(anchor, R.string.challenge_already_done);
+            return;
+        }
+        if (getActivity() instanceof MainActivity mainActivity) {
+            mainActivity.launchDailyChallenge(difficulty);
+        }
     }
 
     private void refreshDashboard(@Nullable List<CardItem> cards) {
@@ -168,6 +185,25 @@ public class HomeFragment extends BaseFragment {
         binding.statCards.statValue.setText(String.valueOf(totalCards));
         binding.statReviewed.statValue.setText(String.valueOf(reviewed));
         binding.statBadges.statValue.setText(String.valueOf(unlocked));
+
+        DailyChallengeManager challenges = app.getDailyChallengeManager();
+        binding.challengePointsBadge.setText(getString(R.string.challenge_points_badge, challenges.getTotalPoints()));
+        updateChallengeButton(binding.btnChallengeEasy, QuizQuestion.DIFFICULTY_EASY,
+                getString(R.string.challenge_easy_cta), challenges.isCompletedToday(QuizQuestion.DIFFICULTY_EASY));
+        updateChallengeButton(binding.btnChallengeMedium, QuizQuestion.DIFFICULTY_MEDIUM,
+                getString(R.string.challenge_medium_cta), challenges.isCompletedToday(QuizQuestion.DIFFICULTY_MEDIUM));
+        updateChallengeButton(binding.btnChallengeHard, QuizQuestion.DIFFICULTY_HARD,
+                getString(R.string.challenge_hard_cta), challenges.isCompletedToday(QuizQuestion.DIFFICULTY_HARD));
+    }
+
+    private void updateChallengeButton(
+            @NonNull android.widget.Button button,
+            @NonNull String difficulty,
+            @NonNull String defaultText,
+            boolean completed
+    ) {
+        button.setText(completed ? getString(R.string.challenge_done_label, difficulty) : defaultText);
+        button.setAlpha(completed ? 0.65f : 1f);
     }
 
     @NonNull

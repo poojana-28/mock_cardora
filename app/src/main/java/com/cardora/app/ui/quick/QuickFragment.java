@@ -15,6 +15,7 @@ import com.cardora.app.CardoraApp;
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.utils.CultureImageMapper;
+import com.cardora.app.data.local.DailyChallengeManager;
 import com.cardora.app.data.model.QuizQuestion;
 import com.cardora.app.data.model.QuizScore;
 import com.cardora.app.data.repository.AchievementRepository;
@@ -44,6 +45,7 @@ public class QuickFragment extends BaseFragment {
     private FragmentQuickBinding binding;
     private QuizRepository quizRepository;
     private AchievementRepository achievementRepository;
+    private DailyChallengeManager dailyChallengeManager;
     private QuizScoreAdapter historyAdapter;
     private MaterialButton[] optionButtons;
 
@@ -51,9 +53,11 @@ public class QuickFragment extends BaseFragment {
     private String selectedDifficulty = DIFF_ALL;
     private int currentIndex = 0;
     private int score = 0;
+    private int answeredCount = 0;
     private boolean answeredCurrent = false;
     private int selectedOptionIndex = -1;
     private boolean quizFinished = false;
+    private boolean isDailyChallengeMode = false;
 
     @Nullable
     @Override
@@ -73,6 +77,7 @@ public class QuickFragment extends BaseFragment {
         CardoraApp app = (CardoraApp) requireActivity().getApplication();
         quizRepository = app.getQuizRepository();
         achievementRepository = app.getAchievementRepository();
+        dailyChallengeManager = app.getDailyChallengeManager();
 
         optionButtons = new MaterialButton[]{
                 binding.quizOptionA,
@@ -127,11 +132,30 @@ public class QuickFragment extends BaseFragment {
             } else if (checkedIds.contains(R.id.quiz_diff_hard)) {
                 diff = QuizQuestion.DIFFICULTY_HARD;
             }
-            if (!diff.equals(selectedDifficulty)) {
+            if (!diff.equals(selectedDifficulty) || isDailyChallengeMode) {
+                isDailyChallengeMode = false;
                 selectedDifficulty = diff;
                 loadQuestions(diff, false);
             }
         });
+    }
+
+    /**
+     * Launches today's randomized 3-question Daily Cultural Challenge for the given difficulty.
+     */
+    public void startDailyChallenge(@NonNull String difficulty) {
+        if (binding == null) return;
+        isDailyChallengeMode = true;
+        selectedDifficulty = difficulty;
+        questions = dailyChallengeManager.getTodayQuestions(quizRepository, difficulty);
+        currentIndex = 0;
+        score = 0;
+        answeredCount = 0;
+        answeredCurrent = false;
+        selectedOptionIndex = -1;
+        quizFinished = false;
+        binding.quizEmpty.setVisibility(View.GONE);
+        renderQuestion();
     }
 
     private void loadQuestions(@NonNull String difficulty, boolean preserveProgress) {
@@ -144,6 +168,7 @@ public class QuickFragment extends BaseFragment {
         if (!preserveProgress) {
             currentIndex = 0;
             score = 0;
+            answeredCount = 0;
             answeredCurrent = false;
             selectedOptionIndex = -1;
             quizFinished = false;
@@ -179,7 +204,11 @@ public class QuickFragment extends BaseFragment {
         binding.quizProgressBar.setProgressCompat(currentIndex + 1, true);
 
         binding.quizQuestionBg.setBackgroundResource(CultureImageMapper.getRegionBackgroundRes(q.getCategory()));
-        binding.quizCategoryBadge.setText(q.getCategory());
+        binding.quizCategoryBadge.setText(
+                isDailyChallengeMode
+                        ? getString(R.string.challenge_mode_badge, q.getDifficulty())
+                        : q.getCategory()
+        );
         binding.quizQuestionText.setText(q.getQuestion());
 
         String[] prefixes = {"A. ", "B. ", "C. ", "D. "};
@@ -201,6 +230,7 @@ public class QuickFragment extends BaseFragment {
         if (answeredCurrent || questions.isEmpty()) return;
 
         answeredCurrent = true;
+        answeredCount++;
         selectedOptionIndex = index;
         QuizQuestion q = questions.get(currentIndex);
         if (q.isCorrect(index)) {
@@ -255,8 +285,20 @@ public class QuickFragment extends BaseFragment {
 
     private void finishQuiz() {
         quizFinished = true;
-        quizRepository.recordScore(selectedDifficulty, score, questions.size());
+        String label = isDailyChallengeMode ? "Challenge (" + selectedDifficulty + ")" : selectedDifficulty;
+        quizRepository.recordScore(label, score, questions.size());
         achievementRepository.unlockAchievement("ach-quiz-master");
+
+        if (isDailyChallengeMode) {
+            int earned = dailyChallengeManager.completeChallengeIfEligible(
+                    selectedDifficulty, score, answeredCount, questions.size()
+            );
+            if (earned > 0 && binding != null) {
+                showMessage(binding.getRoot(), getString(R.string.challenge_earned_msg, earned));
+            }
+            isDailyChallengeMode = false;
+        }
+
         refreshHistory();
         showResultsView();
     }

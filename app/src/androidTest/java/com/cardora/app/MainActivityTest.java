@@ -81,6 +81,7 @@ public class MainActivityTest {
     public void homeDashboard_displaysAllSectionsAndShortcutsWork() {
         onView(withId(R.id.welcome_card)).check(matches(isDisplayed()));
         onView(withId(R.id.stats_row)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.daily_challenges_row)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withId(R.id.shortcuts_grid)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withId(R.id.categories_recycler)).perform(scrollTo()).check(matches(isDisplayed()));
         onView(withId(R.id.featured_recycler)).perform(scrollTo()).check(matches(isDisplayed()));

@@ -110,6 +110,17 @@ public class MainActivity extends BaseActivity {
         }
     }
 
+    /**
+     * Opens the Quick Quiz tab configured as today's randomized Daily Cultural Challenge.
+     */
+    public void launchDailyChallenge(@NonNull String difficulty) {
+        navigateToTab(AppTab.QUICK);
+        Fragment quickFragment = getSupportFragmentManager().findFragmentByTag(AppTab.QUICK.getTag());
+        if (quickFragment instanceof QuickFragment qf) {
+            qf.startDailyChallenge(difficulty);
+        }
+    }
+
     private void selectTab(@NonNull AppTab target, boolean forceUpdate) {
         if (!forceUpdate && target == currentTab && getSupportFragmentManager().findFragmentByTag(target.getTag()) != null) {
             return;

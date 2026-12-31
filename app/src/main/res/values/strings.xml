@@ -141,6 +141,17 @@
     <string name="profile_storage_row">Storage: Offline SQLite Database (cardora.db)</string>
     <string name="profile_version_row">Version 1.0.0</string>
 
+    <!-- Daily Cultural Challenges -->
+    <string name="section_daily_challenges">Daily Challenges</string>
+    <string name="challenge_points_badge">%1$d pts</string>
+    <string name="challenge_easy_cta">Easy (+50)</string>
+    <string name="challenge_medium_cta">Medium (+100)</string>
+    <string name="challenge_hard_cta">Hard (+175)</string>
+    <string name="challenge_done_label">%1$s ✓</string>
+    <string name="challenge_already_done">Already completed today — come back tomorrow for new points!</string>
+    <string name="challenge_earned_msg">Challenge complete! Earned +%1$d pts.</string>
+    <string name="challenge_mode_badge">DAILY CHALLENGE • %1$s</string>
+
     <!-- Feedback Messages -->
     <string name="msg_primary_applied">Preview updated: %1$s</string>
     <string name="msg_tonal_clicked">Tonal button ready for secondary actions</string>

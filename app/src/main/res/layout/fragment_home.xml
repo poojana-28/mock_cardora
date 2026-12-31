@@ -179,7 +179,78 @@
 
         </LinearLayout>
 
-        <!-- 4. Navigation Shortcuts -->
+        <!-- 4. Daily Cultural Challenges (Points + Single-Completion Tracking) -->
+        <LinearLayout
+            android:id="@+id/daily_challenges_section"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Widget.Cardora.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_daily_challenges" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/challenge_points_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_swatch_mist"
+                android:paddingHorizontal="@dimen/spacing_md_sm"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                android:textColor="@color/cardora_primary"
+                tools:text="50 pts" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/daily_challenges_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_challenge_easy"
+                style="@style/Widget.Cardora.Button.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1"
+                android:paddingHorizontal="@dimen/spacing_xs"
+                android:text="@string/challenge_easy_cta"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelSmall" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_challenge_medium"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_weight="1"
+                android:paddingHorizontal="@dimen/spacing_xs"
+                android:text="@string/challenge_medium_cta"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelSmall" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_challenge_hard"
+                style="@style/Widget.Cardora.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1"
+                android:paddingHorizontal="@dimen/spacing_xs"
+                android:text="@string/challenge_hard_cta"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelSmall" />
+
+        </LinearLayout>
+
+        <!-- 5. Navigation Shortcuts -->
         <com.google.android.material.textview.MaterialTextView
             style="@style/Widget.Cardora.SectionTitle"
             android:layout_width="wrap_content"

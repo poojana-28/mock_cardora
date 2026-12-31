@@ -5,6 +5,7 @@ import android.app.Application;
 import androidx.annotation.NonNull;
 
 import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.local.DailyChallengeManager;
 import com.cardora.app.data.repository.AchievementRepository;
 import com.cardora.app.data.repository.BookmarkRepository;
 import com.cardora.app.data.repository.CardRepository;
@@ -26,6 +27,7 @@ public class CardoraApp extends Application {
     private QuizRepository quizRepository;
     private ProgressRepository progressRepository;
     private AchievementRepository achievementRepository;
+    private DailyChallengeManager dailyChallengeManager;
 
     @Override
     public void onCreate() {
@@ -40,6 +42,7 @@ public class CardoraApp extends Application {
         quizRepository = new QuizRepository(dbHelper);
         progressRepository = new ProgressRepository(dbHelper);
         achievementRepository = new AchievementRepository(dbHelper);
+        dailyChallengeManager = new DailyChallengeManager(this);
     }
 
     @NonNull
@@ -75,5 +78,10 @@ public class CardoraApp extends Application {
     @NonNull
     public AchievementRepository getAchievementRepository() {
         return achievementRepository;
+    }
+
+    @NonNull
+    public DailyChallengeManager getDailyChallengeManager() {
+        return dailyChallengeManager;
     }
 }
