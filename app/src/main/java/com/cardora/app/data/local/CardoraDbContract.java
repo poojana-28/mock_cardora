@@ -7,7 +7,7 @@ package com.cardora.app.data.local;
 public final class CardoraDbContract {
 
     public static final String DATABASE_NAME = "cardora.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
     private CardoraDbContract() {
         // Prevent instantiation
@@ -78,6 +78,7 @@ public final class CardoraDbContract {
         public static final String COL_OPTION_D = "option_d";
         public static final String COL_CORRECT_INDEX = "correct_option_index";
         public static final String COL_EXPLANATION = "explanation";
+        public static final String COL_DIFFICULTY = "difficulty";
 
         public static final String SQL_CREATE =
                 "CREATE TABLE IF NOT EXISTS " + TABLE_NAME + " ("
@@ -89,7 +90,8 @@ public final class CardoraDbContract {
                         + COL_OPTION_C + " TEXT NOT NULL, "
                         + COL_OPTION_D + " TEXT NOT NULL, "
                         + COL_CORRECT_INDEX + " INTEGER NOT NULL, "
-                        + COL_EXPLANATION + " TEXT NOT NULL"
+                        + COL_EXPLANATION + " TEXT NOT NULL, "
+                        + COL_DIFFICULTY + " TEXT NOT NULL DEFAULT 'Medium'"
                         + ");";
     }
 

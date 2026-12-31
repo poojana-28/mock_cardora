@@ -65,7 +65,11 @@ public class CardoraDatabaseTest {
     public void initialSeed_populatesCoreTables() {
         assertEquals(6, categoryRepo.getAllCategories().size());
         assertEquals(42, cardRepo.getCardCount());
-        assertTrue(quizRepo.getAllQuestions().size() >= 3);
+        assertEquals(42, quizRepo.getQuestionCount());
+        assertTrue(quizRepo.getQuestionsByDifficulty("Easy").size() >= 6);
+        assertTrue(quizRepo.getQuestionsByDifficulty("Medium").size() >= 6);
+        assertTrue(quizRepo.getQuestionsByDifficulty("Hard").size() >= 6);
+        assertTrue(quizRepo.getQuestionsByCategoryAndDifficulty("Indian", "Easy").size() >= 2);
         assertTrue(achievementRepo.getAllAchievements().size() >= 4);
     }
 
@@ -94,7 +98,7 @@ public class CardoraDatabaseTest {
         String dbName = "cardora_restart_test.db";
         context.deleteDatabase(dbName);
 
-        CardoraDbHelper firstSession = new CardoraDbHelper(context, dbName, 2);
+        CardoraDbHelper firstSession = new CardoraDbHelper(context, dbName, 3);
         BookmarkRepository firstBookmarks = new BookmarkRepository(firstSession);
         assertTrue(firstBookmarks.toggleBookmark("cul-in-01"));
         assertTrue(firstBookmarks.toggleBookmark("cul-jp-01"));
@@ -102,7 +106,7 @@ public class CardoraDatabaseTest {
         firstSession.close();
 
         // Simulate app restart with a brand-new SQLiteOpenHelper instance
-        CardoraDbHelper secondSession = new CardoraDbHelper(context, dbName, 2);
+        CardoraDbHelper secondSession = new CardoraDbHelper(context, dbName, 3);
         BookmarkRepository secondBookmarks = new BookmarkRepository(secondSession);
         assertTrue(secondBookmarks.isBookmarked("cul-in-01"));
         assertTrue(secondBookmarks.isBookmarked("cul-jp-01"));
@@ -112,7 +116,7 @@ public class CardoraDatabaseTest {
         assertTrue(secondBookmarks.removeBookmark("cul-in-01"));
         secondSession.close();
 
-        CardoraDbHelper thirdSession = new CardoraDbHelper(context, dbName, 2);
+        CardoraDbHelper thirdSession = new CardoraDbHelper(context, dbName, 3);
         BookmarkRepository thirdBookmarks = new BookmarkRepository(thirdSession);
         assertFalse(thirdBookmarks.isBookmarked("cul-in-01"));
         assertTrue(thirdBookmarks.isBookmarked("cul-jp-01"));

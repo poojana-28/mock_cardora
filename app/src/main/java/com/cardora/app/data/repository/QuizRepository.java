@@ -59,6 +59,60 @@ public class QuizRepository {
         return list;
     }
 
+    @NonNull
+    public List<QuizQuestion> getQuestionsByDifficulty(@NonNull String difficulty) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        List<QuizQuestion> list = new ArrayList<>();
+        try (Cursor cursor = db.query(
+                QuizQuestionsTable.TABLE_NAME,
+                null,
+                QuizQuestionsTable.COL_DIFFICULTY + " = ? COLLATE NOCASE",
+                new String[]{difficulty},
+                null,
+                null,
+                null
+        )) {
+            while (cursor.moveToNext()) {
+                list.add(questionFromCursor(cursor));
+            }
+        }
+        return list;
+    }
+
+    @NonNull
+    public List<QuizQuestion> getQuestionsByCategoryAndDifficulty(
+            @NonNull String category,
+            @NonNull String difficulty
+    ) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        List<QuizQuestion> list = new ArrayList<>();
+        try (Cursor cursor = db.query(
+                QuizQuestionsTable.TABLE_NAME,
+                null,
+                QuizQuestionsTable.COL_CATEGORY + " = ? COLLATE NOCASE AND "
+                        + QuizQuestionsTable.COL_DIFFICULTY + " = ? COLLATE NOCASE",
+                new String[]{category, difficulty},
+                null,
+                null,
+                null
+        )) {
+            while (cursor.moveToNext()) {
+                list.add(questionFromCursor(cursor));
+            }
+        }
+        return list;
+    }
+
+    public int getQuestionCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + QuizQuestionsTable.TABLE_NAME, null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
     public long addQuestion(@NonNull QuizQuestion question) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -71,6 +125,7 @@ public class QuizRepository {
         values.put(QuizQuestionsTable.COL_OPTION_D, question.getOptionD());
         values.put(QuizQuestionsTable.COL_CORRECT_INDEX, question.getCorrectOptionIndex());
         values.put(QuizQuestionsTable.COL_EXPLANATION, question.getExplanation());
+        values.put(QuizQuestionsTable.COL_DIFFICULTY, question.getDifficulty());
         return db.insertWithOnConflict(QuizQuestionsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE);
     }
 
@@ -127,6 +182,8 @@ public class QuizRepository {
 
     @NonNull
     private QuizQuestion questionFromCursor(@NonNull Cursor cursor) {
+        int diffIdx = cursor.getColumnIndex(QuizQuestionsTable.COL_DIFFICULTY);
+        String difficulty = diffIdx >= 0 ? cursor.getString(diffIdx) : QuizQuestion.DIFFICULTY_MEDIUM;
         return new QuizQuestion(
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_ID)),
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_CATEGORY)),
@@ -136,7 +193,8 @@ public class QuizRepository {
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_OPTION_C)),
                 cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_OPTION_D)),
                 cursor.getInt(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_CORRECT_INDEX)),
-                cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_EXPLANATION))
+                cursor.getString(cursor.getColumnIndexOrThrow(QuizQuestionsTable.COL_EXPLANATION)),
+                difficulty == null || difficulty.isEmpty() ? QuizQuestion.DIFFICULTY_MEDIUM : difficulty
         );
     }
 }

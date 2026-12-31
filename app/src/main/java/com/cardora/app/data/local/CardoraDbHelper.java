@@ -58,6 +58,10 @@ public class CardoraDbHelper extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE " + FlashcardsTable.TABLE_NAME
                     + " ADD COLUMN " + FlashcardsTable.COL_IMAGE_RES + " TEXT NOT NULL DEFAULT 'ic_culture_heritage'");
         }
+        if (oldVersion < 3) {
+            db.execSQL("ALTER TABLE " + QuizQuestionsTable.TABLE_NAME
+                    + " ADD COLUMN " + QuizQuestionsTable.COL_DIFFICULTY + " TEXT NOT NULL DEFAULT 'Medium'");
+        }
         // Ensure all tables exist and idempotently seed new cultural flashcards.
         db.execSQL(CategoriesTable.SQL_CREATE);
         db.execSQL(FlashcardsTable.SQL_CREATE);

@@ -11,6 +11,7 @@ import com.cardora.app.data.local.CardoraDbContract.FlashcardsTable;
 import com.cardora.app.data.local.CardoraDbContract.QuizQuestionsTable;
 import com.cardora.app.data.model.CardItem;
 import com.cardora.app.data.model.Category;
+import com.cardora.app.data.model.QuizQuestion;
 
 import java.util.List;
 
@@ -66,43 +67,20 @@ public final class DatabaseSeeder {
     }
 
     private static void seedQuizQuestions(@NonNull SQLiteDatabase db) {
-        insertQuestion(db, "quiz-1", "Indian",
-                "Which Indian festival is celebrated as the Festival of Lights?",
-                "Holi", "Diwali", "Onam", "Bihu", 1,
-                "Diwali celebrates the triumph of light over darkness with clay oil lamps and rangoli.");
-        insertQuestion(db, "quiz-2", "Japanese",
-                "Which Japanese art repairs broken pottery with gold-dusted lacquer?",
-                "Origami", "Ikebana", "Kintsugi", "Kabuki", 2,
-                "Kintsugi highlights repaired cracks with gold, celebrating history and wabi-sabi.");
-        insertQuestion(db, "quiz-3", "African",
-                "Which brightly woven strip-cloth from Ghana is associated with Akan royalty?",
-                "Kente", "Tartan", "Kimono", "Sari", 0,
-                "Kente cloth uses vibrant geometric weaves where each color carries symbolic meaning.");
-    }
-
-    private static void insertQuestion(
-            @NonNull SQLiteDatabase db,
-            @NonNull String id,
-            @NonNull String category,
-            @NonNull String question,
-            @NonNull String a,
-            @NonNull String b,
-            @NonNull String c,
-            @NonNull String d,
-            int correctIndex,
-            @NonNull String explanation
-    ) {
-        ContentValues values = new ContentValues();
-        values.put(QuizQuestionsTable.COL_ID, id);
-        values.put(QuizQuestionsTable.COL_CATEGORY, category);
-        values.put(QuizQuestionsTable.COL_QUESTION, question);
-        values.put(QuizQuestionsTable.COL_OPTION_A, a);
-        values.put(QuizQuestionsTable.COL_OPTION_B, b);
-        values.put(QuizQuestionsTable.COL_OPTION_C, c);
-        values.put(QuizQuestionsTable.COL_OPTION_D, d);
-        values.put(QuizQuestionsTable.COL_CORRECT_INDEX, correctIndex);
-        values.put(QuizQuestionsTable.COL_EXPLANATION, explanation);
-        db.insertWithOnConflict(QuizQuestionsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        for (QuizQuestion question : CulturalQuizSeedData.getQuestions()) {
+            ContentValues values = new ContentValues();
+            values.put(QuizQuestionsTable.COL_ID, question.getId());
+            values.put(QuizQuestionsTable.COL_CATEGORY, question.getCategory());
+            values.put(QuizQuestionsTable.COL_QUESTION, question.getQuestion());
+            values.put(QuizQuestionsTable.COL_OPTION_A, question.getOptionA());
+            values.put(QuizQuestionsTable.COL_OPTION_B, question.getOptionB());
+            values.put(QuizQuestionsTable.COL_OPTION_C, question.getOptionC());
+            values.put(QuizQuestionsTable.COL_OPTION_D, question.getOptionD());
+            values.put(QuizQuestionsTable.COL_CORRECT_INDEX, question.getCorrectOptionIndex());
+            values.put(QuizQuestionsTable.COL_EXPLANATION, question.getExplanation());
+            values.put(QuizQuestionsTable.COL_DIFFICULTY, question.getDifficulty());
+            db.insertWithOnConflict(QuizQuestionsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_IGNORE);
+        }
     }
 
     private static void seedAchievements(@NonNull SQLiteDatabase db) {
