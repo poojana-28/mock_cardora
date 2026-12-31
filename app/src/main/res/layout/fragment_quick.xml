@@ -318,6 +318,15 @@
                     tools:text="8 / 10 correct (80%)" />
 
                 <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/quiz_results_overall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                    android:textColor="?attr/colorSecondary"
+                    tools:text="Overall accuracy: 82% (18/22)" />
+
+                <com.google.android.material.textview.MaterialTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
@@ -346,6 +355,33 @@
             android:text="@string/quiz_empty"
             android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
             android:visibility="gone" />
+
+        <!-- Persistent Quiz History Section -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/quiz_history_title"
+            style="@style/Widget.Cardora.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/quiz_history_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/quiz_history_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/quiz_history_empty"
+            android:textAppearance="@style/TextAppearance.Cardora.BodySmall"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/quiz_history_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_quiz_score" />
 
     </LinearLayout>
 

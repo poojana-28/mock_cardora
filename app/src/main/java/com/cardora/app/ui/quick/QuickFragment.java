@@ -9,12 +9,14 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.cardora.app.CardoraApp;
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.QuizQuestion;
+import com.cardora.app.data.model.QuizScore;
 import com.cardora.app.data.repository.AchievementRepository;
 import com.cardora.app.data.repository.QuizRepository;
 import com.cardora.app.databinding.FragmentQuickBinding;
@@ -42,6 +44,7 @@ public class QuickFragment extends BaseFragment {
     private FragmentQuickBinding binding;
     private QuizRepository quizRepository;
     private AchievementRepository achievementRepository;
+    private QuizScoreAdapter historyAdapter;
     private MaterialButton[] optionButtons;
 
     private List<QuizQuestion> questions = new ArrayList<>();
@@ -78,6 +81,10 @@ public class QuickFragment extends BaseFragment {
                 binding.quizOptionD
         };
 
+        historyAdapter = new QuizScoreAdapter();
+        binding.quizHistoryRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.quizHistoryRecycler.setAdapter(historyAdapter);
+
         if (savedInstanceState != null) {
             selectedDifficulty = savedInstanceState.getString(KEY_QUIZ_DIFFICULTY, DIFF_ALL);
             currentIndex = savedInstanceState.getInt(KEY_QUIZ_INDEX, 0);
@@ -89,6 +96,7 @@ public class QuickFragment extends BaseFragment {
 
         setupListeners();
         loadQuestions(selectedDifficulty, savedInstanceState != null);
+        refreshHistory();
     }
 
     private void setupListeners() {
@@ -249,15 +257,31 @@ public class QuickFragment extends BaseFragment {
         quizFinished = true;
         quizRepository.recordScore(selectedDifficulty, score, questions.size());
         achievementRepository.unlockAchievement("ach-quiz-master");
+        refreshHistory();
         showResultsView();
     }
 
     private void showResultsView() {
         int total = questions.size();
         int pct = total == 0 ? 0 : Math.round((score * 100f) / total);
+        int overallPct = quizRepository.getOverallAccuracyPercentage();
+        int overallCorrect = quizRepository.getTotalCorrectAnswers();
+        int overallTotal = quizRepository.getTotalQuestionsAnswered();
+
         binding.quizActiveContainer.setVisibility(View.GONE);
         binding.quizResultsCard.setVisibility(View.VISIBLE);
         binding.quizResultsScore.setText(getString(R.string.quiz_results_score, score, total, pct));
+        binding.quizResultsOverall.setText(
+                getString(R.string.quiz_results_overall, overallPct, overallCorrect, overallTotal)
+        );
+    }
+
+    private void refreshHistory() {
+        List<QuizScore> scores = quizRepository.getAllScores();
+        historyAdapter.submitList(scores);
+        boolean isEmpty = scores.isEmpty();
+        binding.quizHistoryEmpty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+        binding.quizHistoryRecycler.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
     }
 
     @Override

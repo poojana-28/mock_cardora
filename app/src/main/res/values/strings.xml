@@ -113,7 +113,12 @@
     <string name="quiz_results_title">Quiz Complete!</string>
     <string name="quiz_results_score">%1$d / %2$d correct (%3$d%%)</string>
     <string name="quiz_results_saved">Score saved to your offline profile.</string>
+    <string name="quiz_results_overall">Overall accuracy: %1$d%% (%2$d/%3$d)</string>
     <string name="quiz_btn_retry">Play Again</string>
+    <string name="quiz_history_title">Recent Quiz History</string>
+    <string name="quiz_history_empty">Complete a quiz to track your scores and accuracy.</string>
+    <string name="quiz_history_item_format">%1$s • %2$d / %3$d correct</string>
+    <string name="quiz_accuracy_percent">%1$d%%</string>
     <string name="quiz_empty">No quiz questions available for this difficulty.</string>
 
     <!-- Learn Tab -->

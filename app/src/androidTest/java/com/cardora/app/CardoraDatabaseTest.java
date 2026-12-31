@@ -135,6 +135,14 @@ public class CardoraDatabaseTest {
         assertEquals(7, cardRepo.searchCards("african", "African").size());
         assertEquals(8, cardRepo.searchCards("african", "All").size());
 
+        // Verify SQLite multi-session score history & aggregate accuracy
+        quizRepo.recordScore("Easy", 8, 10);
+        quizRepo.recordScore("Medium", 6, 10);
+        assertEquals(2, quizRepo.getScoreCount());
+        assertEquals(14, quizRepo.getTotalCorrectAnswers());
+        assertEquals(20, quizRepo.getTotalQuestionsAnswered());
+        assertEquals(70, quizRepo.getOverallAccuracyPercentage());
+
         // Categories CRUD
         Category custom = new Category("cat-custom", "Testing", "QA & verification", "#7C3AED");
         categoryRepo.addCategory(custom);

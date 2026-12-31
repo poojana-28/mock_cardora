@@ -180,6 +180,43 @@ public class QuizRepository {
         return 0;
     }
 
+    public int getTotalCorrectAnswers() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(" + ScoresTable.COL_CORRECT_COUNT + "), 0) FROM " + ScoresTable.TABLE_NAME,
+                null
+        )) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public int getTotalQuestionsAnswered() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery(
+                "SELECT COALESCE(SUM(" + ScoresTable.COL_TOTAL_QUESTIONS + "), 0) FROM " + ScoresTable.TABLE_NAME,
+                null
+        )) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    public int getOverallAccuracyPercentage() {
+        int total = getTotalQuestionsAnswered();
+        if (total == 0) return 0;
+        return Math.round((getTotalCorrectAnswers() * 100f) / total);
+    }
+
+    public void clearScores() {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(ScoresTable.TABLE_NAME, null, null);
+    }
+
     @NonNull
     private QuizQuestion questionFromCursor(@NonNull Cursor cursor) {
         int diffIdx = cursor.getColumnIndex(QuizQuestionsTable.COL_DIFFICULTY);
