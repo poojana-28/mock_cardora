@@ -17,10 +17,28 @@
     <string name="title_learn">Learn</string>
     <string name="title_profile">Profile</string>
 
-    <!-- Home / Design System Showcase -->
-    <string name="home_heading">Design System</string>
-    <string name="home_hero_badge">Material 3 • Light</string>
+    <!-- Home Dashboard -->
+    <string name="home_heading">Explore Cultures</string>
+    <string name="home_hero_badge">DAILY CULTURAL FACT</string>
     <string name="home_hero_status">Indigo · Purple · Lavender</string>
+    <string name="home_daily_cta">Study Now</string>
+    <string name="section_stats">Learning Statistics</string>
+    <string name="stat_cards_label">Cards</string>
+    <string name="stat_reviewed_label">Reviewed</string>
+    <string name="stat_badges_label">Badges</string>
+    <string name="section_shortcuts">Quick Shortcuts</string>
+    <string name="shortcut_flashcards">Browse Deck</string>
+    <string name="shortcut_quick">Quick Add</string>
+    <string name="shortcut_learn">Start Quiz</string>
+    <string name="shortcut_profile">Progress</string>
+    <string name="section_categories">Explore Categories</string>
+    <string name="section_featured">Featured Cards</string>
+    <string name="action_see_all">See All</string>
+
+    <plurals name="card_count_short">
+        <item quantity="one">%d card</item>
+        <item quantity="other">%d cards</item>
+    </plurals>
 
     <!-- Palette Section -->
     <string name="section_palette">Color Palette</string>

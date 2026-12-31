@@ -82,6 +82,24 @@ public class MainActivityTest {
     }
 
     @Test
+    public void homeDashboard_displaysAllSectionsAndShortcutsWork() {
+        onView(withId(R.id.welcome_card)).check(matches(isDisplayed()));
+        onView(withId(R.id.stats_row)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.shortcuts_grid)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.categories_recycler)).perform(scrollTo()).check(matches(isDisplayed()));
+        onView(withId(R.id.featured_recycler)).perform(scrollTo()).check(matches(isDisplayed()));
+
+        // Shortcut jumps straight to Quick Add tab
+        onView(withId(R.id.shortcut_quick)).perform(scrollTo(), click());
+        onView(withId(R.id.quick_heading)).check(matches(isDisplayed()));
+
+        // Navigate back Home and test Daily Fact CTA
+        onView(withId(R.id.nav_home)).perform(click());
+        onView(withId(R.id.btn_study_daily)).perform(scrollTo(), click());
+        onView(withId(R.id.learn_heading)).check(matches(isDisplayed()));
+    }
+
+    @Test
     public void rotation_preservesActiveTab() {
         onView(withId(R.id.nav_learn)).perform(click());
         onView(withId(R.id.btn_learn_flip)).perform(scrollTo(), click());

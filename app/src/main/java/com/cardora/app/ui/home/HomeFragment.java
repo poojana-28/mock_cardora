@@ -1,29 +1,47 @@
 package com.cardora.app.ui.home;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.cardora.app.CardoraApp;
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseFragment;
+import com.cardora.app.core.constants.AppConstants;
+import com.cardora.app.core.navigation.AppTab;
+import com.cardora.app.core.utils.CultureImageMapper;
 import com.cardora.app.data.model.CardItem;
+import com.cardora.app.data.model.Category;
 import com.cardora.app.databinding.FragmentHomeBinding;
+import com.cardora.app.ui.flashcards.FlashcardAdapter;
+import com.cardora.app.ui.main.MainActivity;
 import com.cardora.app.ui.main.MainViewModel;
 
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
- * Home tab showcasing Cardora's Material 3 light theme palette,
- * typography scale, shapes, and interactive reusable components.
+ * Home Dashboard connected to Cardora's SQLite repositories:
+ * Daily Cultural Fact, Learning Statistics, Navigation Shortcuts,
+ * Explore Categories grid, and Featured Cultural Cards.
  */
 public class HomeFragment extends BaseFragment {
 
+    private static final int FEATURED_COUNT = 3;
+
     private FragmentHomeBinding binding;
     private MainViewModel viewModel;
-    private String defaultTitle = "";
+    private CategoryTileAdapter categoryAdapter;
+    private FlashcardAdapter featuredAdapter;
 
     @Nullable
     @Override
@@ -41,57 +59,135 @@ public class HomeFragment extends BaseFragment {
         super.onViewCreated(view, savedInstanceState);
 
         viewModel = getMainViewModel();
-        viewModel.getCards().observe(getViewLifecycleOwner(), cards -> {
-            if (cards != null && !cards.isEmpty()) {
-                CardItem featured = cards.get(0);
-                defaultTitle = featured.getTitle();
-                binding.cardTitle.setText(featured.getTitle());
-                binding.cardSubtitle.setText(featured.getSubtitle());
-                binding.cardCountText.setText(
-                        getResources().getQuantityString(R.plurals.card_count_summary, cards.size(), cards.size())
-                );
-            }
-        });
+        setupStatLabels();
+        setupRecyclerViews();
+        setupShortcuts();
 
-        setupInteractiveShowcase();
+        viewModel.getCards().observe(getViewLifecycleOwner(), cards -> refreshDashboard(cards));
+        viewModel.getReviewedCount().observe(getViewLifecycleOwner(), reviewed -> refreshStatsOnly());
     }
 
-    private void setupInteractiveShowcase() {
-        binding.btnPrimary.setOnClickListener(v -> {
-            CharSequence raw = binding.previewInputEdit.getText();
-            String trimmed = raw == null ? "" : raw.toString().trim();
-
-            if (TextUtils.isEmpty(trimmed)) {
-                binding.previewInputLayout.setError(getString(R.string.input_error_empty));
-                return;
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden && binding != null) {
+            List<CardItem> current = viewModel.getCards().getValue();
+            if (current != null) {
+                refreshDashboard(current);
             }
+        }
+    }
 
-            binding.previewInputLayout.setError(null);
-            binding.cardTitle.setText(trimmed);
-            showMessage(v, getString(R.string.msg_primary_applied, trimmed));
+    private void setupStatLabels() {
+        binding.statCards.statLabel.setText(R.string.stat_cards_label);
+        binding.statReviewed.statLabel.setText(R.string.stat_reviewed_label);
+        binding.statBadges.statLabel.setText(R.string.stat_badges_label);
+    }
+
+    private void setupRecyclerViews() {
+        categoryAdapter = new CategoryTileAdapter(category -> {
+            viewModel.setSelectedCategory(category.getName());
+            navigateTo(AppTab.FLASHCARDS);
         });
+        binding.categoriesRecycler.setLayoutManager(new GridLayoutManager(requireContext(), 2));
+        binding.categoriesRecycler.setAdapter(categoryAdapter);
 
-        binding.btnTonal.setOnClickListener(v -> showMessage(v, R.string.msg_tonal_clicked));
+        featuredAdapter = new FlashcardAdapter(card -> {
+            viewModel.setSelectedCategory(card.getCategory());
+            navigateTo(AppTab.FLASHCARDS);
+        });
+        binding.featuredRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.featuredRecycler.setAdapter(featuredAdapter);
+    }
 
-        binding.btnOutlined.setOnClickListener(v -> {
-            binding.previewInputEdit.setText("");
-            binding.previewInputLayout.setError(null);
-            if (!TextUtils.isEmpty(defaultTitle)) {
-                binding.cardTitle.setText(defaultTitle);
+    private void setupShortcuts() {
+        binding.btnStudyDaily.setOnClickListener(v -> navigateTo(AppTab.LEARN));
+        binding.shortcutFlashcards.setOnClickListener(v -> {
+            viewModel.setSelectedCategory(AppConstants.CATEGORY_ALL);
+            navigateTo(AppTab.FLASHCARDS);
+        });
+        binding.shortcutQuick.setOnClickListener(v -> navigateTo(AppTab.QUICK));
+        binding.shortcutLearn.setOnClickListener(v -> navigateTo(AppTab.LEARN));
+        binding.shortcutProfile.setOnClickListener(v -> navigateTo(AppTab.PROFILE));
+
+        binding.btnSeeAllCategories.setOnClickListener(v -> {
+            viewModel.setSelectedCategory(AppConstants.CATEGORY_ALL);
+            navigateTo(AppTab.FLASHCARDS);
+        });
+        binding.btnSeeAllFeatured.setOnClickListener(v -> {
+            viewModel.setSelectedCategory(AppConstants.CATEGORY_ALL);
+            navigateTo(AppTab.FLASHCARDS);
+        });
+    }
+
+    private void refreshDashboard(@Nullable List<CardItem> cards) {
+        List<CardItem> safeCards = cards == null ? new ArrayList<>() : cards;
+        int totalCards = safeCards.size();
+
+        binding.cardCountText.setText(
+                getResources().getQuantityString(R.plurals.card_count_summary, totalCards, totalCards)
+        );
+
+        // Daily Cultural Fact (deterministic by day of year so it stays consistent all day offline)
+        if (!safeCards.isEmpty()) {
+            int dayOfYear = Calendar.getInstance().get(Calendar.DAY_OF_YEAR);
+            CardItem daily = safeCards.get(dayOfYear % safeCards.size());
+            binding.cardTitle.setText(daily.getTitle());
+            binding.cardSubtitle.setText(daily.getSubtitle());
+            binding.dailyFactExplanation.setText(daily.getExplanation());
+            binding.dailyFactBg.setBackgroundResource(
+                    CultureImageMapper.getRegionBackgroundRes(daily.getCategory())
+            );
+            binding.dailyFactIcon.setImageResource(
+                    CultureImageMapper.getTopicIconRes(daily.getImageResName())
+            );
+        }
+
+        // Category counts from live SQLite card list
+        CardoraApp app = (CardoraApp) requireActivity().getApplication();
+        List<Category> categories = app.getCategoryRepository().getAllCategories();
+        Map<String, Integer> counts = new HashMap<>();
+        for (CardItem item : safeCards) {
+            counts.put(item.getCategory(), counts.getOrDefault(item.getCategory(), 0) + 1);
+        }
+        categoryAdapter.submitData(categories, counts);
+
+        // Featured Cards (up to 3 diverse regional cards)
+        List<CardItem> featured = pickDiverseFeatured(safeCards, FEATURED_COUNT);
+        featuredAdapter.submitList(featured);
+
+        refreshStatsOnly();
+    }
+
+    private void refreshStatsOnly() {
+        CardoraApp app = (CardoraApp) requireActivity().getApplication();
+        int totalCards = app.getCardRepository().getCardCount();
+        int reviewed = app.getProgressRepository().getTotalReviewedCount();
+        int unlocked = app.getAchievementRepository().getUnlockedCount();
+
+        binding.statCards.statValue.setText(String.valueOf(totalCards));
+        binding.statReviewed.statValue.setText(String.valueOf(reviewed));
+        binding.statBadges.statValue.setText(String.valueOf(unlocked));
+    }
+
+    @NonNull
+    private List<CardItem> pickDiverseFeatured(@NonNull List<CardItem> cards, int maxCount) {
+        List<CardItem> result = new ArrayList<>();
+        List<String> seenCategories = new ArrayList<>();
+        for (CardItem card : cards) {
+            if (!seenCategories.contains(card.getCategory())) {
+                result.add(card);
+                seenCategories.add(card.getCategory());
+                if (result.size() == maxCount) break;
             }
-            binding.chipIndigo.setChecked(true);
-            showMessage(v, R.string.msg_outlined_clicked);
-        });
+        }
+        return result;
+    }
 
-        binding.themeChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.contains(R.id.chip_purple)) {
-                binding.cardCategory.setText(R.string.chip_purple);
-            } else if (checkedIds.contains(R.id.chip_lavender)) {
-                binding.cardCategory.setText(R.string.chip_lavender);
-            } else {
-                binding.cardCategory.setText(R.string.home_hero_badge);
-            }
-        });
+    private void navigateTo(@NonNull AppTab tab) {
+        if (getActivity() instanceof MainActivity mainActivity) {
+            mainActivity.navigateToTab(tab);
+        }
     }
 
     @Override

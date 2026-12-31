@@ -99,6 +99,17 @@ public class MainActivity extends BaseActivity {
         binding.bottomNavigation.setSelectedItemId(currentTab.getMenuItemId());
     }
 
+    /**
+     * Programmatically navigates to a top-level tab and syncs the BottomNavigationView.
+     */
+    public void navigateToTab(@NonNull AppTab tab) {
+        if (binding != null && binding.bottomNavigation.getSelectedItemId() != tab.getMenuItemId()) {
+            binding.bottomNavigation.setSelectedItemId(tab.getMenuItemId());
+        } else {
+            selectTab(tab, false);
+        }
+    }
+
     private void selectTab(@NonNull AppTab target, boolean forceUpdate) {
         if (!forceUpdate && target == currentTab && getSupportFragmentManager().findFragmentByTag(target.getTag()) != null) {
             return;

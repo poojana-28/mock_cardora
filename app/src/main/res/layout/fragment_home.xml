@@ -17,7 +17,7 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
-        <!-- Section Header -->
+        <!-- 1. Dashboard Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -41,11 +41,11 @@
                 android:paddingVertical="@dimen/spacing_xs"
                 android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
                 android:textColor="@color/cardora_on_secondary_container"
-                tools:text="1 card ready" />
+                tools:text="42 cards ready" />
 
         </LinearLayout>
 
-        <!-- Hero Gradient Card -->
+        <!-- 2. Daily Cultural Fact Hero Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/welcome_card"
             style="@style/Widget.Cardora.Card.Hero"
@@ -54,6 +54,7 @@
             android:layout_marginTop="@dimen/spacing_md">
 
             <LinearLayout
+                android:id="@+id/daily_fact_bg"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_hero_gradient"
@@ -83,9 +84,10 @@
                         android:layout_weight="1" />
 
                     <ImageView
-                        android:layout_width="@dimen/icon_size_md"
-                        android:layout_height="@dimen/icon_size_md"
-                        android:contentDescription="@string/app_name"
+                        android:id="@+id/daily_fact_icon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:contentDescription="@string/home_hero_badge"
                         android:src="@drawable/ic_card_sparkle" />
 
                 </LinearLayout>
@@ -94,374 +96,228 @@
                     android:id="@+id/card_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    android:textAppearance="@style/TextAppearance.Cardora.TitleLarge"
                     android:textColor="@android:color/white"
-                    tools:text="Welcome to Cardora" />
+                    tools:text="Which Indian festival is known as the Festival of Lights?" />
 
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/card_subtitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                    android:textAppearance="@style/TextAppearance.Cardora.TitleSmall"
                     android:textColor="@color/cardora_white_90"
-                    tools:text="Your clean native Android foundation is ready." />
+                    tools:text="Diwali (Deepavali)" />
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:text="@string/home_hero_status"
-                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                    android:textColor="@color/cardora_white_90" />
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Palette Showcase Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/palette_card"
-            style="@style/Widget.Cardora.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/section_gap">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/card_padding">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_sm"
-                        android:layout_height="@dimen/icon_size_sm"
-                        android:contentDescription="@string/section_palette"
-                        android:src="@drawable/ic_palette" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        style="@style/Widget.Cardora.SectionTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:text="@string/section_palette" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:orientation="horizontal">
-
-                    <!-- Indigo Swatch -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/swatch_height"
-                            android:background="@drawable/bg_swatch_indigo" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xs"
-                            android:text="@string/swatch_label_indigo"
-                            android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                            android:textColor="?attr/colorOnSurface" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/swatch_hex_indigo"
-                            android:textAppearance="@style/TextAppearance.Cardora.BodySmall" />
-
-                    </LinearLayout>
-
-                    <!-- Purple Swatch -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/swatch_height"
-                            android:background="@drawable/bg_swatch_purple" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xs"
-                            android:text="@string/swatch_label_purple"
-                            android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                            android:textColor="?attr/colorOnSurface" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/swatch_hex_purple"
-                            android:textAppearance="@style/TextAppearance.Cardora.BodySmall" />
-
-                    </LinearLayout>
-
-                    <!-- Lavender Swatch -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/swatch_height"
-                            android:background="@drawable/bg_swatch_lavender" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xs"
-                            android:text="@string/swatch_label_lavender"
-                            android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                            android:textColor="?attr/colorOnSurface" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/swatch_hex_lavender"
-                            android:textAppearance="@style/TextAppearance.Cardora.BodySmall" />
-
-                    </LinearLayout>
-
-                    <!-- Mist Swatch -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/swatch_height"
-                            android:background="@drawable/bg_swatch_mist" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/spacing_xs"
-                            android:text="@string/swatch_label_mist"
-                            android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                            android:textColor="?attr/colorOnSurface" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/swatch_hex_mist"
-                            android:textAppearance="@style/TextAppearance.Cardora.BodySmall" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Typography Specimen Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/typography_card"
-            style="@style/Widget.Cardora.Card.Tonal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/card_padding">
-
-                <com.google.android.material.textview.MaterialTextView
-                    style="@style/Widget.Cardora.SectionTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/section_typography" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:text="@string/type_specimen_headline"
-                    android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:text="@string/type_specimen_title"
-                    android:textAppearance="@style/TextAppearance.Cardora.TitleMedium" />
-
-                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/daily_fact_explanation"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/spacing_xs"
-                    android:text="@string/type_specimen_body"
-                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
+                    android:ellipsize="end"
+                    android:maxLines="3"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodySmall"
+                    android:textColor="@color/cardora_white_90"
+                    tools:text="Celebrated across India with clay oil lamps, rangoli art, and sweets." />
 
-                <com.google.android.material.textview.MaterialTextView
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_study_daily"
+                    style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:text="@string/type_specimen_label"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    android:minHeight="40dp"
+                    android:text="@string/home_daily_cta"
                     android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                    android:textColor="?attr/colorSecondary" />
+                    android:textColor="@color/cardora_on_primary_container"
+                    app:backgroundTint="@android:color/white"
+                    app:cornerRadius="@dimen/radius_xl" />
 
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Reusable Components Showcase Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/components_card"
-            style="@style/Widget.Cardora.Card"
+        <!-- 3. Learning Statistics Row (Live SQLite) -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.Cardora.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/section_stats" />
+
+        <LinearLayout
+            android:id="@+id/stats_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_md">
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/stat_cards"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/stat_reviewed"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/stat_badges"
+                layout="@layout/view_stat_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1" />
+
+        </LinearLayout>
+
+        <!-- 4. Navigation Shortcuts -->
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.Cardora.SectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/section_shortcuts" />
+
+        <LinearLayout
+            android:id="@+id/shortcuts_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="vertical">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/card_padding">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <ImageView
-                        android:layout_width="@dimen/icon_size_sm"
-                        android:layout_height="@dimen/icon_size_sm"
-                        android:contentDescription="@string/section_components"
-                        android:src="@drawable/ic_layers" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        style="@style/Widget.Cardora.SectionTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_sm"
-                        android:text="@string/section_components" />
-
-                </LinearLayout>
-
-                <!-- Filter Chips -->
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/theme_chip_group"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    app:singleSelection="true">
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chip_indigo"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true"
-                        android:text="@string/chip_indigo" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chip_purple"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/chip_purple" />
-
-                    <com.google.android.material.chip.Chip
-                        android:id="@+id/chip_lavender"
-                        style="@style/Widget.Cardora.Chip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/chip_lavender" />
-
-                </com.google.android.material.chip.ChipGroup>
-
-                <!-- Outlined Text Field -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/preview_input_layout"
-                    style="@style/Widget.Cardora.TextInputLayout"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:hint="@string/input_hint"
-                    app:helperText="@string/input_helper">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/preview_input_edit"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textCapSentences"
-                        android:maxLines="1"
-                        android:textAppearance="@style/TextAppearance.Cardora.BodyLarge" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Primary Button -->
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_primary"
-                    style="@style/Widget.Cardora.Button"
-                    android:layout_width="match_parent"
+                    android:id="@+id/shortcut_flashcards"
+                    style="@style/Widget.Cardora.Button.Tonal"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:text="@string/btn_primary_label" />
+                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/shortcut_flashcards"
+                    app:icon="@drawable/ic_nav_flashcards" />
 
-                <!-- Secondary Buttons Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/shortcut_quick"
+                    style="@style/Widget.Cardora.Button.Outlined"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_sm"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_tonal"
-                        style="@style/Widget.Cardora.Button.Tonal"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:text="@string/btn_tonal_label" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_outlined"
-                        style="@style/Widget.Cardora.Button.Outlined"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/spacing_xs"
-                        android:layout_weight="1"
-                        android:text="@string/btn_outlined_label" />
-
-                </LinearLayout>
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/shortcut_quick"
+                    app:icon="@drawable/ic_nav_quick" />
 
             </LinearLayout>
 
-        </com.google.android.material.card.MaterialCardView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/shortcut_learn"
+                    style="@style/Widget.Cardora.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/shortcut_learn"
+                    app:icon="@drawable/ic_nav_learn" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/shortcut_profile"
+                    style="@style/Widget.Cardora.Button.Tonal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/spacing_xs"
+                    android:layout_weight="1"
+                    android:text="@string/shortcut_profile"
+                    app:icon="@drawable/ic_nav_profile" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 5. Explore Categories Grid (Connected to SQLite CategoryRepository) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Widget.Cardora.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_categories" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_see_all_categories"
+                style="@style/Widget.Cardora.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:text="@string/action_see_all" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/categories_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="6"
+            tools:listitem="@layout/item_category_tile" />
+
+        <!-- 6. Featured Cultural Cards (Connected to SQLite CardRepository) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/section_gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Widget.Cardora.SectionTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_featured" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_see_all_featured"
+                style="@style/Widget.Cardora.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:text="@string/action_see_all" />
+
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/featured_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:nestedScrollingEnabled="false"
+            tools:itemCount="3"
+            tools:listitem="@layout/item_flashcard" />
 
     </LinearLayout>
 
