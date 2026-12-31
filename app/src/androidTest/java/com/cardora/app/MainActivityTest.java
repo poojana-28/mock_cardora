@@ -6,6 +6,7 @@ import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.action.ViewActions.scrollTo;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -24,8 +25,8 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 /**
- * Instrumented Espresso UI tests verifying Cardora's Material 3 light theme
- * showcase, sections, and interactive reusable components.
+ * Instrumented Espresso UI tests verifying bottom navigation between Home,
+ * Flashcards, Quick, Learn, and Profile with state preservation.
  */
 @RunWith(AndroidJUnit4.class)
 public class MainActivityTest {
@@ -41,24 +42,53 @@ public class MainActivityTest {
     }
 
     @Test
-    public void showcaseSections_areDisplayed() {
+    public void bottomNavigation_switchesAcrossAllFiveTabs() {
         onView(withId(R.id.welcome_card)).check(matches(isDisplayed()));
-        onView(withId(R.id.palette_card)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.typography_card)).perform(scrollTo()).check(matches(isDisplayed()));
-        onView(withId(R.id.components_card)).perform(scrollTo()).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.flashcards_heading)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_quick)).perform(click());
+        onView(withId(R.id.quick_heading)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_learn)).perform(click());
+        onView(withId(R.id.learn_heading)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_profile)).perform(click());
+        onView(withId(R.id.profile_name)).check(matches(isDisplayed()));
+
+        onView(withId(R.id.nav_home)).perform(click());
+        onView(withId(R.id.welcome_card)).check(matches(isDisplayed()));
     }
 
     @Test
-    public void interactiveComponents_updateAndResetHeroCard() {
-        onView(withId(R.id.chip_purple)).perform(scrollTo(), click());
-        onView(withId(R.id.preview_input_edit))
-                .perform(scrollTo(), replaceText("Lavender Dreams"), closeSoftKeyboard());
-        onView(withId(R.id.btn_primary)).perform(scrollTo(), click());
+    public void tabSwitch_preservesFilterAndQuickCardCreation() {
+        // Select Android filter in Flashcards
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.filter_android)).perform(click()).check(matches(isChecked()));
 
-        onView(withId(R.id.card_title)).perform(scrollTo()).check(matches(withText("Lavender Dreams")));
-        onView(withId(R.id.card_category)).perform(scrollTo()).check(matches(withText(R.string.chip_purple)));
+        // Switch to Quick tab and add a card
+        onView(withId(R.id.nav_quick)).perform(click());
+        onView(withId(R.id.quick_title_input))
+                .perform(scrollTo(), replaceText("What is Hilt?"), closeSoftKeyboard());
+        onView(withId(R.id.quick_answer_input))
+                .perform(scrollTo(), replaceText("Dependency injection library for Android."), closeSoftKeyboard());
+        onView(withId(R.id.btn_quick_save)).perform(scrollTo(), click());
 
-        onView(withId(R.id.btn_outlined)).perform(scrollTo(), click());
-        onView(withId(R.id.card_title)).perform(scrollTo()).check(matches(withText("Welcome to Cardora")));
+        // Return to Flashcards and verify filter remained selected
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.filter_android)).check(matches(isChecked()));
+        onView(withText("What is Hilt?")).check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void rotation_preservesActiveTab() {
+        onView(withId(R.id.nav_learn)).perform(click());
+        onView(withId(R.id.btn_learn_flip)).perform(scrollTo(), click());
+
+        activityRule.getScenario().recreate();
+
+        onView(withId(R.id.learn_heading)).check(matches(isDisplayed()));
+        onView(withId(R.id.learn_side_label)).check(matches(withText(R.string.learn_side_answer)));
     }
 }

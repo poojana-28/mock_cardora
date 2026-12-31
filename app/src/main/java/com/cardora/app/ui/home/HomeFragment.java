@@ -8,23 +8,18 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModel;
-import androidx.lifecycle.ViewModelProvider;
 
-import com.cardora.app.CardoraApp;
 import com.cardora.app.R;
+import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.data.model.CardItem;
-import com.cardora.app.data.repository.CardRepository;
 import com.cardora.app.databinding.FragmentHomeBinding;
 import com.cardora.app.ui.main.MainViewModel;
-import com.google.android.material.snackbar.Snackbar;
 
 /**
- * Landing screen showcasing Cardora's Material 3 light theme palette,
+ * Home tab showcasing Cardora's Material 3 light theme palette,
  * typography scale, shapes, and interactive reusable components.
  */
-public class HomeFragment extends Fragment {
+public class HomeFragment extends BaseFragment {
 
     private FragmentHomeBinding binding;
     private MainViewModel viewModel;
@@ -45,19 +40,7 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        CardRepository repository = ((CardoraApp) requireActivity().getApplication()).getCardRepository();
-        viewModel = new ViewModelProvider(requireActivity(), new ViewModelProvider.Factory() {
-            @NonNull
-            @Override
-            @SuppressWarnings("unchecked")
-            public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-                if (modelClass.isAssignableFrom(MainViewModel.class)) {
-                    return (T) new MainViewModel(repository);
-                }
-                throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
-            }
-        }).get(MainViewModel.class);
-
+        viewModel = getMainViewModel();
         viewModel.getCards().observe(getViewLifecycleOwner(), cards -> {
             if (cards != null && !cards.isEmpty()) {
                 CardItem featured = cards.get(0);
@@ -85,12 +68,10 @@ public class HomeFragment extends Fragment {
 
             binding.previewInputLayout.setError(null);
             binding.cardTitle.setText(trimmed);
-            Snackbar.make(v, getString(R.string.msg_primary_applied, trimmed), Snackbar.LENGTH_SHORT).show();
+            showMessage(v, getString(R.string.msg_primary_applied, trimmed));
         });
 
-        binding.btnTonal.setOnClickListener(v ->
-                Snackbar.make(v, R.string.msg_tonal_clicked, Snackbar.LENGTH_SHORT).show()
-        );
+        binding.btnTonal.setOnClickListener(v -> showMessage(v, R.string.msg_tonal_clicked));
 
         binding.btnOutlined.setOnClickListener(v -> {
             binding.previewInputEdit.setText("");
@@ -99,7 +80,7 @@ public class HomeFragment extends Fragment {
                 binding.cardTitle.setText(defaultTitle);
             }
             binding.chipIndigo.setChecked(true);
-            Snackbar.make(v, R.string.msg_outlined_clicked, Snackbar.LENGTH_SHORT).show();
+            showMessage(v, R.string.msg_outlined_clicked);
         });
 
         binding.themeChipGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {

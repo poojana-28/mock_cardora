@@ -3,6 +3,20 @@
     <string name="app_name">Cardora</string>
     <string name="app_tagline">Refined Material 3 light theme</string>
 
+    <!-- Bottom Navigation Labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_flashcards">Flashcards</string>
+    <string name="nav_quick">Quick</string>
+    <string name="nav_learn">Learn</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Toolbar Titles -->
+    <string name="title_home">Cardora</string>
+    <string name="title_flashcards">Flashcards</string>
+    <string name="title_quick">Quick Add</string>
+    <string name="title_learn">Learn</string>
+    <string name="title_profile">Profile</string>
+
     <!-- Home / Design System Showcase -->
     <string name="home_heading">Design System</string>
     <string name="home_hero_badge">Material 3 • Light</string>
@@ -37,6 +51,47 @@
     <string name="input_hint">Preview card title</string>
     <string name="input_helper">Type a title and tap Primary Action</string>
     <string name="input_error_empty">Please enter a title to preview</string>
+
+    <!-- Flashcards Tab -->
+    <string name="flashcards_heading">Your Deck</string>
+    <string name="filter_all">All</string>
+    <string name="filter_android">Android</string>
+    <string name="filter_design">Design</string>
+    <string name="filter_getting_started">Getting Started</string>
+    <string name="flashcards_empty">No cards in this category yet.</string>
+    <string name="flashcards_card_tapped">Selected: %1$s</string>
+
+    <!-- Quick Add Tab -->
+    <string name="quick_heading">Create a Quick Card</string>
+    <string name="quick_subtitle">Add a card to your deck — it appears immediately in Flashcards and Learn.</string>
+    <string name="quick_title_hint">Front / Question</string>
+    <string name="quick_answer_hint">Back / Answer</string>
+    <string name="quick_category_label">Category</string>
+    <string name="quick_save_btn">Save Flashcard</string>
+    <string name="quick_clear_btn">Clear</string>
+    <string name="quick_error_title">Enter a card question or title</string>
+    <string name="quick_error_answer">Enter an answer or note</string>
+    <string name="quick_saved_msg">Saved \"%1$s\" to %2$s</string>
+
+    <!-- Learn Tab -->
+    <string name="learn_heading">Study Session</string>
+    <string name="learn_progress">%1$d of %2$d</string>
+    <string name="learn_side_question">QUESTION</string>
+    <string name="learn_side_answer">ANSWER</string>
+    <string name="learn_btn_reveal">Show Answer</string>
+    <string name="learn_btn_hide">Show Question</string>
+    <string name="learn_btn_next">Next Card</string>
+    <string name="learn_empty">Add flashcards in Quick Add to start learning.</string>
+
+    <!-- Profile Tab -->
+    <string name="profile_name">Cardora Learner</string>
+    <string name="profile_subtitle">Offline-first study workspace</string>
+    <string name="profile_stat_cards">Total Cards</string>
+    <string name="profile_stat_reviewed">Reviewed</string>
+    <string name="profile_section_preferences">Appearance &amp; Workspace</string>
+    <string name="profile_theme_row">Theme: Material 3 Light (Indigo / Lavender)</string>
+    <string name="profile_storage_row">Storage: In-Memory Session (Room-ready)</string>
+    <string name="profile_version_row">Version 1.0.0</string>
 
     <!-- Feedback Messages -->
     <string name="msg_primary_applied">Preview updated: %1$s</string>

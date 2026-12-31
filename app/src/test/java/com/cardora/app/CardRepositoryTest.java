@@ -15,21 +15,21 @@ import org.junit.Test;
 public class CardRepositoryTest {
 
     @Test
-    public void initialRepository_containsStarterCard() {
+    public void initialRepository_containsSeededCards() {
         CardRepository repository = new InMemoryCardRepository();
         assertFalse(repository.getAllCards().isEmpty());
-        assertEquals(1, repository.getCardCount());
+        assertEquals(4, repository.getCardCount());
         assertEquals("Welcome to Cardora", repository.getAllCards().get(0).getTitle());
     }
 
     @Test
-    public void addCard_incrementsCountAndStoresItem() {
+    public void addCard_incrementsCountAndPrependsItem() {
         CardRepository repository = new InMemoryCardRepository();
-        CardItem newCard = new CardItem("card-2", "Project Notes", "Draft architecture ideas", "Notes");
+        CardItem newCard = new CardItem("card-new", "Project Notes", "Draft architecture ideas", "Android");
 
         repository.addCard(newCard);
 
-        assertEquals(2, repository.getCardCount());
-        assertEquals(newCard, repository.getAllCards().get(1));
+        assertEquals(5, repository.getCardCount());
+        assertEquals(newCard, repository.getAllCards().get(0));
     }
 }

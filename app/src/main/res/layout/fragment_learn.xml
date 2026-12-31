@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true"
+    tools:context=".ui.learn.LearnFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/learn_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/learn_heading"
+                android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/learn_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_swatch_mist"
+                android:paddingHorizontal="@dimen/spacing_md_sm"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                android:textColor="@color/cardora_on_secondary_container"
+                tools:text="1 of 4" />
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/learn_study_card"
+            style="@style/Widget.Cardora.Card.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_gradient"
+                android:gravity="center"
+                android:minHeight="240dp"
+                android:orientation="vertical"
+                android:padding="@dimen/spacing_lg">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/learn_side_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_translucent"
+                    android:paddingHorizontal="@dimen/spacing_md_sm"
+                    android:paddingVertical="@dimen/spacing_xs"
+                    android:text="@string/learn_side_question"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                    android:textColor="@android:color/white" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/learn_card_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium"
+                    android:textColor="@android:color/white"
+                    tools:text="What is Material 3?" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/learn_card_category"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_lg"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                    android:textColor="@color/cardora_white_90"
+                    tools:text="Design" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_learn_flip"
+            style="@style/Widget.Cardora.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_lg"
+            android:text="@string/learn_btn_reveal" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_learn_next"
+            style="@style/Widget.Cardora.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/learn_btn_next" />
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

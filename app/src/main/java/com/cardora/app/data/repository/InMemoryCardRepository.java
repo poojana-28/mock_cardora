@@ -11,7 +11,7 @@ import java.util.Objects;
 
 /**
  * Initial in-memory implementation of {@link CardRepository}.
- * Can be swapped for Room or SharedPreferences persistence without modifying UI code.
+ * Seeded with starter flashcards across categories so all tabs are immediately populated.
  */
 public class InMemoryCardRepository implements CardRepository {
 
@@ -21,8 +21,26 @@ public class InMemoryCardRepository implements CardRepository {
         cards.add(new CardItem(
                 "welcome-1",
                 "Welcome to Cardora",
-                "Your clean native Android foundation is ready.",
+                "Your clean native Android foundation with Material 3 is ready.",
                 "Getting Started"
+        ));
+        cards.add(new CardItem(
+                "card-2",
+                "What is Material 3?",
+                "Google's adaptable design system built on color tokens, typography, and shapes.",
+                "Design"
+        ));
+        cards.add(new CardItem(
+                "card-3",
+                "Why use ViewModel?",
+                "Holds UI state across configuration changes like screen rotation.",
+                "Android"
+        ));
+        cards.add(new CardItem(
+                "card-4",
+                "What does Repository do?",
+                "Abstracts data sources so UI code stays decoupled from storage details.",
+                "Android"
         ));
     }
 
@@ -34,7 +52,7 @@ public class InMemoryCardRepository implements CardRepository {
 
     @Override
     public void addCard(@NonNull CardItem card) {
-        cards.add(Objects.requireNonNull(card, "card must not be null"));
+        cards.add(0, Objects.requireNonNull(card, "card must not be null"));
     }
 
     @Override
