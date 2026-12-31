@@ -100,6 +100,27 @@ public class MainActivityTest {
     }
 
     @Test
+    public void flashcards_supportsCategoryFlipPrevNextAndBookmark() {
+        onView(withId(R.id.nav_flashcards)).perform(click());
+        onView(withId(R.id.filter_indian)).perform(click()).check(matches(isChecked()));
+        onView(withId(R.id.flashcard_side_badge)).check(matches(withText(R.string.learn_side_question)));
+
+        // Flip card to show Answer & Explanation
+        onView(withId(R.id.btn_flashcard_flip)).perform(scrollTo(), click());
+        onView(withId(R.id.flashcard_side_badge)).check(matches(withText(R.string.learn_side_answer)));
+        onView(withId(R.id.flashcard_explanation_text)).check(matches(isDisplayed()));
+
+        // Toggle bookmark
+        onView(withId(R.id.btn_bookmark_card)).perform(scrollTo(), click());
+
+        // Navigate Next and Previous
+        onView(withId(R.id.btn_flashcard_next)).perform(scrollTo(), click());
+        onView(withId(R.id.flashcards_position_text)).check(matches(withText("2 of 8")));
+        onView(withId(R.id.btn_flashcard_prev)).perform(scrollTo(), click());
+        onView(withId(R.id.flashcards_position_text)).check(matches(withText("1 of 8")));
+    }
+
+    @Test
     public void rotation_preservesActiveTab() {
         onView(withId(R.id.nav_learn)).perform(click());
         onView(withId(R.id.btn_learn_flip)).perform(scrollTo(), click());

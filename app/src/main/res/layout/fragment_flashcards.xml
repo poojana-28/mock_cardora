@@ -1,126 +1,329 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/flashcards_scroll_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
-    android:orientation="vertical"
-    android:padding="@dimen/screen_padding"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:paddingBottom="@dimen/spacing_xl"
     tools:context=".ui.flashcards.FlashcardsFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
 
-        <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/flashcards_heading"
-            android:layout_width="0dp"
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/flashcards_heading"
-            android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/flashcards_heading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/flashcards_heading"
+                android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/flashcards_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_swatch_mist"
+                android:paddingHorizontal="@dimen/spacing_md_sm"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                android:textColor="@color/cardora_on_secondary_container"
+                tools:text="42 cards ready" />
+
+        </LinearLayout>
+
+        <!-- Category Selection Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/filter_chip_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_all"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/filter_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_indian"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_indian" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_japanese"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_japanese" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_chinese"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_chinese" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_african"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_african" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_european"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_european" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filter_american"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_american" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <!-- Deck Progress Bar & Position -->
+        <LinearLayout
+            android:id="@+id/flashcards_progress_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/flashcards_progress_bar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:indicatorColor="?attr/colorPrimary"
+                app:trackColor="@color/cardora_primary_container"
+                app:trackCornerRadius="@dimen/radius_xs"
+                app:trackThickness="6dp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/flashcards_position_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_md_sm"
+                android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                tools:text="1 of 8" />
+
+        </LinearLayout>
+
+        <!-- Interactive Flip Flashcard -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/flashcard_viewer_card"
+            style="@style/Widget.Cardora.Card.Hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:id="@+id/flashcard_viewer_bg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_culture_indian"
+                android:minHeight="250dp"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <!-- Top Row: Region Pill + Side Label + Bookmark Button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/flashcard_side_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_translucent"
+                        android:paddingHorizontal="@dimen/spacing_md_sm"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="@string/learn_side_question"
+                        android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                        android:textColor="@android:color/white" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/flashcard_region_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_sm"
+                        android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                        android:textColor="@color/cardora_white_90"
+                        tools:text="Indian" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <ImageButton
+                        android:id="@+id/btn_bookmark_card"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pill_translucent"
+                        android:contentDescription="@string/bookmark_content_desc"
+                        android:padding="@dimen/spacing_sm"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_bookmark_outline" />
+
+                </LinearLayout>
+
+                <!-- Center Artwork & Content -->
+                <ImageView
+                    android:id="@+id/flashcard_topic_icon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    android:contentDescription="@string/flashcards_heading"
+                    android:src="@drawable/ic_culture_festival" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/flashcard_main_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_md_sm"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.Cardora.TitleLarge"
+                    android:textColor="@android:color/white"
+                    tools:text="Which Indian festival is known as the Festival of Lights?" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/flashcard_explanation_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_sm"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodySmall"
+                    android:textColor="@color/cardora_white_90"
+                    android:visibility="gone"
+                    tools:text="Celebrated across India with clay oil lamps, rangoli art, and sweets."
+                    tools:visibility="visible" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/flashcard_tap_hint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="@dimen/spacing_md"
+                    android:text="@string/flashcards_tap_hint"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+                    android:textColor="@color/cardora_white_90" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Flip & Previous / Next Navigation Controls -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_flashcard_flip"
+            style="@style/Widget.Cardora.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:text="@string/learn_btn_reveal" />
+
+        <LinearLayout
+            android:id="@+id/flashcards_nav_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_flashcard_prev"
+                style="@style/Widget.Cardora.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/spacing_xs"
+                android:layout_weight="1"
+                android:text="@string/flashcards_btn_prev"
+                app:icon="@drawable/ic_chevron_left" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_flashcard_next"
+                style="@style/Widget.Cardora.Button.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_xs"
+                android:layout_weight="1"
+                android:text="@string/flashcards_btn_next"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="end" />
+
+        </LinearLayout>
+
+        <!-- Empty State -->
         <com.google.android.material.textview.MaterialTextView
-            android:id="@+id/flashcards_count"
+            android:id="@+id/flashcards_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="@dimen/spacing_xl"
+            android:text="@string/flashcards_empty"
+            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+            android:visibility="gone" />
+
+        <!-- Full Deck List (Jump directly to any card) -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/deck_list_title"
+            style="@style/Widget.Cardora.SectionTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_swatch_mist"
-            android:paddingHorizontal="@dimen/spacing_md_sm"
-            android:paddingVertical="@dimen/spacing_xs"
-            android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-            android:textColor="@color/cardora_on_secondary_container"
-            tools:text="42 cards ready" />
+            android:layout_marginTop="@dimen/section_gap"
+            android:text="@string/flashcards_deck_list_title" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/flashcards_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_flashcard" />
 
     </LinearLayout>
 
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_md_sm"
-        android:scrollbars="none">
-
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/filter_chip_group"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:singleLine="true"
-            app:singleSelection="true">
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_all"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="@string/filter_all" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_indian"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_indian" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_japanese"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_japanese" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_chinese"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_chinese" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_african"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_african" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_european"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_european" />
-
-            <com.google.android.material.chip.Chip
-                android:id="@+id/filter_american"
-                style="@style/Widget.Cardora.Chip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/filter_american" />
-
-        </com.google.android.material.chip.ChipGroup>
-
-    </HorizontalScrollView>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/flashcards_recycler"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/spacing_md_sm"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:paddingBottom="@dimen/spacing_md"
-        tools:listitem="@layout/item_flashcard" />
-
-    <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/flashcards_empty"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="@dimen/spacing_xl"
-        android:text="@string/flashcards_empty"
-        android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
-        android:visibility="gone" />
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

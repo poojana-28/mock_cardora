@@ -83,7 +83,15 @@
     <string name="filter_design">Japanese</string>
     <string name="filter_getting_started">Chinese</string>
     <string name="flashcards_empty">No cards in this culture yet.</string>
-    <string name="flashcards_card_tapped">Selected: %1$s</string>
+    <string name="flashcards_card_tapped">Showing: %1$s</string>
+    <string name="flashcards_tap_hint">Tap card to reveal answer</string>
+    <string name="flashcards_tap_hide_hint">Tap card to return to question</string>
+    <string name="flashcards_btn_prev">Previous</string>
+    <string name="flashcards_btn_next">Next</string>
+    <string name="flashcards_deck_list_title">All Cards in Selection</string>
+    <string name="bookmark_added">Bookmarked card</string>
+    <string name="bookmark_removed">Removed bookmark</string>
+    <string name="bookmark_content_desc">Toggle bookmark</string>
 
     <!-- Quick Add Tab -->
     <string name="quick_heading">Create a Quick Card</string>
