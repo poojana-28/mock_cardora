@@ -90,7 +90,7 @@
     <string name="profile_stat_reviewed">Reviewed</string>
     <string name="profile_section_preferences">Appearance &amp; Workspace</string>
     <string name="profile_theme_row">Theme: Material 3 Light (Indigo / Lavender)</string>
-    <string name="profile_storage_row">Storage: In-Memory Session (Room-ready)</string>
+    <string name="profile_storage_row">Storage: Offline SQLite Database (cardora.db)</string>
     <string name="profile_version_row">Version 1.0.0</string>
 
     <!-- Feedback Messages -->

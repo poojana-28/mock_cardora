@@ -9,26 +9,29 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.cardora.app.CardoraApp;
-import com.cardora.app.data.repository.CardRepository;
 import com.cardora.app.ui.main.MainViewModel;
 import com.google.android.material.snackbar.Snackbar;
 
 /**
  * Shared base Fragment providing access to the activity-scoped {@link MainViewModel}
- * and consistent Material Snackbar feedback helpers.
+ * backed by Cardora's offline SQLite repositories.
  */
 public abstract class BaseFragment extends Fragment {
 
     @NonNull
     protected MainViewModel getMainViewModel() {
-        CardRepository repository = ((CardoraApp) requireActivity().getApplication()).getCardRepository();
+        CardoraApp app = (CardoraApp) requireActivity().getApplication();
         return new ViewModelProvider(requireActivity(), new ViewModelProvider.Factory() {
             @NonNull
             @Override
             @SuppressWarnings("unchecked")
             public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
                 if (modelClass.isAssignableFrom(MainViewModel.class)) {
-                    return (T) new MainViewModel(repository);
+                    return (T) new MainViewModel(
+                            app.getCardRepository(),
+                            app.getProgressRepository(),
+                            app.getAchievementRepository()
+                    );
                 }
                 throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
             }

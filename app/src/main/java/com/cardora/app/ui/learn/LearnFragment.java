@@ -79,7 +79,8 @@ public class LearnFragment extends BaseFragment {
 
     private void advanceCard() {
         if (currentCards.isEmpty()) return;
-        viewModel.recordCardReviewed();
+        String category = currentCards.get(currentIndex).getCategory();
+        viewModel.recordCardReviewed(category);
         currentIndex = (currentIndex + 1) % currentCards.size();
         showingAnswer = false;
         renderCard();

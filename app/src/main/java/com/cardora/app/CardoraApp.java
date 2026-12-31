@@ -2,24 +2,78 @@ package com.cardora.app;
 
 import android.app.Application;
 
+import androidx.annotation.NonNull;
+
+import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.repository.AchievementRepository;
+import com.cardora.app.data.repository.BookmarkRepository;
 import com.cardora.app.data.repository.CardRepository;
-import com.cardora.app.data.repository.InMemoryCardRepository;
+import com.cardora.app.data.repository.CategoryRepository;
+import com.cardora.app.data.repository.ProgressRepository;
+import com.cardora.app.data.repository.QuizRepository;
+import com.cardora.app.data.repository.SqliteCardRepository;
 
 /**
- * Custom Application entry point for Cardora.
- * Holds app-wide dependencies and provides a clean seam for future DI frameworks.
+ * Custom Application entry point initializing Cardora's offline SQLite database
+ * and exposing all repository instances.
  */
 public class CardoraApp extends Application {
 
+    private CardoraDbHelper dbHelper;
     private CardRepository cardRepository;
+    private CategoryRepository categoryRepository;
+    private BookmarkRepository bookmarkRepository;
+    private QuizRepository quizRepository;
+    private ProgressRepository progressRepository;
+    private AchievementRepository achievementRepository;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        cardRepository = new InMemoryCardRepository();
+        dbHelper = new CardoraDbHelper(this);
+        // Eagerly trigger schema creation & idempotent seeding on first launch
+        dbHelper.getWritableDatabase();
+
+        cardRepository = new SqliteCardRepository(dbHelper);
+        categoryRepository = new CategoryRepository(dbHelper);
+        bookmarkRepository = new BookmarkRepository(dbHelper);
+        quizRepository = new QuizRepository(dbHelper);
+        progressRepository = new ProgressRepository(dbHelper);
+        achievementRepository = new AchievementRepository(dbHelper);
     }
 
+    @NonNull
+    public CardoraDbHelper getDbHelper() {
+        return dbHelper;
+    }
+
+    @NonNull
     public CardRepository getCardRepository() {
         return cardRepository;
+    }
+
+    @NonNull
+    public CategoryRepository getCategoryRepository() {
+        return categoryRepository;
+    }
+
+    @NonNull
+    public BookmarkRepository getBookmarkRepository() {
+        return bookmarkRepository;
+    }
+
+    @NonNull
+    public QuizRepository getQuizRepository() {
+        return quizRepository;
+    }
+
+    @NonNull
+    public ProgressRepository getProgressRepository() {
+        return progressRepository;
+    }
+
+    @NonNull
+    public AchievementRepository getAchievementRepository() {
+        return achievementRepository;
     }
 }

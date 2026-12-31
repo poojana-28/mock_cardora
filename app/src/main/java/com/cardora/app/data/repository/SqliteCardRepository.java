@@ -1,0 +1,154 @@
+package com.cardora.app.data.repository;
+
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.cardora.app.core.constants.AppConstants;
+import com.cardora.app.data.local.CardoraDbContract.FlashcardsTable;
+import com.cardora.app.data.local.CardoraDbHelper;
+import com.cardora.app.data.model.CardItem;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Offline-first SQLite implementation of {@link CardRepository}.
+ */
+public class SqliteCardRepository implements CardRepository {
+
+    private final CardoraDbHelper dbHelper;
+
+    public SqliteCardRepository(@NonNull CardoraDbHelper dbHelper) {
+        this.dbHelper = Objects.requireNonNull(dbHelper, "dbHelper must not be null");
+    }
+
+    @NonNull
+    @Override
+    public List<CardItem> getAllCards() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        List<CardItem> result = new ArrayList<>();
+        try (Cursor cursor = db.query(
+                FlashcardsTable.TABLE_NAME,
+                null,
+                null,
+                null,
+                null,
+                null,
+                FlashcardsTable.COL_CREATED_AT + " DESC"
+        )) {
+            while (cursor.moveToNext()) {
+                result.add(fromCursor(cursor));
+            }
+        }
+        return result;
+    }
+
+    @NonNull
+    @Override
+    public List<CardItem> getCardsByCategory(@NonNull String category) {
+        if (AppConstants.CATEGORY_ALL.equalsIgnoreCase(category)) {
+            return getAllCards();
+        }
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        List<CardItem> result = new ArrayList<>();
+        try (Cursor cursor = db.query(
+                FlashcardsTable.TABLE_NAME,
+                null,
+                FlashcardsTable.COL_CATEGORY + " = ? COLLATE NOCASE",
+                new String[]{category},
+                null,
+                null,
+                FlashcardsTable.COL_CREATED_AT + " DESC"
+        )) {
+            while (cursor.moveToNext()) {
+                result.add(fromCursor(cursor));
+            }
+        }
+        return result;
+    }
+
+    @Nullable
+    @Override
+    public CardItem getCardById(@NonNull String id) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                FlashcardsTable.TABLE_NAME,
+                null,
+                FlashcardsTable.COL_ID + " = ?",
+                new String[]{id},
+                null,
+                null,
+                null
+        )) {
+            if (cursor.moveToFirst()) {
+                return fromCursor(cursor);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void addCard(@NonNull CardItem card) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(FlashcardsTable.COL_ID, card.getId());
+        values.put(FlashcardsTable.COL_TITLE, card.getTitle());
+        values.put(FlashcardsTable.COL_SUBTITLE, card.getSubtitle());
+        values.put(FlashcardsTable.COL_CATEGORY, card.getCategory());
+        values.put(FlashcardsTable.COL_CREATED_AT, System.currentTimeMillis());
+        db.insertWithOnConflict(FlashcardsTable.TABLE_NAME, null, values, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    @Override
+    public boolean updateCard(@NonNull CardItem card) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(FlashcardsTable.COL_TITLE, card.getTitle());
+        values.put(FlashcardsTable.COL_SUBTITLE, card.getSubtitle());
+        values.put(FlashcardsTable.COL_CATEGORY, card.getCategory());
+        int rows = db.update(
+                FlashcardsTable.TABLE_NAME,
+                values,
+                FlashcardsTable.COL_ID + " = ?",
+                new String[]{card.getId()}
+        );
+        return rows > 0;
+    }
+
+    @Override
+    public boolean deleteCard(@NonNull String id) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int rows = db.delete(
+                FlashcardsTable.TABLE_NAME,
+                FlashcardsTable.COL_ID + " = ?",
+                new String[]{id}
+        );
+        return rows > 0;
+    }
+
+    @Override
+    public int getCardCount() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + FlashcardsTable.TABLE_NAME, null)) {
+            if (cursor.moveToFirst()) {
+                return cursor.getInt(0);
+            }
+        }
+        return 0;
+    }
+
+    @NonNull
+    private CardItem fromCursor(@NonNull Cursor cursor) {
+        return new CardItem(
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_ID)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_TITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_SUBTITLE)),
+                cursor.getString(cursor.getColumnIndexOrThrow(FlashcardsTable.COL_CATEGORY))
+        );
+    }
+}

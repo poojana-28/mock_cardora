@@ -72,14 +72,18 @@ public class MainActivity extends BaseActivity {
     }
 
     private void initViewModel() {
-        CardRepository repository = ((CardoraApp) getApplication()).getCardRepository();
+        CardoraApp app = (CardoraApp) getApplication();
         viewModel = new ViewModelProvider(this, new ViewModelProvider.Factory() {
             @NonNull
             @Override
             @SuppressWarnings("unchecked")
             public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
                 if (modelClass.isAssignableFrom(MainViewModel.class)) {
-                    return (T) new MainViewModel(repository);
+                    return (T) new MainViewModel(
+                            app.getCardRepository(),
+                            app.getProgressRepository(),
+                            app.getAchievementRepository()
+                    );
                 }
                 throw new IllegalArgumentException("Unknown ViewModel class: " + modelClass.getName());
             }
