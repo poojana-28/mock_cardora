@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/card_padding">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reader_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_swatch_mist"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:paddingVertical="@dimen/spacing_xxs"
+            android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
+            android:textColor="@color/cardora_primary"
+            tools:text="Indian • Festivals • 3 min read" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reader_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium"
+            tools:text="Diwali &amp; The Art of Light" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/reader_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:lineSpacingMultiplier="1.5"
+            android:textAppearance="@style/TextAppearance.Cardora.BodyLarge"
+            tools:text="Diwali marks a five-day autumn celebration honoring light, renewal, and generosity." />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Cardora.Card.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding_compact">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_did_you_know"
+                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
+                    android:textColor="?attr/colorSecondary" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/reader_fact"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/spacing_xs"
+                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
+                    tools:text="Over 1 billion diyas and lamps are lit globally each Diwali." />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

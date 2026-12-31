@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/learn_scroll_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?attr/colorSurface"
+    android:clipToPadding="false"
     android:fillViewport="true"
+    android:paddingBottom="@dimen/spacing_xl"
     tools:context=".ui.learn.LearnFragment">
 
     <LinearLayout
@@ -13,6 +17,7 @@
         android:orientation="vertical"
         android:padding="@dimen/screen_padding">
 
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -28,7 +33,7 @@
                 android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium" />
 
             <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/learn_progress"
+                android:id="@+id/learn_article_count"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_swatch_mist"
@@ -36,98 +41,181 @@
                 android:paddingVertical="@dimen/spacing_xs"
                 android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
                 android:textColor="@color/cardora_on_secondary_container"
-                tools:text="1 of 42" />
+                tools:text="12 articles" />
 
         </LinearLayout>
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/learn_study_card"
-            style="@style/Widget.Cardora.Card.Hero"
+        <com.google.android.material.textview.MaterialTextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
-            android:clickable="true"
-            android:focusable="true">
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="@string/learn_subtitle"
+            android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
 
-            <LinearLayout
-                android:id="@+id/learn_card_bg"
+        <!-- Country / Region Filter Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md_sm"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/learn_country_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_all"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/filter_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_indian"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_indian" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_japanese"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_japanese" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_chinese"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_chinese" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_african"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_african" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_european"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_european" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_country_american"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filter_american" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <!-- Topic Filter Chips -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/learn_topic_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_all"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/learn_topic_all" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_festivals"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_topic_festivals" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_food"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_topic_food" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_clothing"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_topic_clothing" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_art"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_topic_art" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/learn_topic_heritage"
+                    style="@style/Widget.Cardora.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_topic_heritage" />
+
+            </com.google.android.material.chip.ChipGroup>
+
+        </HorizontalScrollView>
+
+        <!-- Articles List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/learn_articles_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:nestedScrollingEnabled="false"
+            tools:listitem="@layout/item_cultural_article" />
+
+        <!-- Empty State -->
+        <LinearLayout
+            android:id="@+id/learn_empty_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_xl"
+            android:visibility="gone">
+
+            <com.google.android.material.textview.MaterialTextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_gradient"
                 android:gravity="center"
-                android:minHeight="280dp"
-                android:orientation="vertical"
-                android:padding="@dimen/spacing_lg">
+                android:text="@string/learn_articles_empty"
+                android:textAppearance="@style/TextAppearance.Cardora.BodyMedium" />
 
-                <ImageView
-                    android:id="@+id/learn_card_icon"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:contentDescription="@string/learn_heading"
-                    android:src="@drawable/ic_culture_festival" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_learn_reset_filters"
+                style="@style/Widget.Cardora.Button.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md_sm"
+                android:text="@string/flashcards_clear_filters" />
 
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/learn_side_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:background="@drawable/bg_pill_translucent"
-                    android:paddingHorizontal="@dimen/spacing_md_sm"
-                    android:paddingVertical="@dimen/spacing_xs"
-                    android:text="@string/learn_side_question"
-                    android:textAppearance="@style/TextAppearance.Cardora.LabelSmall"
-                    android:textColor="@android:color/white" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/learn_card_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Cardora.HeadlineMedium"
-                    android:textColor="@android:color/white"
-                    tools:text="Which Indian festival is known as the Festival of Lights?" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/learn_card_explanation"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md_sm"
-                    android:gravity="center"
-                    android:textAppearance="@style/TextAppearance.Cardora.BodyMedium"
-                    android:textColor="@color/cardora_white_90"
-                    android:visibility="gone"
-                    tools:text="Diwali symbolizes the victory of light over darkness through diyas and rangoli."
-                    tools:visibility="visible" />
-
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/learn_card_category"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/spacing_md"
-                    android:textAppearance="@style/TextAppearance.Cardora.LabelMedium"
-                    android:textColor="@color/cardora_white_90"
-                    tools:text="Indian" />
-
-            </LinearLayout>
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_learn_flip"
-            style="@style/Widget.Cardora.Button"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_lg"
-            android:text="@string/learn_btn_reveal" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_learn_next"
-            style="@style/Widget.Cardora.Button.Tonal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/spacing_sm"
-            android:text="@string/learn_btn_next" />
+        </LinearLayout>
 
     </LinearLayout>
 

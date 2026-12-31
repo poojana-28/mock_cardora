@@ -1,37 +1,38 @@
 package com.cardora.app.ui.learn;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.cardora.app.R;
 import com.cardora.app.core.base.BaseFragment;
 import com.cardora.app.core.constants.AppConstants;
-import com.cardora.app.core.utils.CultureImageMapper;
-import com.cardora.app.data.model.CardItem;
+import com.cardora.app.data.local.CulturalArticlesData;
+import com.cardora.app.data.model.CulturalArticle;
+import com.cardora.app.databinding.DialogArticleReaderBinding;
 import com.cardora.app.databinding.FragmentLearnBinding;
-import com.cardora.app.ui.main.MainViewModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import java.util.Collections;
 import java.util.List;
 
 /**
- * Learn tab offering an interactive cultural flip card with regional artwork,
- * question, answer, and detailed explanation.
+ * Learn section displaying offline cultural articles, interesting facts,
+ * and educational materials organized by country/region and topic.
  */
 public class LearnFragment extends BaseFragment {
 
+    private static final String KEY_COUNTRY_FILTER = "state_learn_country";
+    private static final String KEY_TOPIC_FILTER = "state_learn_topic";
+
     private FragmentLearnBinding binding;
-    private MainViewModel viewModel;
-    private List<CardItem> currentCards = Collections.emptyList();
-    private int currentIndex = 0;
-    private boolean showingAnswer = false;
-    private boolean isFlipping = false;
+    private CulturalArticleAdapter adapter;
+    private String selectedCountry = AppConstants.CATEGORY_ALL;
+    private String selectedTopic = CulturalArticlesData.TOPIC_ALL;
 
     @Nullable
     @Override
@@ -49,97 +50,104 @@ public class LearnFragment extends BaseFragment {
         super.onViewCreated(view, savedInstanceState);
 
         if (savedInstanceState != null) {
-            currentIndex = savedInstanceState.getInt(AppConstants.KEY_LEARN_INDEX, 0);
-            showingAnswer = savedInstanceState.getBoolean(AppConstants.KEY_LEARN_SHOWING_ANSWER, false);
+            selectedCountry = savedInstanceState.getString(KEY_COUNTRY_FILTER, AppConstants.CATEGORY_ALL);
+            selectedTopic = savedInstanceState.getString(KEY_TOPIC_FILTER, CulturalArticlesData.TOPIC_ALL);
         }
 
-        viewModel = getMainViewModel();
-        viewModel.getCards().observe(getViewLifecycleOwner(), cards -> {
-            currentCards = cards == null ? Collections.emptyList() : cards;
-            if (!currentCards.isEmpty() && currentIndex >= currentCards.size()) {
-                currentIndex = 0;
+        adapter = new CulturalArticleAdapter(this::openArticleReader);
+        binding.learnArticlesRecycler.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.learnArticlesRecycler.setAdapter(adapter);
+
+        setupFilters();
+        renderArticles();
+    }
+
+    private void setupFilters() {
+        binding.learnCountryGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            String country = AppConstants.CATEGORY_ALL;
+            if (checkedIds.contains(R.id.learn_country_indian)) {
+                country = getString(R.string.filter_indian);
+            } else if (checkedIds.contains(R.id.learn_country_japanese)) {
+                country = getString(R.string.filter_japanese);
+            } else if (checkedIds.contains(R.id.learn_country_chinese)) {
+                country = getString(R.string.filter_chinese);
+            } else if (checkedIds.contains(R.id.learn_country_african)) {
+                country = getString(R.string.filter_african);
+            } else if (checkedIds.contains(R.id.learn_country_european)) {
+                country = getString(R.string.filter_european);
+            } else if (checkedIds.contains(R.id.learn_country_american)) {
+                country = getString(R.string.filter_american);
             }
-            renderCard();
+            if (!country.equalsIgnoreCase(selectedCountry)) {
+                selectedCountry = country;
+                renderArticles();
+            }
         });
 
-        binding.learnStudyCard.setOnClickListener(v -> toggleFlip());
-        binding.btnLearnFlip.setOnClickListener(v -> toggleFlip());
-        binding.btnLearnNext.setOnClickListener(v -> advanceCard());
+        binding.learnTopicGroup.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            String topic = CulturalArticlesData.TOPIC_ALL;
+            if (checkedIds.contains(R.id.learn_topic_festivals)) {
+                topic = CulturalArticlesData.TOPIC_FESTIVALS;
+            } else if (checkedIds.contains(R.id.learn_topic_food)) {
+                topic = CulturalArticlesData.TOPIC_FOOD;
+            } else if (checkedIds.contains(R.id.learn_topic_clothing)) {
+                topic = CulturalArticlesData.TOPIC_CLOTHING;
+            } else if (checkedIds.contains(R.id.learn_topic_art)) {
+                topic = CulturalArticlesData.TOPIC_ART;
+            } else if (checkedIds.contains(R.id.learn_topic_heritage)) {
+                topic = CulturalArticlesData.TOPIC_HERITAGE;
+            }
+            if (!topic.equalsIgnoreCase(selectedTopic)) {
+                selectedTopic = topic;
+                renderArticles();
+            }
+        });
+
+        binding.btnLearnResetFilters.setOnClickListener(v -> {
+            selectedCountry = AppConstants.CATEGORY_ALL;
+            selectedTopic = CulturalArticlesData.TOPIC_ALL;
+            binding.learnCountryAll.setChecked(true);
+            binding.learnTopicAll.setChecked(true);
+            renderArticles();
+        });
+    }
+
+    private void renderArticles() {
+        List<CulturalArticle> articles = CulturalArticlesData.filterArticles(selectedCountry, selectedTopic);
+        adapter.submitList(articles);
+
+        int count = articles.size();
+        binding.learnArticleCount.setText(
+                getResources().getQuantityString(R.plurals.article_count_summary, count, count)
+        );
+        boolean isEmpty = articles.isEmpty();
+        binding.learnArticlesRecycler.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
+        binding.learnEmptyContainer.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+    }
+
+    private void openArticleReader(@NonNull CulturalArticle article) {
+        DialogArticleReaderBinding readerBinding = DialogArticleReaderBinding.inflate(getLayoutInflater());
+        readerBinding.readerMeta.setText(getString(
+                R.string.learn_reader_meta,
+                article.getCountry(),
+                article.getTopic(),
+                article.getReadTimeMinutes()
+        ));
+        readerBinding.readerTitle.setText(article.getTitle());
+        readerBinding.readerBody.setText(article.getBody());
+        readerBinding.readerFact.setText(article.getInterestingFact());
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setView(readerBinding.getRoot())
+                .setPositiveButton(R.string.learn_close, null)
+                .show();
     }
 
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putInt(AppConstants.KEY_LEARN_INDEX, currentIndex);
-        outState.putBoolean(AppConstants.KEY_LEARN_SHOWING_ANSWER, showingAnswer);
-    }
-
-    private void toggleFlip() {
-        if (currentCards.isEmpty() || isFlipping || binding == null) return;
-        isFlipping = true;
-        float scale = getResources().getDisplayMetrics().density;
-        binding.learnStudyCard.setCameraDistance(8000f * scale);
-        binding.learnStudyCard.animate()
-                .rotationY(90f)
-                .setDuration(150L)
-                .withEndAction(() -> {
-                    if (binding == null) {
-                        isFlipping = false;
-                        return;
-                    }
-                    showingAnswer = !showingAnswer;
-                    renderCard();
-                    binding.learnStudyCard.setRotationY(-90f);
-                    binding.learnStudyCard.animate()
-                            .rotationY(0f)
-                            .setDuration(150L)
-                            .withEndAction(() -> isFlipping = false)
-                            .start();
-                })
-                .start();
-    }
-
-    private void advanceCard() {
-        if (currentCards.isEmpty()) return;
-        String category = currentCards.get(currentIndex).getCategory();
-        viewModel.recordCardReviewed(category);
-        currentIndex = (currentIndex + 1) % currentCards.size();
-        showingAnswer = false;
-        renderCard();
-    }
-
-    private void renderCard() {
-        if (currentCards.isEmpty()) {
-            binding.learnProgress.setText(getString(R.string.learn_progress, 0, 0));
-            binding.learnCardText.setText(R.string.learn_empty);
-            binding.learnSideLabel.setVisibility(View.INVISIBLE);
-            binding.learnCardCategory.setVisibility(View.INVISIBLE);
-            binding.learnCardExplanation.setVisibility(View.GONE);
-            binding.btnLearnFlip.setEnabled(false);
-            binding.btnLearnNext.setEnabled(false);
-            return;
-        }
-
-        CardItem card = currentCards.get(currentIndex);
-        binding.learnSideLabel.setVisibility(View.VISIBLE);
-        binding.learnCardCategory.setVisibility(View.VISIBLE);
-        binding.btnLearnFlip.setEnabled(true);
-        binding.btnLearnNext.setEnabled(true);
-
-        binding.learnCardBg.setBackgroundResource(CultureImageMapper.getRegionBackgroundRes(card.getCategory()));
-        binding.learnCardIcon.setImageResource(CultureImageMapper.getTopicIconRes(card.getImageResName()));
-        binding.learnProgress.setText(getString(R.string.learn_progress, currentIndex + 1, currentCards.size()));
-        binding.learnSideLabel.setText(showingAnswer ? R.string.learn_side_answer : R.string.learn_side_question);
-        binding.learnCardText.setText(showingAnswer ? card.getSubtitle() : card.getTitle());
-        binding.learnCardCategory.setText(card.getCategory());
-        binding.btnLearnFlip.setText(showingAnswer ? R.string.learn_btn_hide : R.string.learn_btn_reveal);
-
-        if (showingAnswer && !TextUtils.isEmpty(card.getExplanation())) {
-            binding.learnCardExplanation.setVisibility(View.VISIBLE);
-            binding.learnCardExplanation.setText(card.getExplanation());
-        } else {
-            binding.learnCardExplanation.setVisibility(View.GONE);
-        }
+        outState.putString(KEY_COUNTRY_FILTER, selectedCountry);
+        outState.putString(KEY_TOPIC_FILTER, selectedTopic);
     }
 
     @Override

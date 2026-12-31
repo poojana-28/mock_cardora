@@ -134,13 +134,16 @@ public class MainActivityTest {
     }
 
     @Test
-    public void rotation_preservesActiveTab() {
+    public void learnSection_filtersByCountryAndTopicAndPreservesTab() {
         onView(withId(R.id.nav_learn)).perform(click());
-        onView(withId(R.id.btn_learn_flip)).perform(scrollTo(), click());
+        onView(withId(R.id.learn_heading)).check(matches(isDisplayed()));
+        onView(withId(R.id.learn_country_japanese)).perform(click()).check(matches(isChecked()));
+        onView(withId(R.id.learn_topic_art)).perform(click()).check(matches(isChecked()));
+        onView(withId(R.id.learn_articles_recycler)).check(matches(isDisplayed()));
 
         activityRule.getScenario().recreate();
 
         onView(withId(R.id.learn_heading)).check(matches(isDisplayed()));
-        onView(withId(R.id.learn_side_label)).check(matches(withText(R.string.learn_side_answer)));
+        onView(withId(R.id.learn_country_japanese)).check(matches(isChecked()));
     }
 }
