@@ -4,14 +4,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Stylized layered card emblem for Cardora -->
+    <!-- Stylized layered card emblem for Cardora (Indigo / Lavender) -->
     <path
-        android:fillColor="#B9C3FF"
+        android:fillColor="#C4B5FD"
         android:pathData="M30,32h40c3.31,0 6,2.69 6,6v24c0,3.31 -2.69,6 -6,6H30c-3.31,0 -6,-2.69 -6,-6V38c0,-3.31 2.69,-6 6,-6z" />
     <path
         android:fillColor="#FFFFFF"
         android:pathData="M38,40h40c3.31,0 6,2.69 6,6v24c0,3.31 -2.69,6 -6,6H38c-3.31,0 -6,-2.69 -6,-6V46c0,-3.31 2.69,-6 6,-6z" />
     <path
-        android:fillColor="#3F51B5"
-        android:pathData="M42,50h22v4H42zM42,58h14v4H42z" />
+        android:fillColor="#4338CA"
+        android:pathData="M42,50h22v4H42z" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M42,58h14v4H42z" />
 </vector>

@@ -1,32 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand Palette -->
-    <color name="cardora_primary">#3F51B5</color>
+    <!-- ================================================================ -->
+    <!-- Cardora Brand Palette — Indigo, Purple & Lavender (Light Theme)  -->
+    <!-- ================================================================ -->
+
+    <!-- Primary: Royal Indigo -->
+    <color name="cardora_primary">#4338CA</color>
     <color name="cardora_on_primary">#FFFFFF</color>
-    <color name="cardora_primary_container">#DDE1FF</color>
-    <color name="cardora_on_primary_container">#001453</color>
+    <color name="cardora_primary_container">#E0E7FF</color>
+    <color name="cardora_on_primary_container">#1E1B4B</color>
 
-    <color name="cardora_secondary">#5A5D72</color>
+    <!-- Secondary: Rich Purple / Violet -->
+    <color name="cardora_secondary">#7C3AED</color>
     <color name="cardora_on_secondary">#FFFFFF</color>
-    <color name="cardora_secondary_container">#DFE1F9</color>
-    <color name="cardora_on_secondary_container">#171B2C</color>
+    <color name="cardora_secondary_container">#EDE9FE</color>
+    <color name="cardora_on_secondary_container">#2E1065</color>
 
-    <color name="cardora_surface">#FAF8FF</color>
-    <color name="cardora_on_surface">#1A1B21</color>
-    <color name="cardora_on_surface_variant">#45464F</color>
-    <color name="cardora_outline_variant">#C6C5D0</color>
+    <!-- Tertiary: Orchid Lavender -->
+    <color name="cardora_tertiary">#9333EA</color>
+    <color name="cardora_on_tertiary">#FFFFFF</color>
+    <color name="cardora_tertiary_container">#F3E8FF</color>
+    <color name="cardora_on_tertiary_container">#3B0764</color>
 
-    <!-- Dark Brand Palette -->
-    <color name="cardora_primary_dark">#B9C3FF</color>
-    <color name="cardora_on_primary_dark">#06227E</color>
-    <color name="cardora_primary_container_dark">#25379C</color>
-    <color name="cardora_on_primary_container_dark">#DDE1FF</color>
+    <!-- Hero Gradient Stops -->
+    <color name="cardora_gradient_start">#312E81</color>
+    <color name="cardora_gradient_center">#4F46E5</color>
+    <color name="cardora_gradient_end">#7C3AED</color>
 
-    <color name="cardora_surface_dark">#121318</color>
-    <color name="cardora_on_surface_dark">#E3E1E9</color>
-    <color name="cardora_on_surface_variant_dark">#C6C5D0</color>
-    <color name="cardora_outline_variant_dark">#45464F</color>
+    <!-- Light Surface Hierarchy (Soft Lavender Neutrals) -->
+    <color name="cardora_background">#FAF9FF</color>
+    <color name="cardora_surface">#FAF9FF</color>
+    <color name="cardora_surface_bright">#FFFFFF</color>
+    <color name="cardora_surface_dim">#E5DFF7</color>
+    <color name="cardora_surface_container_lowest">#FFFFFF</color>
+    <color name="cardora_surface_container_low">#F5F3FF</color>
+    <color name="cardora_surface_container">#EFEAFF</color>
+    <color name="cardora_surface_container_high">#E8E2FF</color>
+    <color name="cardora_surface_container_highest">#DFD8FA</color>
+
+    <!-- Light Content & Outlines -->
+    <color name="cardora_on_surface">#1B172B</color>
+    <color name="cardora_on_surface_variant">#5B5570</color>
+    <color name="cardora_outline">#847CA0</color>
+    <color name="cardora_outline_variant">#D7D1EC</color>
+    <color name="cardora_divider">#E6E0F8</color>
+
+    <!-- Semantic Colors -->
+    <color name="cardora_success">#15803D</color>
+    <color name="cardora_success_container">#DCFCE7</color>
+    <color name="cardora_warning">#B45309</color>
+    <color name="cardora_warning_container">#FEF3C7</color>
+    <color name="cardora_error">#B3261E</color>
+    <color name="cardora_on_error">#FFFFFF</color>
+    <color name="cardora_error_container">#FDE8E8</color>
+    <color name="cardora_on_error_container">#410E0B</color>
+
+    <!-- Palette Swatch Helpers -->
+    <color name="swatch_indigo">#4338CA</color>
+    <color name="swatch_purple">#7C3AED</color>
+    <color name="swatch_lavender">#C4B5FD</color>
+    <color name="swatch_mist">#EDE9FE</color>
+
+    <!-- Translucent Overlays (Hero Card Chips / Buttons) -->
+    <color name="cardora_white_90">#E6FFFFFF</color>
+    <color name="cardora_white_20">#33FFFFFF</color>
+    <color name="cardora_white_12">#1FFFFFFF</color>
+
+    <!-- ================================================================ -->
+    <!-- Dark Theme Tokens (Preserves Purple / Indigo / Lavender Identity)-->
+    <!-- ================================================================ -->
+    <color name="cardora_primary_dark">#C7D2FE</color>
+    <color name="cardora_on_primary_dark">#1E1B4B</color>
+    <color name="cardora_primary_container_dark">#3730A3</color>
+    <color name="cardora_on_primary_container_dark">#E0E7FF</color>
+
+    <color name="cardora_secondary_dark">#DDD6FE</color>
+    <color name="cardora_on_secondary_dark">#2E1065</color>
+    <color name="cardora_secondary_container_dark">#5B21B6</color>
+    <color name="cardora_on_secondary_container_dark">#EDE9FE</color>
+
+    <color name="cardora_tertiary_dark">#E9D5FF</color>
+    <color name="cardora_on_tertiary_dark">#3B0764</color>
+    <color name="cardora_tertiary_container_dark">#6B21A8</color>
+    <color name="cardora_on_tertiary_container_dark">#F3E8FF</color>
+
+    <color name="cardora_surface_dark">#14111F</color>
+    <color name="cardora_surface_container_low_dark">#1C182B</color>
+    <color name="cardora_surface_container_dark">#221D35</color>
+    <color name="cardora_surface_container_high_dark">#2D2745</color>
+    <color name="cardora_on_surface_dark">#ECE9F6</color>
+    <color name="cardora_on_surface_variant_dark">#B9B2CF</color>
+    <color name="cardora_outline_dark">#6F6887</color>
+    <color name="cardora_outline_variant_dark">#3B3554</color>
 
     <!-- Launcher Icon -->
-    <color name="ic_launcher_background">#3F51B5</color>
+    <color name="ic_launcher_background">#4338CA</color>
 </resources>

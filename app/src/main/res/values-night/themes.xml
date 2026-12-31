@@ -1,13 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- ================================================================ -->
+    <!-- Cardora Material 3 Dark Theme (Synced Brand Identity)            -->
+    <!-- ================================================================ -->
     <style name="Theme.Cardora" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/cardora_primary_dark</item>
         <item name="colorOnPrimary">@color/cardora_on_primary_dark</item>
         <item name="colorPrimaryContainer">@color/cardora_primary_container_dark</item>
         <item name="colorOnPrimaryContainer">@color/cardora_on_primary_container_dark</item>
+
+        <item name="colorSecondary">@color/cardora_secondary_dark</item>
+        <item name="colorOnSecondary">@color/cardora_on_secondary_dark</item>
+        <item name="colorSecondaryContainer">@color/cardora_secondary_container_dark</item>
+        <item name="colorOnSecondaryContainer">@color/cardora_on_secondary_container_dark</item>
+
+        <item name="colorTertiary">@color/cardora_tertiary_dark</item>
+        <item name="colorOnTertiary">@color/cardora_on_tertiary_dark</item>
+        <item name="colorTertiaryContainer">@color/cardora_tertiary_container_dark</item>
+        <item name="colorOnTertiaryContainer">@color/cardora_on_tertiary_container_dark</item>
+
+        <item name="android:colorBackground">@color/cardora_surface_dark</item>
         <item name="colorSurface">@color/cardora_surface_dark</item>
+        <item name="colorSurfaceContainerLow">@color/cardora_surface_container_low_dark</item>
+        <item name="colorSurfaceContainer">@color/cardora_surface_container_dark</item>
+        <item name="colorSurfaceContainerHigh">@color/cardora_surface_container_high_dark</item>
+        <item name="colorSurfaceContainerLowest">@color/cardora_surface_container_low_dark</item>
+
         <item name="colorOnSurface">@color/cardora_on_surface_dark</item>
         <item name="colorOnSurfaceVariant">@color/cardora_on_surface_variant_dark</item>
+        <item name="colorOutline">@color/cardora_outline_dark</item>
         <item name="colorOutlineVariant">@color/cardora_outline_variant_dark</item>
+
+        <!-- Inherit typography, shapes, and widget defaults -->
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Cardora.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Cardora.HeadlineMedium</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Cardora.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Cardora.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Cardora.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Cardora.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Cardora.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Cardora.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Cardora.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Cardora.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Cardora.LabelSmall</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Cardora.SmallComponent</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Cardora.MediumComponent</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Cardora.LargeComponent</item>
+
+        <item name="materialButtonStyle">@style/Widget.Cardora.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Cardora.Button.Outlined</item>
+        <item name="materialCardViewStyle">@style/Widget.Cardora.Card</item>
+        <item name="textInputStyle">@style/Widget.Cardora.TextInputLayout</item>
+        <item name="chipStyle">@style/Widget.Cardora.Chip</item>
+        <item name="toolbarStyle">@style/Widget.Cardora.Toolbar</item>
+        <item name="materialDividerStyle">@style/Widget.Cardora.Divider</item>
     </style>
 </resources>

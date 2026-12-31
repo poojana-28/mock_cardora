@@ -1,8 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Cardora</string>
-    <string name="home_heading">Your workspace</string>
-    <string name="home_architecture_note">Built with Java, XML layouts, ViewBinding, Material 3, and a layered ViewModel + Repository architecture.</string>
+    <string name="app_tagline">Refined Material 3 light theme</string>
+
+    <!-- Home / Design System Showcase -->
+    <string name="home_heading">Design System</string>
+    <string name="home_hero_badge">Material 3 • Light</string>
+    <string name="home_hero_status">Indigo · Purple · Lavender</string>
+
+    <!-- Palette Section -->
+    <string name="section_palette">Color Palette</string>
+    <string name="swatch_label_indigo">Indigo</string>
+    <string name="swatch_label_purple">Purple</string>
+    <string name="swatch_label_lavender">Lavender</string>
+    <string name="swatch_label_mist">Mist</string>
+    <string name="swatch_hex_indigo">#4338CA</string>
+    <string name="swatch_hex_purple">#7C3AED</string>
+    <string name="swatch_hex_lavender">#C4B5FD</string>
+    <string name="swatch_hex_mist">#EDE9FE</string>
+
+    <!-- Typography Section -->
+    <string name="section_typography">Typography</string>
+    <string name="type_specimen_headline">Headline Medium — Crisp hierarchy</string>
+    <string name="type_specimen_title">Title Medium — Clear section labels</string>
+    <string name="type_specimen_body">Body Medium — Comfortable, legible copy designed for everyday cards, notes, and collections.</string>
+    <string name="type_specimen_label">LABEL MEDIUM • UPPERCASE ACCENT</string>
+
+    <!-- Components Section -->
+    <string name="section_components">Reusable Components</string>
+    <string name="btn_primary_label">Primary Action</string>
+    <string name="btn_tonal_label">Tonal</string>
+    <string name="btn_outlined_label">Outlined</string>
+    <string name="chip_indigo">Indigo</string>
+    <string name="chip_purple">Purple</string>
+    <string name="chip_lavender">Lavender</string>
+    <string name="input_hint">Preview card title</string>
+    <string name="input_helper">Type a title and tap Primary Action</string>
+    <string name="input_error_empty">Please enter a title to preview</string>
+
+    <!-- Feedback Messages -->
+    <string name="msg_primary_applied">Preview updated: %1$s</string>
+    <string name="msg_tonal_clicked">Tonal button ready for secondary actions</string>
+    <string name="msg_outlined_clicked">Outlined button reset the preview</string>
 
     <plurals name="card_count_summary">
         <item quantity="one">%d card ready</item>
